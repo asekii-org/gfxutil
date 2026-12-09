@@ -61,7 +61,10 @@ The full API is in `README.md` ("API reference").
 - `Font::Sprite` (underlines, strike, overline, cursors), `SpriteGlyphs`,
   `SpriteCanvas`: box drawing, braille, powerline and legacy computing
   glyphs drawn as bitmaps.
-- `LibEGL`, `LibFT`, `LibFC`, `LibHB`: the C bindings.
+- `LibEGL`, `LibFT`, `LibFC`, `LibHB`: the C bindings. `LibEGL` also has
+  the Wayland window calls (`eglCreatePlatformWindowSurface`,
+  `eglSwapBuffers`, `eglSwapInterval`, core `eglCreateImage`) that
+  fenestra uses.
 - `EGL#export(texture)`/`#destroy(image)`, `Image#serial`, `#paint`,
   `#wake`, `#read`.
 - `GfxUtil::Log` is `Log.for("gfxutil")`: font open failures and bad
