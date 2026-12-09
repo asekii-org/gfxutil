@@ -1,0 +1,20 @@
+name: gfxutil
+version: 0.1.0
+
+authors:
+  - shpeckman
+
+description: |
+  GPU graphics for Crystal: OpenGL loaded at run time, surfaceless EGL and
+  dma-bufs, RGBA images, and text shaped with HarfBuzz and drawn from its
+  outlines on the GPU (Slug).
+
+crystal: ">= 1.22.0"
+
+license: MIT
+
+libraries:
+  egl: ">= 1.5"
+  freetype2: ">= 26.0"
+  harfbuzz: ">= 10.0"
+  fontconfig: ">= 2.16"

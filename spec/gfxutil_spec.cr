@@ -1,0 +1,79 @@
+require "./spec_helper"
+
+describe GfxUtil do
+  it "has a version" do
+    GfxUtil::VERSION.should_not be_empty
+  end
+end
+
+describe GfxUtil::Image do
+  it "holds straight RGBA8 pixels" do
+    image = GfxUtil::Image.new(2, 1, Bytes.new(8, 255_u8))
+    image.width.should eq 2
+    image.height.should eq 1
+  end
+
+  it "rejects too few pixels" do
+    expect_raises(ArgumentError) { GfxUtil::Image.new(2, 2, Bytes.new(8)) }
+  end
+end
+
+describe GfxUtil::Font do
+  it "picks the style of bold and italic" do
+    GfxUtil::Font::Style.of(false, false).should eq GfxUtil::Font::Style::Regular
+    GfxUtil::Font::Style.of(true, false).should eq GfxUtil::Font::Style::Bold
+    GfxUtil::Font::Style.of(false, true).should eq GfxUtil::Font::Style::Italic
+    GfxUtil::Font::Style.of(true, true).should eq GfxUtil::Font::Style::BoldItalic
+  end
+
+  it "parses adjustments" do
+    GfxUtil::Font::Adjust.parse("10%").percent?.should be_true
+    GfxUtil::Font::Adjust.parse("-0.5").amount.should eq -0.5
+    expect_raises(ArgumentError) { GfxUtil::Font::Adjust.parse("wide") }
+  end
+end
+
+describe GfxUtil::OutlineFont do
+  it "measures text" do
+    font = GfxUtil::OutlineFont.open(monospace_path)
+    atlas = GfxUtil::CurveAtlas.new
+    one = GfxUtil.measure_text(atlas, font, "m")
+    two = GfxUtil.measure_text(atlas, font, "mm")
+    two.advance.should be_close(one.advance * 2, 0.001)
+    font.close
+  end
+
+  it "emits an instance per drawn glyph" do
+    font = GfxUtil::OutlineFont.open(monospace_path)
+    atlas = GfxUtil::CurveAtlas.new
+    GfxUtil.emit_text(atlas, font, GfxUtil::Style.new, "a b").size.should eq 2
+    font.close
+  end
+end
+
+describe GfxUtil::TextRenderer do
+  it "draws text into a framebuffer" do
+    next unless egl = gl_context
+    font = GfxUtil::OutlineFont.open(monospace_path)
+    atlas = GfxUtil::CurveAtlas.new
+    style = GfxUtil::Style.new(transform: StaticArray[32.0_f32, 0.0_f32, 0.0_f32, 32.0_f32, 4.0_f32, 24.0_f32])
+    instances = GfxUtil.emit_text(atlas, font, style, "H")
+    target = GfxUtil::GL::Framebuffer.new(32, 32)
+    target.bind
+    GfxUtil::GL.clear_color(0.0, 0.0, 0.0, 0.0)
+    GfxUtil::GL.clear(GfxUtil::GL::COLOR_BUFFER_BIT)
+    renderer = GfxUtil::TextRenderer.new { |name| GfxUtil::EGL.proc_address(name) }
+    renderer.sync(atlas)
+    # Pixels to clip space, y down.
+    mvp = StaticArray[2.0_f32 / 32, 0.0_f32, 0.0_f32, 0.0_f32,
+      0.0_f32, -2.0_f32 / 32, 0.0_f32, 0.0_f32,
+      0.0_f32, 0.0_f32, 1.0_f32, 0.0_f32,
+      -1.0_f32, 1.0_f32, 0.0_f32, 1.0_f32]
+    renderer.draw(instances, mvp, 32.0_f32, 32.0_f32)
+    GfxUtil::GL.check("draw")
+    target.read_rgba.any? { |b| b != 0 }.should be_true
+    target.delete
+    font.close
+    egl.close
+  end
+end
