@@ -48,8 +48,13 @@ The full API is in `README.md` ("API reference").
   core (else `Error` with `Result::Unsupported`); call `#sync(atlas)`
   after emitting and before `#draw(instances, mvp, width, height)`.
 - `Style#transform` is em-to-pixels `{a, b, c, d, e, f}`: size *s* at
-  origin (x, y) is `{s, 0, 0, s, x, y}`. Colors are straight-alpha RGBA.
+  origin (x, y) is `{s, 0, 0, -s, x, y}` in a y-down space such as
+  pixels (outlines are y-up), `{s, 0, 0, s, x, y}` in a y-up one. Colors
+  are straight-alpha RGBA.
 - Errors raise `GfxUtil::Error` (`#result : Result`).
+- Guides in `guides/` (reStructuredText): `gl.rst`, `shaders.rst`,
+  `images.rst`, `fonts.rst`, `text.rst`; keep their examples running
+  when the API changes.
 
 ## Internal API other shards reach (`:nodoc:`)
 

@@ -217,7 +217,8 @@ module GfxUtil
   struct Style
     # Affine em-to-object transform {a, b, c, d, e, f}:
     # x' = a*x + c*y + e, y' = b*x + d*y + f.
-    # Text at size s with origin (x, y): {s, 0, 0, s, x, y}.
+    # Text at size s with origin (x, y): {s, 0, 0, -s, x, y} in a y-down
+    # space such as pixels, {s, 0, 0, s, x, y} in a y-up one.
     property transform : StaticArray(Float32, 6)
     # Straight-alpha RGBA; premultiplied on emission. The foreground color of
     # color glyphs.

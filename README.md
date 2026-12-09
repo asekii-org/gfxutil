@@ -37,11 +37,11 @@ egl = GfxUtil::EGL.new # an OpenGL 4.3 core context without a window
 egl.make_current
 GfxUtil::GL.load { |name| GfxUtil::EGL.proc_address(name) }
 
-path, index = GfxUtil::Font.file_of("sans-serif").not_nil! # via Fontconfig
-font = GfxUtil::OutlineFont.open(path, index)
+font = GfxUtil::OutlineFont.open("/usr/share/fonts/google-noto/NotoSans-Regular.ttf")
 atlas = GfxUtil::CurveAtlas.new
-# 32 px text, its baseline origin at (10, 40)
-style = GfxUtil::Style.new(transform: StaticArray[32.0_f32, 0.0_f32, 0.0_f32, 32.0_f32, 10.0_f32, 40.0_f32])
+# 32 px text, its baseline origin at (10, 40); -32 turns y-up outlines
+# upright in y-down pixels
+style = GfxUtil::Style.new(transform: StaticArray[32.0_f32, 0.0_f32, 0.0_f32, -32.0_f32, 10.0_f32, 40.0_f32])
 instances = GfxUtil.emit_text(atlas, font, style, "Hello")
 
 target = GfxUtil::GL::Framebuffer.new(320, 64)
@@ -57,8 +57,8 @@ renderer.draw(instances, mvp, 320.0_f32, 64.0_f32)
 pixels = target.read_rgba # RGBA rows, top row first
 ```
 
-`ortho` stands for your column-major 4x4 projection from pixels to clip
-space.
+`mvp` is your column-major 4x4 projection from object space (here pixels,
+y down) to clip space.
 
 Shaders of your own compile from Slang when your program builds:
 
@@ -71,6 +71,14 @@ program = GfxUtil::GL::Program.new(vertex: VERTEX, fragment: FRAGMENT)
 The path is relative to the calling file; defines are `NAME` or
 `NAME=VALUE`. Bindings come from `[[vk::binding(n)]]` and
 `[[vk::location(n)]]`.
+
+## Guides
+
+- [OpenGL and EGL](guides/gl.rst): a headless EGL context, loading GL, command names, errors and the debug log, framebuffers and reading pixels
+- [Shaders and uniform buffers](guides/shaders.rst): GLSL programs, Slang shaders compiled at build time with `GL.slang`, std140 uniform buffers
+- [Images and dma-bufs](guides/images.rst): `Image` from pixels, dma-bufs or a GL painter; changing it; `Dmabuf` and `EGL.attach`
+- [Fonts](guides/fonts.rst): `OutlineFont` metrics, size snapping, variations, color palettes, hinting and the `Font` setting types
+- [GPU text](guides/text.rst): `CurveAtlas`, emitting and measuring text, styles, `TextRenderer` and batches, paths, freezing and trimming
 
 ## API reference
 
@@ -282,7 +290,9 @@ Slug types (slug/types.cr)
     transform                affine em-to-object transform
                              {a, b, c, d, e, f}: x' = a*x + c*y + e,
                              y' = b*x + d*y + f; text at size s with
-                             origin (x, y): {s, 0, 0, s, x, y}
+                             origin (x, y): {s, 0, 0, -s, x, y} in a
+                             y-down space, {s, 0, 0, s, x, y} in a y-up
+                             one
     color                    straight-alpha RGBA, premultiplied on
                              emission; the foreground color of color
                              glyphs
