@@ -35,7 +35,7 @@ The full API is in `README.md` ("API reference").
 - Call `GL.load { |name| EGL.proc_address(name) }` (or your window
   system's loader) with a context current before any GL call. Functions
   the driver lacks stay unloaded (`GL.loaded?(command)`); calling one, or
-  any before `.load`, crashes.
+  any before `.load`, raises `GL::Error`.
 - `GL.check(what)` raises `GL::Error` when GL recorded errors.
 - `GL.slang(path, entry, *defines)` expands to GLSL 4.30 core for
   `GL::Program.new`; *path* is relative to the calling file.

@@ -208,7 +208,7 @@ def gen_method(io : IO, cmd : Command, index : Int32) : Nil
   ret_call = "Nil" if ret_call == "Void"
   ret_type = "Nil" if ret_type == "Void"
   proc_types = (args.map(&.[3]) + [ret_call]).join(", ")
-  call = "Proc(#{proc_types}).new(@@procs[#{index}], Pointer(Void).null).call(#{args.map(&.[2]).join(", ")})"
+  call = "Proc(#{proc_types}).new(address(#{index}), Pointer(Void).null).call(#{args.map(&.[2]).join(", ")})"
   call = "#{call} != 0" if ret_type == "Bool"
   io << "\n  # Calls `" << cmd.name << "`.\n"
   io << "  @[AlwaysInline]\n"

@@ -14,7 +14,8 @@ require "./gl/uniform_buffer"
 #
 # `.load` fills the functions; call it, with a context current, before
 # the first GL call. Functions the driver lacks stay unloaded
-# (`.loaded?`): calling them, or any function before `.load`, crashes.
+# (`.loaded?`): calling one, or any function before `.load`, raises
+# `Error`.
 module GfxUtil::GL
   # A GL call, program build or framebuffer failed.
   class Error < Exception
@@ -54,6 +55,21 @@ module GfxUtil::GL
   # Returns whether the driver gave *command*.
   def self.loaded?(command : Command) : Bool
     loaded? && !@@procs[command.value].null?
+  end
+
+  # Returns the address of function *index*, raising `Error` when it is
+  # not loaded.
+  @[AlwaysInline]
+  private def self.address(index : Int32) : Void*
+    procs = @@procs
+    ptr = procs.null? ? Pointer(Void).null : procs[index]
+    ptr.null? ? unloaded(index) : ptr
+  end
+
+  @[NoInline]
+  private def self.unloaded(index : Int32) : NoReturn
+    name = NAMES[index]
+    raise Error.new(@@procs.null? ? "GL: #{name}: GL.load has not run" : "GL: #{name}: the driver lacks it")
   end
 
   # Returns the GL string *name* (`GL::VERSION`, `GL::RENDERER`, …) of the

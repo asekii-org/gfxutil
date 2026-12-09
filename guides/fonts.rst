@@ -163,8 +163,10 @@ does not take them.
   ``CodepointMap.parse(ranges, spec)`` takes a comma-separated list of
   ranges (``E000-F8FF``, ``U+2665``) and the sets ``powerline``,
   ``nerd``, ``pua``, ``box``, ``braille`` and ``emoji``. A *spec* of
-  ``none`` or empty keeps the usual fonts. It raises ``ArgumentError``
-  for a bad range or an unknown set.
+  ``none`` or empty keeps the usual fonts (``spec`` is nil). It raises
+  ``ArgumentError`` for a bad range or an unknown set. ``to_s`` writes
+  ``ranges=spec``, ``none`` for nil, the two strings ``parse`` reads
+  back.
 
 .. code-block:: crystal
 

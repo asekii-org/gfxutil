@@ -176,6 +176,14 @@ module GfxUtil::Font
       @ranges.any? { |(a, b)| a <= cp <= b }
     end
 
+    # Writes the map as `ranges=spec`, with `none` for the usual fonts:
+    # the two strings `.parse` reads back.
+    #
+    # ```
+    # map = CodepointMap.parse("U+2665", "none")
+    # map.spec # => nil
+    # map.to_s # => "U+2665=none"
+    # ```
     def to_s(io : IO) : Nil
       @ranges.each_with_index do |(a, b), i|
         io << ',' if i > 0

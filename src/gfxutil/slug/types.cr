@@ -102,11 +102,13 @@ module GfxUtil
     end
   end
 
-  # `CurveAtlas` creation parameters. Every field takes the documented default.
+  # `CurveAtlas` creation parameters. Every field takes the documented
+  # default, and so does a zero `initial_rows` or `max_bands` and a
+  # `cubic_tolerance` of zero or less.
   struct CurveAtlasDesc
-    # Rows reserved per texture. Default 64.
+    # Rows reserved per texture, at most `MAX_ROWS` (65536). Default 64.
     property initial_rows : UInt32
-    # Upper bound of bands per axis, 1..256. Default 16.
+    # Upper bound of bands per axis, 1..256 (0: the default). Default 16.
     property max_bands : UInt32
     # Max em-space error when splitting cubics. Default 1/2048.
     property cubic_tolerance : Float32

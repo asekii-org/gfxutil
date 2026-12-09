@@ -2841,4062 +2841,4062 @@ module GfxUtil::GL
   # Calls `glActiveShaderProgram`.
   @[AlwaysInline]
   def self.active_shader_program(pipeline : Int, program : Int) : Nil
-    Proc(UInt32, UInt32, Nil).new(@@procs[0], Pointer(Void).null).call(pipeline.to_u32!, program.to_u32!)
+    Proc(UInt32, UInt32, Nil).new(address(0), Pointer(Void).null).call(pipeline.to_u32!, program.to_u32!)
   end
 
   # Calls `glActiveTexture`.
   @[AlwaysInline]
   def self.active_texture(texture : Int) : Nil
-    Proc(UInt32, Nil).new(@@procs[1], Pointer(Void).null).call(texture.to_u32!)
+    Proc(UInt32, Nil).new(address(1), Pointer(Void).null).call(texture.to_u32!)
   end
 
   # Calls `glAttachShader`.
   @[AlwaysInline]
   def self.attach_shader(program : Int, shader : Int) : Nil
-    Proc(UInt32, UInt32, Nil).new(@@procs[2], Pointer(Void).null).call(program.to_u32!, shader.to_u32!)
+    Proc(UInt32, UInt32, Nil).new(address(2), Pointer(Void).null).call(program.to_u32!, shader.to_u32!)
   end
 
   # Calls `glBeginConditionalRender`.
   @[AlwaysInline]
   def self.begin_conditional_render(id : Int, mode : Int) : Nil
-    Proc(UInt32, UInt32, Nil).new(@@procs[3], Pointer(Void).null).call(id.to_u32!, mode.to_u32!)
+    Proc(UInt32, UInt32, Nil).new(address(3), Pointer(Void).null).call(id.to_u32!, mode.to_u32!)
   end
 
   # Calls `glBeginQuery`.
   @[AlwaysInline]
   def self.begin_query(target : Int, id : Int) : Nil
-    Proc(UInt32, UInt32, Nil).new(@@procs[4], Pointer(Void).null).call(target.to_u32!, id.to_u32!)
+    Proc(UInt32, UInt32, Nil).new(address(4), Pointer(Void).null).call(target.to_u32!, id.to_u32!)
   end
 
   # Calls `glBeginQueryIndexed`.
   @[AlwaysInline]
   def self.begin_query_indexed(target : Int, index : Int, id : Int) : Nil
-    Proc(UInt32, UInt32, UInt32, Nil).new(@@procs[5], Pointer(Void).null).call(target.to_u32!, index.to_u32!, id.to_u32!)
+    Proc(UInt32, UInt32, UInt32, Nil).new(address(5), Pointer(Void).null).call(target.to_u32!, index.to_u32!, id.to_u32!)
   end
 
   # Calls `glBeginTransformFeedback`.
   @[AlwaysInline]
   def self.begin_transform_feedback(primitive_mode : Int) : Nil
-    Proc(UInt32, Nil).new(@@procs[6], Pointer(Void).null).call(primitive_mode.to_u32!)
+    Proc(UInt32, Nil).new(address(6), Pointer(Void).null).call(primitive_mode.to_u32!)
   end
 
   # Calls `glBindAttribLocation`.
   @[AlwaysInline]
   def self.bind_attrib_location(program : Int, index : Int, name : Pointer(UInt8)?) : Nil
-    Proc(UInt32, UInt32, Pointer(UInt8), Nil).new(@@procs[7], Pointer(Void).null).call(program.to_u32!, index.to_u32!, (name || Pointer(UInt8).null))
+    Proc(UInt32, UInt32, Pointer(UInt8), Nil).new(address(7), Pointer(Void).null).call(program.to_u32!, index.to_u32!, (name || Pointer(UInt8).null))
   end
 
   # Calls `glBindBuffer`.
   @[AlwaysInline]
   def self.bind_buffer(target : Int, buffer : Int) : Nil
-    Proc(UInt32, UInt32, Nil).new(@@procs[8], Pointer(Void).null).call(target.to_u32!, buffer.to_u32!)
+    Proc(UInt32, UInt32, Nil).new(address(8), Pointer(Void).null).call(target.to_u32!, buffer.to_u32!)
   end
 
   # Calls `glBindBufferBase`.
   @[AlwaysInline]
   def self.bind_buffer_base(target : Int, index : Int, buffer : Int) : Nil
-    Proc(UInt32, UInt32, UInt32, Nil).new(@@procs[9], Pointer(Void).null).call(target.to_u32!, index.to_u32!, buffer.to_u32!)
+    Proc(UInt32, UInt32, UInt32, Nil).new(address(9), Pointer(Void).null).call(target.to_u32!, index.to_u32!, buffer.to_u32!)
   end
 
   # Calls `glBindBufferRange`.
   @[AlwaysInline]
   def self.bind_buffer_range(target : Int, index : Int, buffer : Int, offset : Int, size : Int) : Nil
-    Proc(UInt32, UInt32, UInt32, LibC::SSizeT, LibC::SSizeT, Nil).new(@@procs[10], Pointer(Void).null).call(target.to_u32!, index.to_u32!, buffer.to_u32!, offset.to_i64!, size.to_i64!)
+    Proc(UInt32, UInt32, UInt32, LibC::SSizeT, LibC::SSizeT, Nil).new(address(10), Pointer(Void).null).call(target.to_u32!, index.to_u32!, buffer.to_u32!, offset.to_i64!, size.to_i64!)
   end
 
   # Calls `glBindBuffersBase`.
   @[AlwaysInline]
   def self.bind_buffers_base(target : Int, first : Int, count : Int, buffers : Pointer(UInt32)?) : Nil
-    Proc(UInt32, UInt32, Int32, Pointer(UInt32), Nil).new(@@procs[11], Pointer(Void).null).call(target.to_u32!, first.to_u32!, count.to_i32!, (buffers || Pointer(UInt32).null))
+    Proc(UInt32, UInt32, Int32, Pointer(UInt32), Nil).new(address(11), Pointer(Void).null).call(target.to_u32!, first.to_u32!, count.to_i32!, (buffers || Pointer(UInt32).null))
   end
 
   # Calls `glBindBuffersRange`.
   @[AlwaysInline]
   def self.bind_buffers_range(target : Int, first : Int, count : Int, buffers : Pointer(UInt32)?, offsets : Pointer(LibC::SSizeT)?, sizes : Pointer(LibC::SSizeT)?) : Nil
-    Proc(UInt32, UInt32, Int32, Pointer(UInt32), Pointer(LibC::SSizeT), Pointer(LibC::SSizeT), Nil).new(@@procs[12], Pointer(Void).null).call(target.to_u32!, first.to_u32!, count.to_i32!, (buffers || Pointer(UInt32).null), (offsets || Pointer(LibC::SSizeT).null), (sizes || Pointer(LibC::SSizeT).null))
+    Proc(UInt32, UInt32, Int32, Pointer(UInt32), Pointer(LibC::SSizeT), Pointer(LibC::SSizeT), Nil).new(address(12), Pointer(Void).null).call(target.to_u32!, first.to_u32!, count.to_i32!, (buffers || Pointer(UInt32).null), (offsets || Pointer(LibC::SSizeT).null), (sizes || Pointer(LibC::SSizeT).null))
   end
 
   # Calls `glBindFragDataLocation`.
   @[AlwaysInline]
   def self.bind_frag_data_location(program : Int, color : Int, name : Pointer(UInt8)?) : Nil
-    Proc(UInt32, UInt32, Pointer(UInt8), Nil).new(@@procs[13], Pointer(Void).null).call(program.to_u32!, color.to_u32!, (name || Pointer(UInt8).null))
+    Proc(UInt32, UInt32, Pointer(UInt8), Nil).new(address(13), Pointer(Void).null).call(program.to_u32!, color.to_u32!, (name || Pointer(UInt8).null))
   end
 
   # Calls `glBindFragDataLocationIndexed`.
   @[AlwaysInline]
   def self.bind_frag_data_location_indexed(program : Int, color_number : Int, index : Int, name : Pointer(UInt8)?) : Nil
-    Proc(UInt32, UInt32, UInt32, Pointer(UInt8), Nil).new(@@procs[14], Pointer(Void).null).call(program.to_u32!, color_number.to_u32!, index.to_u32!, (name || Pointer(UInt8).null))
+    Proc(UInt32, UInt32, UInt32, Pointer(UInt8), Nil).new(address(14), Pointer(Void).null).call(program.to_u32!, color_number.to_u32!, index.to_u32!, (name || Pointer(UInt8).null))
   end
 
   # Calls `glBindFramebuffer`.
   @[AlwaysInline]
   def self.bind_framebuffer(target : Int, framebuffer : Int) : Nil
-    Proc(UInt32, UInt32, Nil).new(@@procs[15], Pointer(Void).null).call(target.to_u32!, framebuffer.to_u32!)
+    Proc(UInt32, UInt32, Nil).new(address(15), Pointer(Void).null).call(target.to_u32!, framebuffer.to_u32!)
   end
 
   # Calls `glBindImageTexture`.
   @[AlwaysInline]
   def self.bind_image_texture(unit : Int, texture : Int, level : Int, layered : Bool, layer : Int, access : Int, format : Int) : Nil
-    Proc(UInt32, UInt32, Int32, UInt8, Int32, UInt32, UInt32, Nil).new(@@procs[16], Pointer(Void).null).call(unit.to_u32!, texture.to_u32!, level.to_i32!, layered ? 1_u8 : 0_u8, layer.to_i32!, access.to_u32!, format.to_u32!)
+    Proc(UInt32, UInt32, Int32, UInt8, Int32, UInt32, UInt32, Nil).new(address(16), Pointer(Void).null).call(unit.to_u32!, texture.to_u32!, level.to_i32!, layered ? 1_u8 : 0_u8, layer.to_i32!, access.to_u32!, format.to_u32!)
   end
 
   # Calls `glBindImageTextures`.
   @[AlwaysInline]
   def self.bind_image_textures(first : Int, count : Int, textures : Pointer(UInt32)?) : Nil
-    Proc(UInt32, Int32, Pointer(UInt32), Nil).new(@@procs[17], Pointer(Void).null).call(first.to_u32!, count.to_i32!, (textures || Pointer(UInt32).null))
+    Proc(UInt32, Int32, Pointer(UInt32), Nil).new(address(17), Pointer(Void).null).call(first.to_u32!, count.to_i32!, (textures || Pointer(UInt32).null))
   end
 
   # Calls `glBindProgramPipeline`.
   @[AlwaysInline]
   def self.bind_program_pipeline(pipeline : Int) : Nil
-    Proc(UInt32, Nil).new(@@procs[18], Pointer(Void).null).call(pipeline.to_u32!)
+    Proc(UInt32, Nil).new(address(18), Pointer(Void).null).call(pipeline.to_u32!)
   end
 
   # Calls `glBindRenderbuffer`.
   @[AlwaysInline]
   def self.bind_renderbuffer(target : Int, renderbuffer : Int) : Nil
-    Proc(UInt32, UInt32, Nil).new(@@procs[19], Pointer(Void).null).call(target.to_u32!, renderbuffer.to_u32!)
+    Proc(UInt32, UInt32, Nil).new(address(19), Pointer(Void).null).call(target.to_u32!, renderbuffer.to_u32!)
   end
 
   # Calls `glBindSampler`.
   @[AlwaysInline]
   def self.bind_sampler(unit : Int, sampler : Int) : Nil
-    Proc(UInt32, UInt32, Nil).new(@@procs[20], Pointer(Void).null).call(unit.to_u32!, sampler.to_u32!)
+    Proc(UInt32, UInt32, Nil).new(address(20), Pointer(Void).null).call(unit.to_u32!, sampler.to_u32!)
   end
 
   # Calls `glBindSamplers`.
   @[AlwaysInline]
   def self.bind_samplers(first : Int, count : Int, samplers : Pointer(UInt32)?) : Nil
-    Proc(UInt32, Int32, Pointer(UInt32), Nil).new(@@procs[21], Pointer(Void).null).call(first.to_u32!, count.to_i32!, (samplers || Pointer(UInt32).null))
+    Proc(UInt32, Int32, Pointer(UInt32), Nil).new(address(21), Pointer(Void).null).call(first.to_u32!, count.to_i32!, (samplers || Pointer(UInt32).null))
   end
 
   # Calls `glBindTexture`.
   @[AlwaysInline]
   def self.bind_texture(target : Int, texture : Int) : Nil
-    Proc(UInt32, UInt32, Nil).new(@@procs[22], Pointer(Void).null).call(target.to_u32!, texture.to_u32!)
+    Proc(UInt32, UInt32, Nil).new(address(22), Pointer(Void).null).call(target.to_u32!, texture.to_u32!)
   end
 
   # Calls `glBindTextureUnit`.
   @[AlwaysInline]
   def self.bind_texture_unit(unit : Int, texture : Int) : Nil
-    Proc(UInt32, UInt32, Nil).new(@@procs[23], Pointer(Void).null).call(unit.to_u32!, texture.to_u32!)
+    Proc(UInt32, UInt32, Nil).new(address(23), Pointer(Void).null).call(unit.to_u32!, texture.to_u32!)
   end
 
   # Calls `glBindTextures`.
   @[AlwaysInline]
   def self.bind_textures(first : Int, count : Int, textures : Pointer(UInt32)?) : Nil
-    Proc(UInt32, Int32, Pointer(UInt32), Nil).new(@@procs[24], Pointer(Void).null).call(first.to_u32!, count.to_i32!, (textures || Pointer(UInt32).null))
+    Proc(UInt32, Int32, Pointer(UInt32), Nil).new(address(24), Pointer(Void).null).call(first.to_u32!, count.to_i32!, (textures || Pointer(UInt32).null))
   end
 
   # Calls `glBindTransformFeedback`.
   @[AlwaysInline]
   def self.bind_transform_feedback(target : Int, id : Int) : Nil
-    Proc(UInt32, UInt32, Nil).new(@@procs[25], Pointer(Void).null).call(target.to_u32!, id.to_u32!)
+    Proc(UInt32, UInt32, Nil).new(address(25), Pointer(Void).null).call(target.to_u32!, id.to_u32!)
   end
 
   # Calls `glBindVertexArray`.
   @[AlwaysInline]
   def self.bind_vertex_array(array : Int) : Nil
-    Proc(UInt32, Nil).new(@@procs[26], Pointer(Void).null).call(array.to_u32!)
+    Proc(UInt32, Nil).new(address(26), Pointer(Void).null).call(array.to_u32!)
   end
 
   # Calls `glBindVertexBuffer`.
   @[AlwaysInline]
   def self.bind_vertex_buffer(bindingindex : Int, buffer : Int, offset : Int, stride : Int) : Nil
-    Proc(UInt32, UInt32, LibC::SSizeT, Int32, Nil).new(@@procs[27], Pointer(Void).null).call(bindingindex.to_u32!, buffer.to_u32!, offset.to_i64!, stride.to_i32!)
+    Proc(UInt32, UInt32, LibC::SSizeT, Int32, Nil).new(address(27), Pointer(Void).null).call(bindingindex.to_u32!, buffer.to_u32!, offset.to_i64!, stride.to_i32!)
   end
 
   # Calls `glBindVertexBuffers`.
   @[AlwaysInline]
   def self.bind_vertex_buffers(first : Int, count : Int, buffers : Pointer(UInt32)?, offsets : Pointer(LibC::SSizeT)?, strides : Pointer(Int32)?) : Nil
-    Proc(UInt32, Int32, Pointer(UInt32), Pointer(LibC::SSizeT), Pointer(Int32), Nil).new(@@procs[28], Pointer(Void).null).call(first.to_u32!, count.to_i32!, (buffers || Pointer(UInt32).null), (offsets || Pointer(LibC::SSizeT).null), (strides || Pointer(Int32).null))
+    Proc(UInt32, Int32, Pointer(UInt32), Pointer(LibC::SSizeT), Pointer(Int32), Nil).new(address(28), Pointer(Void).null).call(first.to_u32!, count.to_i32!, (buffers || Pointer(UInt32).null), (offsets || Pointer(LibC::SSizeT).null), (strides || Pointer(Int32).null))
   end
 
   # Calls `glBlendBarrier`.
   @[AlwaysInline]
   def self.blend_barrier : Nil
-    Proc(Nil).new(@@procs[29], Pointer(Void).null).call
+    Proc(Nil).new(address(29), Pointer(Void).null).call
   end
 
   # Calls `glBlendColor`.
   @[AlwaysInline]
   def self.blend_color(red : Float, green : Float, blue : Float, alpha : Float) : Nil
-    Proc(Float32, Float32, Float32, Float32, Nil).new(@@procs[30], Pointer(Void).null).call(red.to_f32, green.to_f32, blue.to_f32, alpha.to_f32)
+    Proc(Float32, Float32, Float32, Float32, Nil).new(address(30), Pointer(Void).null).call(red.to_f32, green.to_f32, blue.to_f32, alpha.to_f32)
   end
 
   # Calls `glBlendEquation`.
   @[AlwaysInline]
   def self.blend_equation(mode : Int) : Nil
-    Proc(UInt32, Nil).new(@@procs[31], Pointer(Void).null).call(mode.to_u32!)
+    Proc(UInt32, Nil).new(address(31), Pointer(Void).null).call(mode.to_u32!)
   end
 
   # Calls `glBlendEquationSeparate`.
   @[AlwaysInline]
   def self.blend_equation_separate(mode_rgb : Int, mode_alpha : Int) : Nil
-    Proc(UInt32, UInt32, Nil).new(@@procs[32], Pointer(Void).null).call(mode_rgb.to_u32!, mode_alpha.to_u32!)
+    Proc(UInt32, UInt32, Nil).new(address(32), Pointer(Void).null).call(mode_rgb.to_u32!, mode_alpha.to_u32!)
   end
 
   # Calls `glBlendEquationSeparatei`.
   @[AlwaysInline]
   def self.blend_equation_separatei(buf : Int, mode_rgb : Int, mode_alpha : Int) : Nil
-    Proc(UInt32, UInt32, UInt32, Nil).new(@@procs[33], Pointer(Void).null).call(buf.to_u32!, mode_rgb.to_u32!, mode_alpha.to_u32!)
+    Proc(UInt32, UInt32, UInt32, Nil).new(address(33), Pointer(Void).null).call(buf.to_u32!, mode_rgb.to_u32!, mode_alpha.to_u32!)
   end
 
   # Calls `glBlendEquationi`.
   @[AlwaysInline]
   def self.blend_equationi(buf : Int, mode : Int) : Nil
-    Proc(UInt32, UInt32, Nil).new(@@procs[34], Pointer(Void).null).call(buf.to_u32!, mode.to_u32!)
+    Proc(UInt32, UInt32, Nil).new(address(34), Pointer(Void).null).call(buf.to_u32!, mode.to_u32!)
   end
 
   # Calls `glBlendFunc`.
   @[AlwaysInline]
   def self.blend_func(sfactor : Int, dfactor : Int) : Nil
-    Proc(UInt32, UInt32, Nil).new(@@procs[35], Pointer(Void).null).call(sfactor.to_u32!, dfactor.to_u32!)
+    Proc(UInt32, UInt32, Nil).new(address(35), Pointer(Void).null).call(sfactor.to_u32!, dfactor.to_u32!)
   end
 
   # Calls `glBlendFuncSeparate`.
   @[AlwaysInline]
   def self.blend_func_separate(sfactor_rgb : Int, dfactor_rgb : Int, sfactor_alpha : Int, dfactor_alpha : Int) : Nil
-    Proc(UInt32, UInt32, UInt32, UInt32, Nil).new(@@procs[36], Pointer(Void).null).call(sfactor_rgb.to_u32!, dfactor_rgb.to_u32!, sfactor_alpha.to_u32!, dfactor_alpha.to_u32!)
+    Proc(UInt32, UInt32, UInt32, UInt32, Nil).new(address(36), Pointer(Void).null).call(sfactor_rgb.to_u32!, dfactor_rgb.to_u32!, sfactor_alpha.to_u32!, dfactor_alpha.to_u32!)
   end
 
   # Calls `glBlendFuncSeparatei`.
   @[AlwaysInline]
   def self.blend_func_separatei(buf : Int, src_rgb : Int, dst_rgb : Int, src_alpha : Int, dst_alpha : Int) : Nil
-    Proc(UInt32, UInt32, UInt32, UInt32, UInt32, Nil).new(@@procs[37], Pointer(Void).null).call(buf.to_u32!, src_rgb.to_u32!, dst_rgb.to_u32!, src_alpha.to_u32!, dst_alpha.to_u32!)
+    Proc(UInt32, UInt32, UInt32, UInt32, UInt32, Nil).new(address(37), Pointer(Void).null).call(buf.to_u32!, src_rgb.to_u32!, dst_rgb.to_u32!, src_alpha.to_u32!, dst_alpha.to_u32!)
   end
 
   # Calls `glBlendFunci`.
   @[AlwaysInline]
   def self.blend_funci(buf : Int, src : Int, dst : Int) : Nil
-    Proc(UInt32, UInt32, UInt32, Nil).new(@@procs[38], Pointer(Void).null).call(buf.to_u32!, src.to_u32!, dst.to_u32!)
+    Proc(UInt32, UInt32, UInt32, Nil).new(address(38), Pointer(Void).null).call(buf.to_u32!, src.to_u32!, dst.to_u32!)
   end
 
   # Calls `glBlitFramebuffer`.
   @[AlwaysInline]
   def self.blit_framebuffer(src_x0 : Int, src_y0 : Int, src_x1 : Int, src_y1 : Int, dst_x0 : Int, dst_y0 : Int, dst_x1 : Int, dst_y1 : Int, mask : Int, filter : Int) : Nil
-    Proc(Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, UInt32, UInt32, Nil).new(@@procs[39], Pointer(Void).null).call(src_x0.to_i32!, src_y0.to_i32!, src_x1.to_i32!, src_y1.to_i32!, dst_x0.to_i32!, dst_y0.to_i32!, dst_x1.to_i32!, dst_y1.to_i32!, mask.to_u32!, filter.to_u32!)
+    Proc(Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, UInt32, UInt32, Nil).new(address(39), Pointer(Void).null).call(src_x0.to_i32!, src_y0.to_i32!, src_x1.to_i32!, src_y1.to_i32!, dst_x0.to_i32!, dst_y0.to_i32!, dst_x1.to_i32!, dst_y1.to_i32!, mask.to_u32!, filter.to_u32!)
   end
 
   # Calls `glBlitNamedFramebuffer`.
   @[AlwaysInline]
   def self.blit_named_framebuffer(read_framebuffer : Int, draw_framebuffer : Int, src_x0 : Int, src_y0 : Int, src_x1 : Int, src_y1 : Int, dst_x0 : Int, dst_y0 : Int, dst_x1 : Int, dst_y1 : Int, mask : Int, filter : Int) : Nil
-    Proc(UInt32, UInt32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, UInt32, UInt32, Nil).new(@@procs[40], Pointer(Void).null).call(read_framebuffer.to_u32!, draw_framebuffer.to_u32!, src_x0.to_i32!, src_y0.to_i32!, src_x1.to_i32!, src_y1.to_i32!, dst_x0.to_i32!, dst_y0.to_i32!, dst_x1.to_i32!, dst_y1.to_i32!, mask.to_u32!, filter.to_u32!)
+    Proc(UInt32, UInt32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, UInt32, UInt32, Nil).new(address(40), Pointer(Void).null).call(read_framebuffer.to_u32!, draw_framebuffer.to_u32!, src_x0.to_i32!, src_y0.to_i32!, src_x1.to_i32!, src_y1.to_i32!, dst_x0.to_i32!, dst_y0.to_i32!, dst_x1.to_i32!, dst_y1.to_i32!, mask.to_u32!, filter.to_u32!)
   end
 
   # Calls `glBufferData`.
   @[AlwaysInline]
   def self.buffer_data(target : Int, size : Int, data : Pointer?, usage : Int) : Nil
-    Proc(UInt32, LibC::SSizeT, Pointer(Void), UInt32, Nil).new(@@procs[41], Pointer(Void).null).call(target.to_u32!, size.to_i64!, (data ? data.as(Void*) : Pointer(Void).null), usage.to_u32!)
+    Proc(UInt32, LibC::SSizeT, Pointer(Void), UInt32, Nil).new(address(41), Pointer(Void).null).call(target.to_u32!, size.to_i64!, (data ? data.as(Void*) : Pointer(Void).null), usage.to_u32!)
   end
 
   # Calls `glBufferStorage`.
   @[AlwaysInline]
   def self.buffer_storage(target : Int, size : Int, data : Pointer?, flags : Int) : Nil
-    Proc(UInt32, LibC::SSizeT, Pointer(Void), UInt32, Nil).new(@@procs[42], Pointer(Void).null).call(target.to_u32!, size.to_i64!, (data ? data.as(Void*) : Pointer(Void).null), flags.to_u32!)
+    Proc(UInt32, LibC::SSizeT, Pointer(Void), UInt32, Nil).new(address(42), Pointer(Void).null).call(target.to_u32!, size.to_i64!, (data ? data.as(Void*) : Pointer(Void).null), flags.to_u32!)
   end
 
   # Calls `glBufferStorageEXT`.
   @[AlwaysInline]
   def self.buffer_storage_ext(target : Int, size : Int, data : Pointer?, flags : Int) : Nil
-    Proc(UInt32, LibC::SSizeT, Pointer(Void), UInt32, Nil).new(@@procs[43], Pointer(Void).null).call(target.to_u32!, size.to_i64!, (data ? data.as(Void*) : Pointer(Void).null), flags.to_u32!)
+    Proc(UInt32, LibC::SSizeT, Pointer(Void), UInt32, Nil).new(address(43), Pointer(Void).null).call(target.to_u32!, size.to_i64!, (data ? data.as(Void*) : Pointer(Void).null), flags.to_u32!)
   end
 
   # Calls `glBufferSubData`.
   @[AlwaysInline]
   def self.buffer_sub_data(target : Int, offset : Int, size : Int, data : Pointer?) : Nil
-    Proc(UInt32, LibC::SSizeT, LibC::SSizeT, Pointer(Void), Nil).new(@@procs[44], Pointer(Void).null).call(target.to_u32!, offset.to_i64!, size.to_i64!, (data ? data.as(Void*) : Pointer(Void).null))
+    Proc(UInt32, LibC::SSizeT, LibC::SSizeT, Pointer(Void), Nil).new(address(44), Pointer(Void).null).call(target.to_u32!, offset.to_i64!, size.to_i64!, (data ? data.as(Void*) : Pointer(Void).null))
   end
 
   # Calls `glCheckFramebufferStatus`.
   @[AlwaysInline]
   def self.check_framebuffer_status(target : Int) : UInt32
-    Proc(UInt32, UInt32).new(@@procs[45], Pointer(Void).null).call(target.to_u32!)
+    Proc(UInt32, UInt32).new(address(45), Pointer(Void).null).call(target.to_u32!)
   end
 
   # Calls `glCheckNamedFramebufferStatus`.
   @[AlwaysInline]
   def self.check_named_framebuffer_status(framebuffer : Int, target : Int) : UInt32
-    Proc(UInt32, UInt32, UInt32).new(@@procs[46], Pointer(Void).null).call(framebuffer.to_u32!, target.to_u32!)
+    Proc(UInt32, UInt32, UInt32).new(address(46), Pointer(Void).null).call(framebuffer.to_u32!, target.to_u32!)
   end
 
   # Calls `glClampColor`.
   @[AlwaysInline]
   def self.clamp_color(target : Int, clamp : Int) : Nil
-    Proc(UInt32, UInt32, Nil).new(@@procs[47], Pointer(Void).null).call(target.to_u32!, clamp.to_u32!)
+    Proc(UInt32, UInt32, Nil).new(address(47), Pointer(Void).null).call(target.to_u32!, clamp.to_u32!)
   end
 
   # Calls `glClear`.
   @[AlwaysInline]
   def self.clear(mask : Int) : Nil
-    Proc(UInt32, Nil).new(@@procs[48], Pointer(Void).null).call(mask.to_u32!)
+    Proc(UInt32, Nil).new(address(48), Pointer(Void).null).call(mask.to_u32!)
   end
 
   # Calls `glClearBufferData`.
   @[AlwaysInline]
   def self.clear_buffer_data(target : Int, internalformat : Int, format : Int, type_ : Int, data : Pointer?) : Nil
-    Proc(UInt32, UInt32, UInt32, UInt32, Pointer(Void), Nil).new(@@procs[49], Pointer(Void).null).call(target.to_u32!, internalformat.to_u32!, format.to_u32!, type_.to_u32!, (data ? data.as(Void*) : Pointer(Void).null))
+    Proc(UInt32, UInt32, UInt32, UInt32, Pointer(Void), Nil).new(address(49), Pointer(Void).null).call(target.to_u32!, internalformat.to_u32!, format.to_u32!, type_.to_u32!, (data ? data.as(Void*) : Pointer(Void).null))
   end
 
   # Calls `glClearBufferSubData`.
   @[AlwaysInline]
   def self.clear_buffer_sub_data(target : Int, internalformat : Int, offset : Int, size : Int, format : Int, type_ : Int, data : Pointer?) : Nil
-    Proc(UInt32, UInt32, LibC::SSizeT, LibC::SSizeT, UInt32, UInt32, Pointer(Void), Nil).new(@@procs[50], Pointer(Void).null).call(target.to_u32!, internalformat.to_u32!, offset.to_i64!, size.to_i64!, format.to_u32!, type_.to_u32!, (data ? data.as(Void*) : Pointer(Void).null))
+    Proc(UInt32, UInt32, LibC::SSizeT, LibC::SSizeT, UInt32, UInt32, Pointer(Void), Nil).new(address(50), Pointer(Void).null).call(target.to_u32!, internalformat.to_u32!, offset.to_i64!, size.to_i64!, format.to_u32!, type_.to_u32!, (data ? data.as(Void*) : Pointer(Void).null))
   end
 
   # Calls `glClearBufferfi`.
   @[AlwaysInline]
   def self.clear_bufferfi(buffer : Int, drawbuffer : Int, depth : Float, stencil : Int) : Nil
-    Proc(UInt32, Int32, Float32, Int32, Nil).new(@@procs[51], Pointer(Void).null).call(buffer.to_u32!, drawbuffer.to_i32!, depth.to_f32, stencil.to_i32!)
+    Proc(UInt32, Int32, Float32, Int32, Nil).new(address(51), Pointer(Void).null).call(buffer.to_u32!, drawbuffer.to_i32!, depth.to_f32, stencil.to_i32!)
   end
 
   # Calls `glClearBufferfv`.
   @[AlwaysInline]
   def self.clear_bufferfv(buffer : Int, drawbuffer : Int, value : Pointer(Float32)?) : Nil
-    Proc(UInt32, Int32, Pointer(Float32), Nil).new(@@procs[52], Pointer(Void).null).call(buffer.to_u32!, drawbuffer.to_i32!, (value || Pointer(Float32).null))
+    Proc(UInt32, Int32, Pointer(Float32), Nil).new(address(52), Pointer(Void).null).call(buffer.to_u32!, drawbuffer.to_i32!, (value || Pointer(Float32).null))
   end
 
   # Calls `glClearBufferiv`.
   @[AlwaysInline]
   def self.clear_bufferiv(buffer : Int, drawbuffer : Int, value : Pointer(Int32)?) : Nil
-    Proc(UInt32, Int32, Pointer(Int32), Nil).new(@@procs[53], Pointer(Void).null).call(buffer.to_u32!, drawbuffer.to_i32!, (value || Pointer(Int32).null))
+    Proc(UInt32, Int32, Pointer(Int32), Nil).new(address(53), Pointer(Void).null).call(buffer.to_u32!, drawbuffer.to_i32!, (value || Pointer(Int32).null))
   end
 
   # Calls `glClearBufferuiv`.
   @[AlwaysInline]
   def self.clear_bufferuiv(buffer : Int, drawbuffer : Int, value : Pointer(UInt32)?) : Nil
-    Proc(UInt32, Int32, Pointer(UInt32), Nil).new(@@procs[54], Pointer(Void).null).call(buffer.to_u32!, drawbuffer.to_i32!, (value || Pointer(UInt32).null))
+    Proc(UInt32, Int32, Pointer(UInt32), Nil).new(address(54), Pointer(Void).null).call(buffer.to_u32!, drawbuffer.to_i32!, (value || Pointer(UInt32).null))
   end
 
   # Calls `glClearColor`.
   @[AlwaysInline]
   def self.clear_color(red : Float, green : Float, blue : Float, alpha : Float) : Nil
-    Proc(Float32, Float32, Float32, Float32, Nil).new(@@procs[55], Pointer(Void).null).call(red.to_f32, green.to_f32, blue.to_f32, alpha.to_f32)
+    Proc(Float32, Float32, Float32, Float32, Nil).new(address(55), Pointer(Void).null).call(red.to_f32, green.to_f32, blue.to_f32, alpha.to_f32)
   end
 
   # Calls `glClearDepth`.
   @[AlwaysInline]
   def self.clear_depth(depth : Float) : Nil
-    Proc(Float64, Nil).new(@@procs[56], Pointer(Void).null).call(depth.to_f64)
+    Proc(Float64, Nil).new(address(56), Pointer(Void).null).call(depth.to_f64)
   end
 
   # Calls `glClearDepthf`.
   @[AlwaysInline]
   def self.clear_depthf(d : Float) : Nil
-    Proc(Float32, Nil).new(@@procs[57], Pointer(Void).null).call(d.to_f32)
+    Proc(Float32, Nil).new(address(57), Pointer(Void).null).call(d.to_f32)
   end
 
   # Calls `glClearNamedBufferData`.
   @[AlwaysInline]
   def self.clear_named_buffer_data(buffer : Int, internalformat : Int, format : Int, type_ : Int, data : Pointer?) : Nil
-    Proc(UInt32, UInt32, UInt32, UInt32, Pointer(Void), Nil).new(@@procs[58], Pointer(Void).null).call(buffer.to_u32!, internalformat.to_u32!, format.to_u32!, type_.to_u32!, (data ? data.as(Void*) : Pointer(Void).null))
+    Proc(UInt32, UInt32, UInt32, UInt32, Pointer(Void), Nil).new(address(58), Pointer(Void).null).call(buffer.to_u32!, internalformat.to_u32!, format.to_u32!, type_.to_u32!, (data ? data.as(Void*) : Pointer(Void).null))
   end
 
   # Calls `glClearNamedBufferSubData`.
   @[AlwaysInline]
   def self.clear_named_buffer_sub_data(buffer : Int, internalformat : Int, offset : Int, size : Int, format : Int, type_ : Int, data : Pointer?) : Nil
-    Proc(UInt32, UInt32, LibC::SSizeT, LibC::SSizeT, UInt32, UInt32, Pointer(Void), Nil).new(@@procs[59], Pointer(Void).null).call(buffer.to_u32!, internalformat.to_u32!, offset.to_i64!, size.to_i64!, format.to_u32!, type_.to_u32!, (data ? data.as(Void*) : Pointer(Void).null))
+    Proc(UInt32, UInt32, LibC::SSizeT, LibC::SSizeT, UInt32, UInt32, Pointer(Void), Nil).new(address(59), Pointer(Void).null).call(buffer.to_u32!, internalformat.to_u32!, offset.to_i64!, size.to_i64!, format.to_u32!, type_.to_u32!, (data ? data.as(Void*) : Pointer(Void).null))
   end
 
   # Calls `glClearNamedFramebufferfi`.
   @[AlwaysInline]
   def self.clear_named_framebufferfi(framebuffer : Int, buffer : Int, drawbuffer : Int, depth : Float, stencil : Int) : Nil
-    Proc(UInt32, UInt32, Int32, Float32, Int32, Nil).new(@@procs[60], Pointer(Void).null).call(framebuffer.to_u32!, buffer.to_u32!, drawbuffer.to_i32!, depth.to_f32, stencil.to_i32!)
+    Proc(UInt32, UInt32, Int32, Float32, Int32, Nil).new(address(60), Pointer(Void).null).call(framebuffer.to_u32!, buffer.to_u32!, drawbuffer.to_i32!, depth.to_f32, stencil.to_i32!)
   end
 
   # Calls `glClearNamedFramebufferfv`.
   @[AlwaysInline]
   def self.clear_named_framebufferfv(framebuffer : Int, buffer : Int, drawbuffer : Int, value : Pointer(Float32)?) : Nil
-    Proc(UInt32, UInt32, Int32, Pointer(Float32), Nil).new(@@procs[61], Pointer(Void).null).call(framebuffer.to_u32!, buffer.to_u32!, drawbuffer.to_i32!, (value || Pointer(Float32).null))
+    Proc(UInt32, UInt32, Int32, Pointer(Float32), Nil).new(address(61), Pointer(Void).null).call(framebuffer.to_u32!, buffer.to_u32!, drawbuffer.to_i32!, (value || Pointer(Float32).null))
   end
 
   # Calls `glClearNamedFramebufferiv`.
   @[AlwaysInline]
   def self.clear_named_framebufferiv(framebuffer : Int, buffer : Int, drawbuffer : Int, value : Pointer(Int32)?) : Nil
-    Proc(UInt32, UInt32, Int32, Pointer(Int32), Nil).new(@@procs[62], Pointer(Void).null).call(framebuffer.to_u32!, buffer.to_u32!, drawbuffer.to_i32!, (value || Pointer(Int32).null))
+    Proc(UInt32, UInt32, Int32, Pointer(Int32), Nil).new(address(62), Pointer(Void).null).call(framebuffer.to_u32!, buffer.to_u32!, drawbuffer.to_i32!, (value || Pointer(Int32).null))
   end
 
   # Calls `glClearNamedFramebufferuiv`.
   @[AlwaysInline]
   def self.clear_named_framebufferuiv(framebuffer : Int, buffer : Int, drawbuffer : Int, value : Pointer(UInt32)?) : Nil
-    Proc(UInt32, UInt32, Int32, Pointer(UInt32), Nil).new(@@procs[63], Pointer(Void).null).call(framebuffer.to_u32!, buffer.to_u32!, drawbuffer.to_i32!, (value || Pointer(UInt32).null))
+    Proc(UInt32, UInt32, Int32, Pointer(UInt32), Nil).new(address(63), Pointer(Void).null).call(framebuffer.to_u32!, buffer.to_u32!, drawbuffer.to_i32!, (value || Pointer(UInt32).null))
   end
 
   # Calls `glClearStencil`.
   @[AlwaysInline]
   def self.clear_stencil(s : Int) : Nil
-    Proc(Int32, Nil).new(@@procs[64], Pointer(Void).null).call(s.to_i32!)
+    Proc(Int32, Nil).new(address(64), Pointer(Void).null).call(s.to_i32!)
   end
 
   # Calls `glClearTexImage`.
   @[AlwaysInline]
   def self.clear_tex_image(texture : Int, level : Int, format : Int, type_ : Int, data : Pointer?) : Nil
-    Proc(UInt32, Int32, UInt32, UInt32, Pointer(Void), Nil).new(@@procs[65], Pointer(Void).null).call(texture.to_u32!, level.to_i32!, format.to_u32!, type_.to_u32!, (data ? data.as(Void*) : Pointer(Void).null))
+    Proc(UInt32, Int32, UInt32, UInt32, Pointer(Void), Nil).new(address(65), Pointer(Void).null).call(texture.to_u32!, level.to_i32!, format.to_u32!, type_.to_u32!, (data ? data.as(Void*) : Pointer(Void).null))
   end
 
   # Calls `glClearTexSubImage`.
   @[AlwaysInline]
   def self.clear_tex_sub_image(texture : Int, level : Int, xoffset : Int, yoffset : Int, zoffset : Int, width : Int, height : Int, depth : Int, format : Int, type_ : Int, data : Pointer?) : Nil
-    Proc(UInt32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, UInt32, UInt32, Pointer(Void), Nil).new(@@procs[66], Pointer(Void).null).call(texture.to_u32!, level.to_i32!, xoffset.to_i32!, yoffset.to_i32!, zoffset.to_i32!, width.to_i32!, height.to_i32!, depth.to_i32!, format.to_u32!, type_.to_u32!, (data ? data.as(Void*) : Pointer(Void).null))
+    Proc(UInt32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, UInt32, UInt32, Pointer(Void), Nil).new(address(66), Pointer(Void).null).call(texture.to_u32!, level.to_i32!, xoffset.to_i32!, yoffset.to_i32!, zoffset.to_i32!, width.to_i32!, height.to_i32!, depth.to_i32!, format.to_u32!, type_.to_u32!, (data ? data.as(Void*) : Pointer(Void).null))
   end
 
   # Calls `glClientWaitSync`.
   @[AlwaysInline]
   def self.client_wait_sync(sync : Void*, flags : Int, timeout : Int) : UInt32
-    Proc(Void*, UInt32, UInt64, UInt32).new(@@procs[67], Pointer(Void).null).call(sync, flags.to_u32!, timeout.to_u64!)
+    Proc(Void*, UInt32, UInt64, UInt32).new(address(67), Pointer(Void).null).call(sync, flags.to_u32!, timeout.to_u64!)
   end
 
   # Calls `glClipControl`.
   @[AlwaysInline]
   def self.clip_control(origin : Int, depth : Int) : Nil
-    Proc(UInt32, UInt32, Nil).new(@@procs[68], Pointer(Void).null).call(origin.to_u32!, depth.to_u32!)
+    Proc(UInt32, UInt32, Nil).new(address(68), Pointer(Void).null).call(origin.to_u32!, depth.to_u32!)
   end
 
   # Calls `glColorMask`.
   @[AlwaysInline]
   def self.color_mask(red : Bool, green : Bool, blue : Bool, alpha : Bool) : Nil
-    Proc(UInt8, UInt8, UInt8, UInt8, Nil).new(@@procs[69], Pointer(Void).null).call(red ? 1_u8 : 0_u8, green ? 1_u8 : 0_u8, blue ? 1_u8 : 0_u8, alpha ? 1_u8 : 0_u8)
+    Proc(UInt8, UInt8, UInt8, UInt8, Nil).new(address(69), Pointer(Void).null).call(red ? 1_u8 : 0_u8, green ? 1_u8 : 0_u8, blue ? 1_u8 : 0_u8, alpha ? 1_u8 : 0_u8)
   end
 
   # Calls `glColorMaski`.
   @[AlwaysInline]
   def self.color_maski(index : Int, r : Bool, g : Bool, b : Bool, a : Bool) : Nil
-    Proc(UInt32, UInt8, UInt8, UInt8, UInt8, Nil).new(@@procs[70], Pointer(Void).null).call(index.to_u32!, r ? 1_u8 : 0_u8, g ? 1_u8 : 0_u8, b ? 1_u8 : 0_u8, a ? 1_u8 : 0_u8)
+    Proc(UInt32, UInt8, UInt8, UInt8, UInt8, Nil).new(address(70), Pointer(Void).null).call(index.to_u32!, r ? 1_u8 : 0_u8, g ? 1_u8 : 0_u8, b ? 1_u8 : 0_u8, a ? 1_u8 : 0_u8)
   end
 
   # Calls `glCompileShader`.
   @[AlwaysInline]
   def self.compile_shader(shader : Int) : Nil
-    Proc(UInt32, Nil).new(@@procs[71], Pointer(Void).null).call(shader.to_u32!)
+    Proc(UInt32, Nil).new(address(71), Pointer(Void).null).call(shader.to_u32!)
   end
 
   # Calls `glCompressedTexImage1D`.
   @[AlwaysInline]
   def self.compressed_tex_image1d(target : Int, level : Int, internalformat : Int, width : Int, border : Int, image_size : Int, data : Pointer?) : Nil
-    Proc(UInt32, Int32, UInt32, Int32, Int32, Int32, Pointer(Void), Nil).new(@@procs[72], Pointer(Void).null).call(target.to_u32!, level.to_i32!, internalformat.to_u32!, width.to_i32!, border.to_i32!, image_size.to_i32!, (data ? data.as(Void*) : Pointer(Void).null))
+    Proc(UInt32, Int32, UInt32, Int32, Int32, Int32, Pointer(Void), Nil).new(address(72), Pointer(Void).null).call(target.to_u32!, level.to_i32!, internalformat.to_u32!, width.to_i32!, border.to_i32!, image_size.to_i32!, (data ? data.as(Void*) : Pointer(Void).null))
   end
 
   # Calls `glCompressedTexImage2D`.
   @[AlwaysInline]
   def self.compressed_tex_image2d(target : Int, level : Int, internalformat : Int, width : Int, height : Int, border : Int, image_size : Int, data : Pointer?) : Nil
-    Proc(UInt32, Int32, UInt32, Int32, Int32, Int32, Int32, Pointer(Void), Nil).new(@@procs[73], Pointer(Void).null).call(target.to_u32!, level.to_i32!, internalformat.to_u32!, width.to_i32!, height.to_i32!, border.to_i32!, image_size.to_i32!, (data ? data.as(Void*) : Pointer(Void).null))
+    Proc(UInt32, Int32, UInt32, Int32, Int32, Int32, Int32, Pointer(Void), Nil).new(address(73), Pointer(Void).null).call(target.to_u32!, level.to_i32!, internalformat.to_u32!, width.to_i32!, height.to_i32!, border.to_i32!, image_size.to_i32!, (data ? data.as(Void*) : Pointer(Void).null))
   end
 
   # Calls `glCompressedTexImage3D`.
   @[AlwaysInline]
   def self.compressed_tex_image3d(target : Int, level : Int, internalformat : Int, width : Int, height : Int, depth : Int, border : Int, image_size : Int, data : Pointer?) : Nil
-    Proc(UInt32, Int32, UInt32, Int32, Int32, Int32, Int32, Int32, Pointer(Void), Nil).new(@@procs[74], Pointer(Void).null).call(target.to_u32!, level.to_i32!, internalformat.to_u32!, width.to_i32!, height.to_i32!, depth.to_i32!, border.to_i32!, image_size.to_i32!, (data ? data.as(Void*) : Pointer(Void).null))
+    Proc(UInt32, Int32, UInt32, Int32, Int32, Int32, Int32, Int32, Pointer(Void), Nil).new(address(74), Pointer(Void).null).call(target.to_u32!, level.to_i32!, internalformat.to_u32!, width.to_i32!, height.to_i32!, depth.to_i32!, border.to_i32!, image_size.to_i32!, (data ? data.as(Void*) : Pointer(Void).null))
   end
 
   # Calls `glCompressedTexSubImage1D`.
   @[AlwaysInline]
   def self.compressed_tex_sub_image1d(target : Int, level : Int, xoffset : Int, width : Int, format : Int, image_size : Int, data : Pointer?) : Nil
-    Proc(UInt32, Int32, Int32, Int32, UInt32, Int32, Pointer(Void), Nil).new(@@procs[75], Pointer(Void).null).call(target.to_u32!, level.to_i32!, xoffset.to_i32!, width.to_i32!, format.to_u32!, image_size.to_i32!, (data ? data.as(Void*) : Pointer(Void).null))
+    Proc(UInt32, Int32, Int32, Int32, UInt32, Int32, Pointer(Void), Nil).new(address(75), Pointer(Void).null).call(target.to_u32!, level.to_i32!, xoffset.to_i32!, width.to_i32!, format.to_u32!, image_size.to_i32!, (data ? data.as(Void*) : Pointer(Void).null))
   end
 
   # Calls `glCompressedTexSubImage2D`.
   @[AlwaysInline]
   def self.compressed_tex_sub_image2d(target : Int, level : Int, xoffset : Int, yoffset : Int, width : Int, height : Int, format : Int, image_size : Int, data : Pointer?) : Nil
-    Proc(UInt32, Int32, Int32, Int32, Int32, Int32, UInt32, Int32, Pointer(Void), Nil).new(@@procs[76], Pointer(Void).null).call(target.to_u32!, level.to_i32!, xoffset.to_i32!, yoffset.to_i32!, width.to_i32!, height.to_i32!, format.to_u32!, image_size.to_i32!, (data ? data.as(Void*) : Pointer(Void).null))
+    Proc(UInt32, Int32, Int32, Int32, Int32, Int32, UInt32, Int32, Pointer(Void), Nil).new(address(76), Pointer(Void).null).call(target.to_u32!, level.to_i32!, xoffset.to_i32!, yoffset.to_i32!, width.to_i32!, height.to_i32!, format.to_u32!, image_size.to_i32!, (data ? data.as(Void*) : Pointer(Void).null))
   end
 
   # Calls `glCompressedTexSubImage3D`.
   @[AlwaysInline]
   def self.compressed_tex_sub_image3d(target : Int, level : Int, xoffset : Int, yoffset : Int, zoffset : Int, width : Int, height : Int, depth : Int, format : Int, image_size : Int, data : Pointer?) : Nil
-    Proc(UInt32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, UInt32, Int32, Pointer(Void), Nil).new(@@procs[77], Pointer(Void).null).call(target.to_u32!, level.to_i32!, xoffset.to_i32!, yoffset.to_i32!, zoffset.to_i32!, width.to_i32!, height.to_i32!, depth.to_i32!, format.to_u32!, image_size.to_i32!, (data ? data.as(Void*) : Pointer(Void).null))
+    Proc(UInt32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, UInt32, Int32, Pointer(Void), Nil).new(address(77), Pointer(Void).null).call(target.to_u32!, level.to_i32!, xoffset.to_i32!, yoffset.to_i32!, zoffset.to_i32!, width.to_i32!, height.to_i32!, depth.to_i32!, format.to_u32!, image_size.to_i32!, (data ? data.as(Void*) : Pointer(Void).null))
   end
 
   # Calls `glCompressedTextureSubImage1D`.
   @[AlwaysInline]
   def self.compressed_texture_sub_image1d(texture : Int, level : Int, xoffset : Int, width : Int, format : Int, image_size : Int, data : Pointer?) : Nil
-    Proc(UInt32, Int32, Int32, Int32, UInt32, Int32, Pointer(Void), Nil).new(@@procs[78], Pointer(Void).null).call(texture.to_u32!, level.to_i32!, xoffset.to_i32!, width.to_i32!, format.to_u32!, image_size.to_i32!, (data ? data.as(Void*) : Pointer(Void).null))
+    Proc(UInt32, Int32, Int32, Int32, UInt32, Int32, Pointer(Void), Nil).new(address(78), Pointer(Void).null).call(texture.to_u32!, level.to_i32!, xoffset.to_i32!, width.to_i32!, format.to_u32!, image_size.to_i32!, (data ? data.as(Void*) : Pointer(Void).null))
   end
 
   # Calls `glCompressedTextureSubImage2D`.
   @[AlwaysInline]
   def self.compressed_texture_sub_image2d(texture : Int, level : Int, xoffset : Int, yoffset : Int, width : Int, height : Int, format : Int, image_size : Int, data : Pointer?) : Nil
-    Proc(UInt32, Int32, Int32, Int32, Int32, Int32, UInt32, Int32, Pointer(Void), Nil).new(@@procs[79], Pointer(Void).null).call(texture.to_u32!, level.to_i32!, xoffset.to_i32!, yoffset.to_i32!, width.to_i32!, height.to_i32!, format.to_u32!, image_size.to_i32!, (data ? data.as(Void*) : Pointer(Void).null))
+    Proc(UInt32, Int32, Int32, Int32, Int32, Int32, UInt32, Int32, Pointer(Void), Nil).new(address(79), Pointer(Void).null).call(texture.to_u32!, level.to_i32!, xoffset.to_i32!, yoffset.to_i32!, width.to_i32!, height.to_i32!, format.to_u32!, image_size.to_i32!, (data ? data.as(Void*) : Pointer(Void).null))
   end
 
   # Calls `glCompressedTextureSubImage3D`.
   @[AlwaysInline]
   def self.compressed_texture_sub_image3d(texture : Int, level : Int, xoffset : Int, yoffset : Int, zoffset : Int, width : Int, height : Int, depth : Int, format : Int, image_size : Int, data : Pointer?) : Nil
-    Proc(UInt32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, UInt32, Int32, Pointer(Void), Nil).new(@@procs[80], Pointer(Void).null).call(texture.to_u32!, level.to_i32!, xoffset.to_i32!, yoffset.to_i32!, zoffset.to_i32!, width.to_i32!, height.to_i32!, depth.to_i32!, format.to_u32!, image_size.to_i32!, (data ? data.as(Void*) : Pointer(Void).null))
+    Proc(UInt32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, UInt32, Int32, Pointer(Void), Nil).new(address(80), Pointer(Void).null).call(texture.to_u32!, level.to_i32!, xoffset.to_i32!, yoffset.to_i32!, zoffset.to_i32!, width.to_i32!, height.to_i32!, depth.to_i32!, format.to_u32!, image_size.to_i32!, (data ? data.as(Void*) : Pointer(Void).null))
   end
 
   # Calls `glCopyBufferSubData`.
   @[AlwaysInline]
   def self.copy_buffer_sub_data(read_target : Int, write_target : Int, read_offset : Int, write_offset : Int, size : Int) : Nil
-    Proc(UInt32, UInt32, LibC::SSizeT, LibC::SSizeT, LibC::SSizeT, Nil).new(@@procs[81], Pointer(Void).null).call(read_target.to_u32!, write_target.to_u32!, read_offset.to_i64!, write_offset.to_i64!, size.to_i64!)
+    Proc(UInt32, UInt32, LibC::SSizeT, LibC::SSizeT, LibC::SSizeT, Nil).new(address(81), Pointer(Void).null).call(read_target.to_u32!, write_target.to_u32!, read_offset.to_i64!, write_offset.to_i64!, size.to_i64!)
   end
 
   # Calls `glCopyImageSubData`.
   @[AlwaysInline]
   def self.copy_image_sub_data(src_name : Int, src_target : Int, src_level : Int, src_x : Int, src_y : Int, src_z : Int, dst_name : Int, dst_target : Int, dst_level : Int, dst_x : Int, dst_y : Int, dst_z : Int, src_width : Int, src_height : Int, src_depth : Int) : Nil
-    Proc(UInt32, UInt32, Int32, Int32, Int32, Int32, UInt32, UInt32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Nil).new(@@procs[82], Pointer(Void).null).call(src_name.to_u32!, src_target.to_u32!, src_level.to_i32!, src_x.to_i32!, src_y.to_i32!, src_z.to_i32!, dst_name.to_u32!, dst_target.to_u32!, dst_level.to_i32!, dst_x.to_i32!, dst_y.to_i32!, dst_z.to_i32!, src_width.to_i32!, src_height.to_i32!, src_depth.to_i32!)
+    Proc(UInt32, UInt32, Int32, Int32, Int32, Int32, UInt32, UInt32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Nil).new(address(82), Pointer(Void).null).call(src_name.to_u32!, src_target.to_u32!, src_level.to_i32!, src_x.to_i32!, src_y.to_i32!, src_z.to_i32!, dst_name.to_u32!, dst_target.to_u32!, dst_level.to_i32!, dst_x.to_i32!, dst_y.to_i32!, dst_z.to_i32!, src_width.to_i32!, src_height.to_i32!, src_depth.to_i32!)
   end
 
   # Calls `glCopyImageSubDataEXT`.
   @[AlwaysInline]
   def self.copy_image_sub_data_ext(src_name : Int, src_target : Int, src_level : Int, src_x : Int, src_y : Int, src_z : Int, dst_name : Int, dst_target : Int, dst_level : Int, dst_x : Int, dst_y : Int, dst_z : Int, src_width : Int, src_height : Int, src_depth : Int) : Nil
-    Proc(UInt32, UInt32, Int32, Int32, Int32, Int32, UInt32, UInt32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Nil).new(@@procs[83], Pointer(Void).null).call(src_name.to_u32!, src_target.to_u32!, src_level.to_i32!, src_x.to_i32!, src_y.to_i32!, src_z.to_i32!, dst_name.to_u32!, dst_target.to_u32!, dst_level.to_i32!, dst_x.to_i32!, dst_y.to_i32!, dst_z.to_i32!, src_width.to_i32!, src_height.to_i32!, src_depth.to_i32!)
+    Proc(UInt32, UInt32, Int32, Int32, Int32, Int32, UInt32, UInt32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Nil).new(address(83), Pointer(Void).null).call(src_name.to_u32!, src_target.to_u32!, src_level.to_i32!, src_x.to_i32!, src_y.to_i32!, src_z.to_i32!, dst_name.to_u32!, dst_target.to_u32!, dst_level.to_i32!, dst_x.to_i32!, dst_y.to_i32!, dst_z.to_i32!, src_width.to_i32!, src_height.to_i32!, src_depth.to_i32!)
   end
 
   # Calls `glCopyImageSubDataOES`.
   @[AlwaysInline]
   def self.copy_image_sub_data_oes(src_name : Int, src_target : Int, src_level : Int, src_x : Int, src_y : Int, src_z : Int, dst_name : Int, dst_target : Int, dst_level : Int, dst_x : Int, dst_y : Int, dst_z : Int, src_width : Int, src_height : Int, src_depth : Int) : Nil
-    Proc(UInt32, UInt32, Int32, Int32, Int32, Int32, UInt32, UInt32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Nil).new(@@procs[84], Pointer(Void).null).call(src_name.to_u32!, src_target.to_u32!, src_level.to_i32!, src_x.to_i32!, src_y.to_i32!, src_z.to_i32!, dst_name.to_u32!, dst_target.to_u32!, dst_level.to_i32!, dst_x.to_i32!, dst_y.to_i32!, dst_z.to_i32!, src_width.to_i32!, src_height.to_i32!, src_depth.to_i32!)
+    Proc(UInt32, UInt32, Int32, Int32, Int32, Int32, UInt32, UInt32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Nil).new(address(84), Pointer(Void).null).call(src_name.to_u32!, src_target.to_u32!, src_level.to_i32!, src_x.to_i32!, src_y.to_i32!, src_z.to_i32!, dst_name.to_u32!, dst_target.to_u32!, dst_level.to_i32!, dst_x.to_i32!, dst_y.to_i32!, dst_z.to_i32!, src_width.to_i32!, src_height.to_i32!, src_depth.to_i32!)
   end
 
   # Calls `glCopyNamedBufferSubData`.
   @[AlwaysInline]
   def self.copy_named_buffer_sub_data(read_buffer : Int, write_buffer : Int, read_offset : Int, write_offset : Int, size : Int) : Nil
-    Proc(UInt32, UInt32, LibC::SSizeT, LibC::SSizeT, LibC::SSizeT, Nil).new(@@procs[85], Pointer(Void).null).call(read_buffer.to_u32!, write_buffer.to_u32!, read_offset.to_i64!, write_offset.to_i64!, size.to_i64!)
+    Proc(UInt32, UInt32, LibC::SSizeT, LibC::SSizeT, LibC::SSizeT, Nil).new(address(85), Pointer(Void).null).call(read_buffer.to_u32!, write_buffer.to_u32!, read_offset.to_i64!, write_offset.to_i64!, size.to_i64!)
   end
 
   # Calls `glCopyTexImage1D`.
   @[AlwaysInline]
   def self.copy_tex_image1d(target : Int, level : Int, internalformat : Int, x : Int, y : Int, width : Int, border : Int) : Nil
-    Proc(UInt32, Int32, UInt32, Int32, Int32, Int32, Int32, Nil).new(@@procs[86], Pointer(Void).null).call(target.to_u32!, level.to_i32!, internalformat.to_u32!, x.to_i32!, y.to_i32!, width.to_i32!, border.to_i32!)
+    Proc(UInt32, Int32, UInt32, Int32, Int32, Int32, Int32, Nil).new(address(86), Pointer(Void).null).call(target.to_u32!, level.to_i32!, internalformat.to_u32!, x.to_i32!, y.to_i32!, width.to_i32!, border.to_i32!)
   end
 
   # Calls `glCopyTexImage2D`.
   @[AlwaysInline]
   def self.copy_tex_image2d(target : Int, level : Int, internalformat : Int, x : Int, y : Int, width : Int, height : Int, border : Int) : Nil
-    Proc(UInt32, Int32, UInt32, Int32, Int32, Int32, Int32, Int32, Nil).new(@@procs[87], Pointer(Void).null).call(target.to_u32!, level.to_i32!, internalformat.to_u32!, x.to_i32!, y.to_i32!, width.to_i32!, height.to_i32!, border.to_i32!)
+    Proc(UInt32, Int32, UInt32, Int32, Int32, Int32, Int32, Int32, Nil).new(address(87), Pointer(Void).null).call(target.to_u32!, level.to_i32!, internalformat.to_u32!, x.to_i32!, y.to_i32!, width.to_i32!, height.to_i32!, border.to_i32!)
   end
 
   # Calls `glCopyTexSubImage1D`.
   @[AlwaysInline]
   def self.copy_tex_sub_image1d(target : Int, level : Int, xoffset : Int, x : Int, y : Int, width : Int) : Nil
-    Proc(UInt32, Int32, Int32, Int32, Int32, Int32, Nil).new(@@procs[88], Pointer(Void).null).call(target.to_u32!, level.to_i32!, xoffset.to_i32!, x.to_i32!, y.to_i32!, width.to_i32!)
+    Proc(UInt32, Int32, Int32, Int32, Int32, Int32, Nil).new(address(88), Pointer(Void).null).call(target.to_u32!, level.to_i32!, xoffset.to_i32!, x.to_i32!, y.to_i32!, width.to_i32!)
   end
 
   # Calls `glCopyTexSubImage2D`.
   @[AlwaysInline]
   def self.copy_tex_sub_image2d(target : Int, level : Int, xoffset : Int, yoffset : Int, x : Int, y : Int, width : Int, height : Int) : Nil
-    Proc(UInt32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Nil).new(@@procs[89], Pointer(Void).null).call(target.to_u32!, level.to_i32!, xoffset.to_i32!, yoffset.to_i32!, x.to_i32!, y.to_i32!, width.to_i32!, height.to_i32!)
+    Proc(UInt32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Nil).new(address(89), Pointer(Void).null).call(target.to_u32!, level.to_i32!, xoffset.to_i32!, yoffset.to_i32!, x.to_i32!, y.to_i32!, width.to_i32!, height.to_i32!)
   end
 
   # Calls `glCopyTexSubImage3D`.
   @[AlwaysInline]
   def self.copy_tex_sub_image3d(target : Int, level : Int, xoffset : Int, yoffset : Int, zoffset : Int, x : Int, y : Int, width : Int, height : Int) : Nil
-    Proc(UInt32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Nil).new(@@procs[90], Pointer(Void).null).call(target.to_u32!, level.to_i32!, xoffset.to_i32!, yoffset.to_i32!, zoffset.to_i32!, x.to_i32!, y.to_i32!, width.to_i32!, height.to_i32!)
+    Proc(UInt32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Nil).new(address(90), Pointer(Void).null).call(target.to_u32!, level.to_i32!, xoffset.to_i32!, yoffset.to_i32!, zoffset.to_i32!, x.to_i32!, y.to_i32!, width.to_i32!, height.to_i32!)
   end
 
   # Calls `glCopyTextureSubImage1D`.
   @[AlwaysInline]
   def self.copy_texture_sub_image1d(texture : Int, level : Int, xoffset : Int, x : Int, y : Int, width : Int) : Nil
-    Proc(UInt32, Int32, Int32, Int32, Int32, Int32, Nil).new(@@procs[91], Pointer(Void).null).call(texture.to_u32!, level.to_i32!, xoffset.to_i32!, x.to_i32!, y.to_i32!, width.to_i32!)
+    Proc(UInt32, Int32, Int32, Int32, Int32, Int32, Nil).new(address(91), Pointer(Void).null).call(texture.to_u32!, level.to_i32!, xoffset.to_i32!, x.to_i32!, y.to_i32!, width.to_i32!)
   end
 
   # Calls `glCopyTextureSubImage2D`.
   @[AlwaysInline]
   def self.copy_texture_sub_image2d(texture : Int, level : Int, xoffset : Int, yoffset : Int, x : Int, y : Int, width : Int, height : Int) : Nil
-    Proc(UInt32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Nil).new(@@procs[92], Pointer(Void).null).call(texture.to_u32!, level.to_i32!, xoffset.to_i32!, yoffset.to_i32!, x.to_i32!, y.to_i32!, width.to_i32!, height.to_i32!)
+    Proc(UInt32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Nil).new(address(92), Pointer(Void).null).call(texture.to_u32!, level.to_i32!, xoffset.to_i32!, yoffset.to_i32!, x.to_i32!, y.to_i32!, width.to_i32!, height.to_i32!)
   end
 
   # Calls `glCopyTextureSubImage3D`.
   @[AlwaysInline]
   def self.copy_texture_sub_image3d(texture : Int, level : Int, xoffset : Int, yoffset : Int, zoffset : Int, x : Int, y : Int, width : Int, height : Int) : Nil
-    Proc(UInt32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Nil).new(@@procs[93], Pointer(Void).null).call(texture.to_u32!, level.to_i32!, xoffset.to_i32!, yoffset.to_i32!, zoffset.to_i32!, x.to_i32!, y.to_i32!, width.to_i32!, height.to_i32!)
+    Proc(UInt32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Nil).new(address(93), Pointer(Void).null).call(texture.to_u32!, level.to_i32!, xoffset.to_i32!, yoffset.to_i32!, zoffset.to_i32!, x.to_i32!, y.to_i32!, width.to_i32!, height.to_i32!)
   end
 
   # Calls `glCreateBuffers`.
   @[AlwaysInline]
   def self.create_buffers(n : Int, buffers : Pointer(UInt32)?) : Nil
-    Proc(Int32, Pointer(UInt32), Nil).new(@@procs[94], Pointer(Void).null).call(n.to_i32!, (buffers || Pointer(UInt32).null))
+    Proc(Int32, Pointer(UInt32), Nil).new(address(94), Pointer(Void).null).call(n.to_i32!, (buffers || Pointer(UInt32).null))
   end
 
   # Calls `glCreateFramebuffers`.
   @[AlwaysInline]
   def self.create_framebuffers(n : Int, framebuffers : Pointer(UInt32)?) : Nil
-    Proc(Int32, Pointer(UInt32), Nil).new(@@procs[95], Pointer(Void).null).call(n.to_i32!, (framebuffers || Pointer(UInt32).null))
+    Proc(Int32, Pointer(UInt32), Nil).new(address(95), Pointer(Void).null).call(n.to_i32!, (framebuffers || Pointer(UInt32).null))
   end
 
   # Calls `glCreateProgram`.
   @[AlwaysInline]
   def self.create_program : UInt32
-    Proc(UInt32).new(@@procs[96], Pointer(Void).null).call
+    Proc(UInt32).new(address(96), Pointer(Void).null).call
   end
 
   # Calls `glCreateProgramPipelines`.
   @[AlwaysInline]
   def self.create_program_pipelines(n : Int, pipelines : Pointer(UInt32)?) : Nil
-    Proc(Int32, Pointer(UInt32), Nil).new(@@procs[97], Pointer(Void).null).call(n.to_i32!, (pipelines || Pointer(UInt32).null))
+    Proc(Int32, Pointer(UInt32), Nil).new(address(97), Pointer(Void).null).call(n.to_i32!, (pipelines || Pointer(UInt32).null))
   end
 
   # Calls `glCreateQueries`.
   @[AlwaysInline]
   def self.create_queries(target : Int, n : Int, ids : Pointer(UInt32)?) : Nil
-    Proc(UInt32, Int32, Pointer(UInt32), Nil).new(@@procs[98], Pointer(Void).null).call(target.to_u32!, n.to_i32!, (ids || Pointer(UInt32).null))
+    Proc(UInt32, Int32, Pointer(UInt32), Nil).new(address(98), Pointer(Void).null).call(target.to_u32!, n.to_i32!, (ids || Pointer(UInt32).null))
   end
 
   # Calls `glCreateRenderbuffers`.
   @[AlwaysInline]
   def self.create_renderbuffers(n : Int, renderbuffers : Pointer(UInt32)?) : Nil
-    Proc(Int32, Pointer(UInt32), Nil).new(@@procs[99], Pointer(Void).null).call(n.to_i32!, (renderbuffers || Pointer(UInt32).null))
+    Proc(Int32, Pointer(UInt32), Nil).new(address(99), Pointer(Void).null).call(n.to_i32!, (renderbuffers || Pointer(UInt32).null))
   end
 
   # Calls `glCreateSamplers`.
   @[AlwaysInline]
   def self.create_samplers(n : Int, samplers : Pointer(UInt32)?) : Nil
-    Proc(Int32, Pointer(UInt32), Nil).new(@@procs[100], Pointer(Void).null).call(n.to_i32!, (samplers || Pointer(UInt32).null))
+    Proc(Int32, Pointer(UInt32), Nil).new(address(100), Pointer(Void).null).call(n.to_i32!, (samplers || Pointer(UInt32).null))
   end
 
   # Calls `glCreateShader`.
   @[AlwaysInline]
   def self.create_shader(type_ : Int) : UInt32
-    Proc(UInt32, UInt32).new(@@procs[101], Pointer(Void).null).call(type_.to_u32!)
+    Proc(UInt32, UInt32).new(address(101), Pointer(Void).null).call(type_.to_u32!)
   end
 
   # Calls `glCreateShaderProgramv`.
   @[AlwaysInline]
   def self.create_shader_programv(type_ : Int, count : Int, strings : Pointer(Pointer(UInt8))?) : UInt32
-    Proc(UInt32, Int32, Pointer(Pointer(UInt8)), UInt32).new(@@procs[102], Pointer(Void).null).call(type_.to_u32!, count.to_i32!, (strings || Pointer(Pointer(UInt8)).null))
+    Proc(UInt32, Int32, Pointer(Pointer(UInt8)), UInt32).new(address(102), Pointer(Void).null).call(type_.to_u32!, count.to_i32!, (strings || Pointer(Pointer(UInt8)).null))
   end
 
   # Calls `glCreateTextures`.
   @[AlwaysInline]
   def self.create_textures(target : Int, n : Int, textures : Pointer(UInt32)?) : Nil
-    Proc(UInt32, Int32, Pointer(UInt32), Nil).new(@@procs[103], Pointer(Void).null).call(target.to_u32!, n.to_i32!, (textures || Pointer(UInt32).null))
+    Proc(UInt32, Int32, Pointer(UInt32), Nil).new(address(103), Pointer(Void).null).call(target.to_u32!, n.to_i32!, (textures || Pointer(UInt32).null))
   end
 
   # Calls `glCreateTransformFeedbacks`.
   @[AlwaysInline]
   def self.create_transform_feedbacks(n : Int, ids : Pointer(UInt32)?) : Nil
-    Proc(Int32, Pointer(UInt32), Nil).new(@@procs[104], Pointer(Void).null).call(n.to_i32!, (ids || Pointer(UInt32).null))
+    Proc(Int32, Pointer(UInt32), Nil).new(address(104), Pointer(Void).null).call(n.to_i32!, (ids || Pointer(UInt32).null))
   end
 
   # Calls `glCreateVertexArrays`.
   @[AlwaysInline]
   def self.create_vertex_arrays(n : Int, arrays : Pointer(UInt32)?) : Nil
-    Proc(Int32, Pointer(UInt32), Nil).new(@@procs[105], Pointer(Void).null).call(n.to_i32!, (arrays || Pointer(UInt32).null))
+    Proc(Int32, Pointer(UInt32), Nil).new(address(105), Pointer(Void).null).call(n.to_i32!, (arrays || Pointer(UInt32).null))
   end
 
   # Calls `glCullFace`.
   @[AlwaysInline]
   def self.cull_face(mode : Int) : Nil
-    Proc(UInt32, Nil).new(@@procs[106], Pointer(Void).null).call(mode.to_u32!)
+    Proc(UInt32, Nil).new(address(106), Pointer(Void).null).call(mode.to_u32!)
   end
 
   # Calls `glDebugMessageCallback`.
   @[AlwaysInline]
   def self.debug_message_callback(callback : Void*, user_param : Pointer?) : Nil
-    Proc(Void*, Pointer(Void), Nil).new(@@procs[107], Pointer(Void).null).call(callback, (user_param ? user_param.as(Void*) : Pointer(Void).null))
+    Proc(Void*, Pointer(Void), Nil).new(address(107), Pointer(Void).null).call(callback, (user_param ? user_param.as(Void*) : Pointer(Void).null))
   end
 
   # Calls `glDebugMessageCallbackKHR`.
   @[AlwaysInline]
   def self.debug_message_callback_khr(callback : Void*, user_param : Pointer?) : Nil
-    Proc(Void*, Pointer(Void), Nil).new(@@procs[108], Pointer(Void).null).call(callback, (user_param ? user_param.as(Void*) : Pointer(Void).null))
+    Proc(Void*, Pointer(Void), Nil).new(address(108), Pointer(Void).null).call(callback, (user_param ? user_param.as(Void*) : Pointer(Void).null))
   end
 
   # Calls `glDebugMessageControl`.
   @[AlwaysInline]
   def self.debug_message_control(source : Int, type_ : Int, severity : Int, count : Int, ids : Pointer(UInt32)?, enabled : Bool) : Nil
-    Proc(UInt32, UInt32, UInt32, Int32, Pointer(UInt32), UInt8, Nil).new(@@procs[109], Pointer(Void).null).call(source.to_u32!, type_.to_u32!, severity.to_u32!, count.to_i32!, (ids || Pointer(UInt32).null), enabled ? 1_u8 : 0_u8)
+    Proc(UInt32, UInt32, UInt32, Int32, Pointer(UInt32), UInt8, Nil).new(address(109), Pointer(Void).null).call(source.to_u32!, type_.to_u32!, severity.to_u32!, count.to_i32!, (ids || Pointer(UInt32).null), enabled ? 1_u8 : 0_u8)
   end
 
   # Calls `glDebugMessageControlKHR`.
   @[AlwaysInline]
   def self.debug_message_control_khr(source : Int, type_ : Int, severity : Int, count : Int, ids : Pointer(UInt32)?, enabled : Bool) : Nil
-    Proc(UInt32, UInt32, UInt32, Int32, Pointer(UInt32), UInt8, Nil).new(@@procs[110], Pointer(Void).null).call(source.to_u32!, type_.to_u32!, severity.to_u32!, count.to_i32!, (ids || Pointer(UInt32).null), enabled ? 1_u8 : 0_u8)
+    Proc(UInt32, UInt32, UInt32, Int32, Pointer(UInt32), UInt8, Nil).new(address(110), Pointer(Void).null).call(source.to_u32!, type_.to_u32!, severity.to_u32!, count.to_i32!, (ids || Pointer(UInt32).null), enabled ? 1_u8 : 0_u8)
   end
 
   # Calls `glDebugMessageInsert`.
   @[AlwaysInline]
   def self.debug_message_insert(source : Int, type_ : Int, id : Int, severity : Int, length : Int, buf : Pointer(UInt8)?) : Nil
-    Proc(UInt32, UInt32, UInt32, UInt32, Int32, Pointer(UInt8), Nil).new(@@procs[111], Pointer(Void).null).call(source.to_u32!, type_.to_u32!, id.to_u32!, severity.to_u32!, length.to_i32!, (buf || Pointer(UInt8).null))
+    Proc(UInt32, UInt32, UInt32, UInt32, Int32, Pointer(UInt8), Nil).new(address(111), Pointer(Void).null).call(source.to_u32!, type_.to_u32!, id.to_u32!, severity.to_u32!, length.to_i32!, (buf || Pointer(UInt8).null))
   end
 
   # Calls `glDebugMessageInsertKHR`.
   @[AlwaysInline]
   def self.debug_message_insert_khr(source : Int, type_ : Int, id : Int, severity : Int, length : Int, buf : Pointer(UInt8)?) : Nil
-    Proc(UInt32, UInt32, UInt32, UInt32, Int32, Pointer(UInt8), Nil).new(@@procs[112], Pointer(Void).null).call(source.to_u32!, type_.to_u32!, id.to_u32!, severity.to_u32!, length.to_i32!, (buf || Pointer(UInt8).null))
+    Proc(UInt32, UInt32, UInt32, UInt32, Int32, Pointer(UInt8), Nil).new(address(112), Pointer(Void).null).call(source.to_u32!, type_.to_u32!, id.to_u32!, severity.to_u32!, length.to_i32!, (buf || Pointer(UInt8).null))
   end
 
   # Calls `glDeleteBuffers`.
   @[AlwaysInline]
   def self.delete_buffers(n : Int, buffers : Pointer(UInt32)?) : Nil
-    Proc(Int32, Pointer(UInt32), Nil).new(@@procs[113], Pointer(Void).null).call(n.to_i32!, (buffers || Pointer(UInt32).null))
+    Proc(Int32, Pointer(UInt32), Nil).new(address(113), Pointer(Void).null).call(n.to_i32!, (buffers || Pointer(UInt32).null))
   end
 
   # Calls `glDeleteFramebuffers`.
   @[AlwaysInline]
   def self.delete_framebuffers(n : Int, framebuffers : Pointer(UInt32)?) : Nil
-    Proc(Int32, Pointer(UInt32), Nil).new(@@procs[114], Pointer(Void).null).call(n.to_i32!, (framebuffers || Pointer(UInt32).null))
+    Proc(Int32, Pointer(UInt32), Nil).new(address(114), Pointer(Void).null).call(n.to_i32!, (framebuffers || Pointer(UInt32).null))
   end
 
   # Calls `glDeleteProgram`.
   @[AlwaysInline]
   def self.delete_program(program : Int) : Nil
-    Proc(UInt32, Nil).new(@@procs[115], Pointer(Void).null).call(program.to_u32!)
+    Proc(UInt32, Nil).new(address(115), Pointer(Void).null).call(program.to_u32!)
   end
 
   # Calls `glDeleteProgramPipelines`.
   @[AlwaysInline]
   def self.delete_program_pipelines(n : Int, pipelines : Pointer(UInt32)?) : Nil
-    Proc(Int32, Pointer(UInt32), Nil).new(@@procs[116], Pointer(Void).null).call(n.to_i32!, (pipelines || Pointer(UInt32).null))
+    Proc(Int32, Pointer(UInt32), Nil).new(address(116), Pointer(Void).null).call(n.to_i32!, (pipelines || Pointer(UInt32).null))
   end
 
   # Calls `glDeleteQueries`.
   @[AlwaysInline]
   def self.delete_queries(n : Int, ids : Pointer(UInt32)?) : Nil
-    Proc(Int32, Pointer(UInt32), Nil).new(@@procs[117], Pointer(Void).null).call(n.to_i32!, (ids || Pointer(UInt32).null))
+    Proc(Int32, Pointer(UInt32), Nil).new(address(117), Pointer(Void).null).call(n.to_i32!, (ids || Pointer(UInt32).null))
   end
 
   # Calls `glDeleteRenderbuffers`.
   @[AlwaysInline]
   def self.delete_renderbuffers(n : Int, renderbuffers : Pointer(UInt32)?) : Nil
-    Proc(Int32, Pointer(UInt32), Nil).new(@@procs[118], Pointer(Void).null).call(n.to_i32!, (renderbuffers || Pointer(UInt32).null))
+    Proc(Int32, Pointer(UInt32), Nil).new(address(118), Pointer(Void).null).call(n.to_i32!, (renderbuffers || Pointer(UInt32).null))
   end
 
   # Calls `glDeleteSamplers`.
   @[AlwaysInline]
   def self.delete_samplers(count : Int, samplers : Pointer(UInt32)?) : Nil
-    Proc(Int32, Pointer(UInt32), Nil).new(@@procs[119], Pointer(Void).null).call(count.to_i32!, (samplers || Pointer(UInt32).null))
+    Proc(Int32, Pointer(UInt32), Nil).new(address(119), Pointer(Void).null).call(count.to_i32!, (samplers || Pointer(UInt32).null))
   end
 
   # Calls `glDeleteShader`.
   @[AlwaysInline]
   def self.delete_shader(shader : Int) : Nil
-    Proc(UInt32, Nil).new(@@procs[120], Pointer(Void).null).call(shader.to_u32!)
+    Proc(UInt32, Nil).new(address(120), Pointer(Void).null).call(shader.to_u32!)
   end
 
   # Calls `glDeleteSync`.
   @[AlwaysInline]
   def self.delete_sync(sync : Void*) : Nil
-    Proc(Void*, Nil).new(@@procs[121], Pointer(Void).null).call(sync)
+    Proc(Void*, Nil).new(address(121), Pointer(Void).null).call(sync)
   end
 
   # Calls `glDeleteTextures`.
   @[AlwaysInline]
   def self.delete_textures(n : Int, textures : Pointer(UInt32)?) : Nil
-    Proc(Int32, Pointer(UInt32), Nil).new(@@procs[122], Pointer(Void).null).call(n.to_i32!, (textures || Pointer(UInt32).null))
+    Proc(Int32, Pointer(UInt32), Nil).new(address(122), Pointer(Void).null).call(n.to_i32!, (textures || Pointer(UInt32).null))
   end
 
   # Calls `glDeleteTransformFeedbacks`.
   @[AlwaysInline]
   def self.delete_transform_feedbacks(n : Int, ids : Pointer(UInt32)?) : Nil
-    Proc(Int32, Pointer(UInt32), Nil).new(@@procs[123], Pointer(Void).null).call(n.to_i32!, (ids || Pointer(UInt32).null))
+    Proc(Int32, Pointer(UInt32), Nil).new(address(123), Pointer(Void).null).call(n.to_i32!, (ids || Pointer(UInt32).null))
   end
 
   # Calls `glDeleteVertexArrays`.
   @[AlwaysInline]
   def self.delete_vertex_arrays(n : Int, arrays : Pointer(UInt32)?) : Nil
-    Proc(Int32, Pointer(UInt32), Nil).new(@@procs[124], Pointer(Void).null).call(n.to_i32!, (arrays || Pointer(UInt32).null))
+    Proc(Int32, Pointer(UInt32), Nil).new(address(124), Pointer(Void).null).call(n.to_i32!, (arrays || Pointer(UInt32).null))
   end
 
   # Calls `glDepthFunc`.
   @[AlwaysInline]
   def self.depth_func(func : Int) : Nil
-    Proc(UInt32, Nil).new(@@procs[125], Pointer(Void).null).call(func.to_u32!)
+    Proc(UInt32, Nil).new(address(125), Pointer(Void).null).call(func.to_u32!)
   end
 
   # Calls `glDepthMask`.
   @[AlwaysInline]
   def self.depth_mask(flag : Bool) : Nil
-    Proc(UInt8, Nil).new(@@procs[126], Pointer(Void).null).call(flag ? 1_u8 : 0_u8)
+    Proc(UInt8, Nil).new(address(126), Pointer(Void).null).call(flag ? 1_u8 : 0_u8)
   end
 
   # Calls `glDepthRange`.
   @[AlwaysInline]
   def self.depth_range(n : Float, f : Float) : Nil
-    Proc(Float64, Float64, Nil).new(@@procs[127], Pointer(Void).null).call(n.to_f64, f.to_f64)
+    Proc(Float64, Float64, Nil).new(address(127), Pointer(Void).null).call(n.to_f64, f.to_f64)
   end
 
   # Calls `glDepthRangeArrayv`.
   @[AlwaysInline]
   def self.depth_range_arrayv(first : Int, count : Int, v : Pointer(Float64)?) : Nil
-    Proc(UInt32, Int32, Pointer(Float64), Nil).new(@@procs[128], Pointer(Void).null).call(first.to_u32!, count.to_i32!, (v || Pointer(Float64).null))
+    Proc(UInt32, Int32, Pointer(Float64), Nil).new(address(128), Pointer(Void).null).call(first.to_u32!, count.to_i32!, (v || Pointer(Float64).null))
   end
 
   # Calls `glDepthRangeIndexed`.
   @[AlwaysInline]
   def self.depth_range_indexed(index : Int, n : Float, f : Float) : Nil
-    Proc(UInt32, Float64, Float64, Nil).new(@@procs[129], Pointer(Void).null).call(index.to_u32!, n.to_f64, f.to_f64)
+    Proc(UInt32, Float64, Float64, Nil).new(address(129), Pointer(Void).null).call(index.to_u32!, n.to_f64, f.to_f64)
   end
 
   # Calls `glDepthRangef`.
   @[AlwaysInline]
   def self.depth_rangef(n : Float, f : Float) : Nil
-    Proc(Float32, Float32, Nil).new(@@procs[130], Pointer(Void).null).call(n.to_f32, f.to_f32)
+    Proc(Float32, Float32, Nil).new(address(130), Pointer(Void).null).call(n.to_f32, f.to_f32)
   end
 
   # Calls `glDetachShader`.
   @[AlwaysInline]
   def self.detach_shader(program : Int, shader : Int) : Nil
-    Proc(UInt32, UInt32, Nil).new(@@procs[131], Pointer(Void).null).call(program.to_u32!, shader.to_u32!)
+    Proc(UInt32, UInt32, Nil).new(address(131), Pointer(Void).null).call(program.to_u32!, shader.to_u32!)
   end
 
   # Calls `glDisable`.
   @[AlwaysInline]
   def self.disable(cap : Int) : Nil
-    Proc(UInt32, Nil).new(@@procs[132], Pointer(Void).null).call(cap.to_u32!)
+    Proc(UInt32, Nil).new(address(132), Pointer(Void).null).call(cap.to_u32!)
   end
 
   # Calls `glDisableVertexArrayAttrib`.
   @[AlwaysInline]
   def self.disable_vertex_array_attrib(vaobj : Int, index : Int) : Nil
-    Proc(UInt32, UInt32, Nil).new(@@procs[133], Pointer(Void).null).call(vaobj.to_u32!, index.to_u32!)
+    Proc(UInt32, UInt32, Nil).new(address(133), Pointer(Void).null).call(vaobj.to_u32!, index.to_u32!)
   end
 
   # Calls `glDisableVertexAttribArray`.
   @[AlwaysInline]
   def self.disable_vertex_attrib_array(index : Int) : Nil
-    Proc(UInt32, Nil).new(@@procs[134], Pointer(Void).null).call(index.to_u32!)
+    Proc(UInt32, Nil).new(address(134), Pointer(Void).null).call(index.to_u32!)
   end
 
   # Calls `glDisablei`.
   @[AlwaysInline]
   def self.disablei(target : Int, index : Int) : Nil
-    Proc(UInt32, UInt32, Nil).new(@@procs[135], Pointer(Void).null).call(target.to_u32!, index.to_u32!)
+    Proc(UInt32, UInt32, Nil).new(address(135), Pointer(Void).null).call(target.to_u32!, index.to_u32!)
   end
 
   # Calls `glDispatchCompute`.
   @[AlwaysInline]
   def self.dispatch_compute(num_groups_x : Int, num_groups_y : Int, num_groups_z : Int) : Nil
-    Proc(UInt32, UInt32, UInt32, Nil).new(@@procs[136], Pointer(Void).null).call(num_groups_x.to_u32!, num_groups_y.to_u32!, num_groups_z.to_u32!)
+    Proc(UInt32, UInt32, UInt32, Nil).new(address(136), Pointer(Void).null).call(num_groups_x.to_u32!, num_groups_y.to_u32!, num_groups_z.to_u32!)
   end
 
   # Calls `glDispatchComputeIndirect`.
   @[AlwaysInline]
   def self.dispatch_compute_indirect(indirect : Int) : Nil
-    Proc(LibC::SSizeT, Nil).new(@@procs[137], Pointer(Void).null).call(indirect.to_i64!)
+    Proc(LibC::SSizeT, Nil).new(address(137), Pointer(Void).null).call(indirect.to_i64!)
   end
 
   # Calls `glDrawArrays`.
   @[AlwaysInline]
   def self.draw_arrays(mode : Int, first : Int, count : Int) : Nil
-    Proc(UInt32, Int32, Int32, Nil).new(@@procs[138], Pointer(Void).null).call(mode.to_u32!, first.to_i32!, count.to_i32!)
+    Proc(UInt32, Int32, Int32, Nil).new(address(138), Pointer(Void).null).call(mode.to_u32!, first.to_i32!, count.to_i32!)
   end
 
   # Calls `glDrawArraysIndirect`.
   @[AlwaysInline]
   def self.draw_arrays_indirect(mode : Int, indirect : Pointer?) : Nil
-    Proc(UInt32, Pointer(Void), Nil).new(@@procs[139], Pointer(Void).null).call(mode.to_u32!, (indirect ? indirect.as(Void*) : Pointer(Void).null))
+    Proc(UInt32, Pointer(Void), Nil).new(address(139), Pointer(Void).null).call(mode.to_u32!, (indirect ? indirect.as(Void*) : Pointer(Void).null))
   end
 
   # Calls `glDrawArraysInstanced`.
   @[AlwaysInline]
   def self.draw_arrays_instanced(mode : Int, first : Int, count : Int, instancecount : Int) : Nil
-    Proc(UInt32, Int32, Int32, Int32, Nil).new(@@procs[140], Pointer(Void).null).call(mode.to_u32!, first.to_i32!, count.to_i32!, instancecount.to_i32!)
+    Proc(UInt32, Int32, Int32, Int32, Nil).new(address(140), Pointer(Void).null).call(mode.to_u32!, first.to_i32!, count.to_i32!, instancecount.to_i32!)
   end
 
   # Calls `glDrawArraysInstancedBaseInstance`.
   @[AlwaysInline]
   def self.draw_arrays_instanced_base_instance(mode : Int, first : Int, count : Int, instancecount : Int, baseinstance : Int) : Nil
-    Proc(UInt32, Int32, Int32, Int32, UInt32, Nil).new(@@procs[141], Pointer(Void).null).call(mode.to_u32!, first.to_i32!, count.to_i32!, instancecount.to_i32!, baseinstance.to_u32!)
+    Proc(UInt32, Int32, Int32, Int32, UInt32, Nil).new(address(141), Pointer(Void).null).call(mode.to_u32!, first.to_i32!, count.to_i32!, instancecount.to_i32!, baseinstance.to_u32!)
   end
 
   # Calls `glDrawBuffer`.
   @[AlwaysInline]
   def self.draw_buffer(buf : Int) : Nil
-    Proc(UInt32, Nil).new(@@procs[142], Pointer(Void).null).call(buf.to_u32!)
+    Proc(UInt32, Nil).new(address(142), Pointer(Void).null).call(buf.to_u32!)
   end
 
   # Calls `glDrawBuffers`.
   @[AlwaysInline]
   def self.draw_buffers(n : Int, bufs : Pointer(UInt32)?) : Nil
-    Proc(Int32, Pointer(UInt32), Nil).new(@@procs[143], Pointer(Void).null).call(n.to_i32!, (bufs || Pointer(UInt32).null))
+    Proc(Int32, Pointer(UInt32), Nil).new(address(143), Pointer(Void).null).call(n.to_i32!, (bufs || Pointer(UInt32).null))
   end
 
   # Calls `glDrawElements`.
   @[AlwaysInline]
   def self.draw_elements(mode : Int, count : Int, type_ : Int, indices : Pointer?) : Nil
-    Proc(UInt32, Int32, UInt32, Pointer(Void), Nil).new(@@procs[144], Pointer(Void).null).call(mode.to_u32!, count.to_i32!, type_.to_u32!, (indices ? indices.as(Void*) : Pointer(Void).null))
+    Proc(UInt32, Int32, UInt32, Pointer(Void), Nil).new(address(144), Pointer(Void).null).call(mode.to_u32!, count.to_i32!, type_.to_u32!, (indices ? indices.as(Void*) : Pointer(Void).null))
   end
 
   # Calls `glDrawElementsBaseVertex`.
   @[AlwaysInline]
   def self.draw_elements_base_vertex(mode : Int, count : Int, type_ : Int, indices : Pointer?, basevertex : Int) : Nil
-    Proc(UInt32, Int32, UInt32, Pointer(Void), Int32, Nil).new(@@procs[145], Pointer(Void).null).call(mode.to_u32!, count.to_i32!, type_.to_u32!, (indices ? indices.as(Void*) : Pointer(Void).null), basevertex.to_i32!)
+    Proc(UInt32, Int32, UInt32, Pointer(Void), Int32, Nil).new(address(145), Pointer(Void).null).call(mode.to_u32!, count.to_i32!, type_.to_u32!, (indices ? indices.as(Void*) : Pointer(Void).null), basevertex.to_i32!)
   end
 
   # Calls `glDrawElementsIndirect`.
   @[AlwaysInline]
   def self.draw_elements_indirect(mode : Int, type_ : Int, indirect : Pointer?) : Nil
-    Proc(UInt32, UInt32, Pointer(Void), Nil).new(@@procs[146], Pointer(Void).null).call(mode.to_u32!, type_.to_u32!, (indirect ? indirect.as(Void*) : Pointer(Void).null))
+    Proc(UInt32, UInt32, Pointer(Void), Nil).new(address(146), Pointer(Void).null).call(mode.to_u32!, type_.to_u32!, (indirect ? indirect.as(Void*) : Pointer(Void).null))
   end
 
   # Calls `glDrawElementsInstanced`.
   @[AlwaysInline]
   def self.draw_elements_instanced(mode : Int, count : Int, type_ : Int, indices : Pointer?, instancecount : Int) : Nil
-    Proc(UInt32, Int32, UInt32, Pointer(Void), Int32, Nil).new(@@procs[147], Pointer(Void).null).call(mode.to_u32!, count.to_i32!, type_.to_u32!, (indices ? indices.as(Void*) : Pointer(Void).null), instancecount.to_i32!)
+    Proc(UInt32, Int32, UInt32, Pointer(Void), Int32, Nil).new(address(147), Pointer(Void).null).call(mode.to_u32!, count.to_i32!, type_.to_u32!, (indices ? indices.as(Void*) : Pointer(Void).null), instancecount.to_i32!)
   end
 
   # Calls `glDrawElementsInstancedBaseInstance`.
   @[AlwaysInline]
   def self.draw_elements_instanced_base_instance(mode : Int, count : Int, type_ : Int, indices : Pointer?, instancecount : Int, baseinstance : Int) : Nil
-    Proc(UInt32, Int32, UInt32, Pointer(Void), Int32, UInt32, Nil).new(@@procs[148], Pointer(Void).null).call(mode.to_u32!, count.to_i32!, type_.to_u32!, (indices ? indices.as(Void*) : Pointer(Void).null), instancecount.to_i32!, baseinstance.to_u32!)
+    Proc(UInt32, Int32, UInt32, Pointer(Void), Int32, UInt32, Nil).new(address(148), Pointer(Void).null).call(mode.to_u32!, count.to_i32!, type_.to_u32!, (indices ? indices.as(Void*) : Pointer(Void).null), instancecount.to_i32!, baseinstance.to_u32!)
   end
 
   # Calls `glDrawElementsInstancedBaseVertex`.
   @[AlwaysInline]
   def self.draw_elements_instanced_base_vertex(mode : Int, count : Int, type_ : Int, indices : Pointer?, instancecount : Int, basevertex : Int) : Nil
-    Proc(UInt32, Int32, UInt32, Pointer(Void), Int32, Int32, Nil).new(@@procs[149], Pointer(Void).null).call(mode.to_u32!, count.to_i32!, type_.to_u32!, (indices ? indices.as(Void*) : Pointer(Void).null), instancecount.to_i32!, basevertex.to_i32!)
+    Proc(UInt32, Int32, UInt32, Pointer(Void), Int32, Int32, Nil).new(address(149), Pointer(Void).null).call(mode.to_u32!, count.to_i32!, type_.to_u32!, (indices ? indices.as(Void*) : Pointer(Void).null), instancecount.to_i32!, basevertex.to_i32!)
   end
 
   # Calls `glDrawElementsInstancedBaseVertexBaseInstance`.
   @[AlwaysInline]
   def self.draw_elements_instanced_base_vertex_base_instance(mode : Int, count : Int, type_ : Int, indices : Pointer?, instancecount : Int, basevertex : Int, baseinstance : Int) : Nil
-    Proc(UInt32, Int32, UInt32, Pointer(Void), Int32, Int32, UInt32, Nil).new(@@procs[150], Pointer(Void).null).call(mode.to_u32!, count.to_i32!, type_.to_u32!, (indices ? indices.as(Void*) : Pointer(Void).null), instancecount.to_i32!, basevertex.to_i32!, baseinstance.to_u32!)
+    Proc(UInt32, Int32, UInt32, Pointer(Void), Int32, Int32, UInt32, Nil).new(address(150), Pointer(Void).null).call(mode.to_u32!, count.to_i32!, type_.to_u32!, (indices ? indices.as(Void*) : Pointer(Void).null), instancecount.to_i32!, basevertex.to_i32!, baseinstance.to_u32!)
   end
 
   # Calls `glDrawRangeElements`.
   @[AlwaysInline]
   def self.draw_range_elements(mode : Int, start : Int, end_ : Int, count : Int, type_ : Int, indices : Pointer?) : Nil
-    Proc(UInt32, UInt32, UInt32, Int32, UInt32, Pointer(Void), Nil).new(@@procs[151], Pointer(Void).null).call(mode.to_u32!, start.to_u32!, end_.to_u32!, count.to_i32!, type_.to_u32!, (indices ? indices.as(Void*) : Pointer(Void).null))
+    Proc(UInt32, UInt32, UInt32, Int32, UInt32, Pointer(Void), Nil).new(address(151), Pointer(Void).null).call(mode.to_u32!, start.to_u32!, end_.to_u32!, count.to_i32!, type_.to_u32!, (indices ? indices.as(Void*) : Pointer(Void).null))
   end
 
   # Calls `glDrawRangeElementsBaseVertex`.
   @[AlwaysInline]
   def self.draw_range_elements_base_vertex(mode : Int, start : Int, end_ : Int, count : Int, type_ : Int, indices : Pointer?, basevertex : Int) : Nil
-    Proc(UInt32, UInt32, UInt32, Int32, UInt32, Pointer(Void), Int32, Nil).new(@@procs[152], Pointer(Void).null).call(mode.to_u32!, start.to_u32!, end_.to_u32!, count.to_i32!, type_.to_u32!, (indices ? indices.as(Void*) : Pointer(Void).null), basevertex.to_i32!)
+    Proc(UInt32, UInt32, UInt32, Int32, UInt32, Pointer(Void), Int32, Nil).new(address(152), Pointer(Void).null).call(mode.to_u32!, start.to_u32!, end_.to_u32!, count.to_i32!, type_.to_u32!, (indices ? indices.as(Void*) : Pointer(Void).null), basevertex.to_i32!)
   end
 
   # Calls `glDrawTransformFeedback`.
   @[AlwaysInline]
   def self.draw_transform_feedback(mode : Int, id : Int) : Nil
-    Proc(UInt32, UInt32, Nil).new(@@procs[153], Pointer(Void).null).call(mode.to_u32!, id.to_u32!)
+    Proc(UInt32, UInt32, Nil).new(address(153), Pointer(Void).null).call(mode.to_u32!, id.to_u32!)
   end
 
   # Calls `glDrawTransformFeedbackInstanced`.
   @[AlwaysInline]
   def self.draw_transform_feedback_instanced(mode : Int, id : Int, instancecount : Int) : Nil
-    Proc(UInt32, UInt32, Int32, Nil).new(@@procs[154], Pointer(Void).null).call(mode.to_u32!, id.to_u32!, instancecount.to_i32!)
+    Proc(UInt32, UInt32, Int32, Nil).new(address(154), Pointer(Void).null).call(mode.to_u32!, id.to_u32!, instancecount.to_i32!)
   end
 
   # Calls `glDrawTransformFeedbackStream`.
   @[AlwaysInline]
   def self.draw_transform_feedback_stream(mode : Int, id : Int, stream : Int) : Nil
-    Proc(UInt32, UInt32, UInt32, Nil).new(@@procs[155], Pointer(Void).null).call(mode.to_u32!, id.to_u32!, stream.to_u32!)
+    Proc(UInt32, UInt32, UInt32, Nil).new(address(155), Pointer(Void).null).call(mode.to_u32!, id.to_u32!, stream.to_u32!)
   end
 
   # Calls `glDrawTransformFeedbackStreamInstanced`.
   @[AlwaysInline]
   def self.draw_transform_feedback_stream_instanced(mode : Int, id : Int, stream : Int, instancecount : Int) : Nil
-    Proc(UInt32, UInt32, UInt32, Int32, Nil).new(@@procs[156], Pointer(Void).null).call(mode.to_u32!, id.to_u32!, stream.to_u32!, instancecount.to_i32!)
+    Proc(UInt32, UInt32, UInt32, Int32, Nil).new(address(156), Pointer(Void).null).call(mode.to_u32!, id.to_u32!, stream.to_u32!, instancecount.to_i32!)
   end
 
   # Calls `glEGLImageTargetRenderbufferStorageOES`.
   @[AlwaysInline]
   def self.egl_image_target_renderbuffer_storage_oes(target : Int, image : Void*) : Nil
-    Proc(UInt32, Void*, Nil).new(@@procs[157], Pointer(Void).null).call(target.to_u32!, image)
+    Proc(UInt32, Void*, Nil).new(address(157), Pointer(Void).null).call(target.to_u32!, image)
   end
 
   # Calls `glEGLImageTargetTexStorageEXT`.
   @[AlwaysInline]
   def self.egl_image_target_tex_storage_ext(target : Int, image : Void*, attrib_list : Pointer(Int32)?) : Nil
-    Proc(UInt32, Void*, Pointer(Int32), Nil).new(@@procs[158], Pointer(Void).null).call(target.to_u32!, image, (attrib_list || Pointer(Int32).null))
+    Proc(UInt32, Void*, Pointer(Int32), Nil).new(address(158), Pointer(Void).null).call(target.to_u32!, image, (attrib_list || Pointer(Int32).null))
   end
 
   # Calls `glEGLImageTargetTexture2DOES`.
   @[AlwaysInline]
   def self.egl_image_target_texture2d_oes(target : Int, image : Void*) : Nil
-    Proc(UInt32, Void*, Nil).new(@@procs[159], Pointer(Void).null).call(target.to_u32!, image)
+    Proc(UInt32, Void*, Nil).new(address(159), Pointer(Void).null).call(target.to_u32!, image)
   end
 
   # Calls `glEGLImageTargetTextureStorageEXT`.
   @[AlwaysInline]
   def self.egl_image_target_texture_storage_ext(texture : Int, image : Void*, attrib_list : Pointer(Int32)?) : Nil
-    Proc(UInt32, Void*, Pointer(Int32), Nil).new(@@procs[160], Pointer(Void).null).call(texture.to_u32!, image, (attrib_list || Pointer(Int32).null))
+    Proc(UInt32, Void*, Pointer(Int32), Nil).new(address(160), Pointer(Void).null).call(texture.to_u32!, image, (attrib_list || Pointer(Int32).null))
   end
 
   # Calls `glEnable`.
   @[AlwaysInline]
   def self.enable(cap : Int) : Nil
-    Proc(UInt32, Nil).new(@@procs[161], Pointer(Void).null).call(cap.to_u32!)
+    Proc(UInt32, Nil).new(address(161), Pointer(Void).null).call(cap.to_u32!)
   end
 
   # Calls `glEnableVertexArrayAttrib`.
   @[AlwaysInline]
   def self.enable_vertex_array_attrib(vaobj : Int, index : Int) : Nil
-    Proc(UInt32, UInt32, Nil).new(@@procs[162], Pointer(Void).null).call(vaobj.to_u32!, index.to_u32!)
+    Proc(UInt32, UInt32, Nil).new(address(162), Pointer(Void).null).call(vaobj.to_u32!, index.to_u32!)
   end
 
   # Calls `glEnableVertexAttribArray`.
   @[AlwaysInline]
   def self.enable_vertex_attrib_array(index : Int) : Nil
-    Proc(UInt32, Nil).new(@@procs[163], Pointer(Void).null).call(index.to_u32!)
+    Proc(UInt32, Nil).new(address(163), Pointer(Void).null).call(index.to_u32!)
   end
 
   # Calls `glEnablei`.
   @[AlwaysInline]
   def self.enablei(target : Int, index : Int) : Nil
-    Proc(UInt32, UInt32, Nil).new(@@procs[164], Pointer(Void).null).call(target.to_u32!, index.to_u32!)
+    Proc(UInt32, UInt32, Nil).new(address(164), Pointer(Void).null).call(target.to_u32!, index.to_u32!)
   end
 
   # Calls `glEndConditionalRender`.
   @[AlwaysInline]
   def self.end_conditional_render : Nil
-    Proc(Nil).new(@@procs[165], Pointer(Void).null).call
+    Proc(Nil).new(address(165), Pointer(Void).null).call
   end
 
   # Calls `glEndQuery`.
   @[AlwaysInline]
   def self.end_query(target : Int) : Nil
-    Proc(UInt32, Nil).new(@@procs[166], Pointer(Void).null).call(target.to_u32!)
+    Proc(UInt32, Nil).new(address(166), Pointer(Void).null).call(target.to_u32!)
   end
 
   # Calls `glEndQueryIndexed`.
   @[AlwaysInline]
   def self.end_query_indexed(target : Int, index : Int) : Nil
-    Proc(UInt32, UInt32, Nil).new(@@procs[167], Pointer(Void).null).call(target.to_u32!, index.to_u32!)
+    Proc(UInt32, UInt32, Nil).new(address(167), Pointer(Void).null).call(target.to_u32!, index.to_u32!)
   end
 
   # Calls `glEndTransformFeedback`.
   @[AlwaysInline]
   def self.end_transform_feedback : Nil
-    Proc(Nil).new(@@procs[168], Pointer(Void).null).call
+    Proc(Nil).new(address(168), Pointer(Void).null).call
   end
 
   # Calls `glFenceSync`.
   @[AlwaysInline]
   def self.fence_sync(condition : Int, flags : Int) : Void*
-    Proc(UInt32, UInt32, Void*).new(@@procs[169], Pointer(Void).null).call(condition.to_u32!, flags.to_u32!)
+    Proc(UInt32, UInt32, Void*).new(address(169), Pointer(Void).null).call(condition.to_u32!, flags.to_u32!)
   end
 
   # Calls `glFinish`.
   @[AlwaysInline]
   def self.finish : Nil
-    Proc(Nil).new(@@procs[170], Pointer(Void).null).call
+    Proc(Nil).new(address(170), Pointer(Void).null).call
   end
 
   # Calls `glFlush`.
   @[AlwaysInline]
   def self.flush : Nil
-    Proc(Nil).new(@@procs[171], Pointer(Void).null).call
+    Proc(Nil).new(address(171), Pointer(Void).null).call
   end
 
   # Calls `glFlushMappedBufferRange`.
   @[AlwaysInline]
   def self.flush_mapped_buffer_range(target : Int, offset : Int, length : Int) : Nil
-    Proc(UInt32, LibC::SSizeT, LibC::SSizeT, Nil).new(@@procs[172], Pointer(Void).null).call(target.to_u32!, offset.to_i64!, length.to_i64!)
+    Proc(UInt32, LibC::SSizeT, LibC::SSizeT, Nil).new(address(172), Pointer(Void).null).call(target.to_u32!, offset.to_i64!, length.to_i64!)
   end
 
   # Calls `glFlushMappedNamedBufferRange`.
   @[AlwaysInline]
   def self.flush_mapped_named_buffer_range(buffer : Int, offset : Int, length : Int) : Nil
-    Proc(UInt32, LibC::SSizeT, LibC::SSizeT, Nil).new(@@procs[173], Pointer(Void).null).call(buffer.to_u32!, offset.to_i64!, length.to_i64!)
+    Proc(UInt32, LibC::SSizeT, LibC::SSizeT, Nil).new(address(173), Pointer(Void).null).call(buffer.to_u32!, offset.to_i64!, length.to_i64!)
   end
 
   # Calls `glFramebufferParameteri`.
   @[AlwaysInline]
   def self.framebuffer_parameteri(target : Int, pname : Int, param : Int) : Nil
-    Proc(UInt32, UInt32, Int32, Nil).new(@@procs[174], Pointer(Void).null).call(target.to_u32!, pname.to_u32!, param.to_i32!)
+    Proc(UInt32, UInt32, Int32, Nil).new(address(174), Pointer(Void).null).call(target.to_u32!, pname.to_u32!, param.to_i32!)
   end
 
   # Calls `glFramebufferRenderbuffer`.
   @[AlwaysInline]
   def self.framebuffer_renderbuffer(target : Int, attachment : Int, renderbuffertarget : Int, renderbuffer : Int) : Nil
-    Proc(UInt32, UInt32, UInt32, UInt32, Nil).new(@@procs[175], Pointer(Void).null).call(target.to_u32!, attachment.to_u32!, renderbuffertarget.to_u32!, renderbuffer.to_u32!)
+    Proc(UInt32, UInt32, UInt32, UInt32, Nil).new(address(175), Pointer(Void).null).call(target.to_u32!, attachment.to_u32!, renderbuffertarget.to_u32!, renderbuffer.to_u32!)
   end
 
   # Calls `glFramebufferTexture`.
   @[AlwaysInline]
   def self.framebuffer_texture(target : Int, attachment : Int, texture : Int, level : Int) : Nil
-    Proc(UInt32, UInt32, UInt32, Int32, Nil).new(@@procs[176], Pointer(Void).null).call(target.to_u32!, attachment.to_u32!, texture.to_u32!, level.to_i32!)
+    Proc(UInt32, UInt32, UInt32, Int32, Nil).new(address(176), Pointer(Void).null).call(target.to_u32!, attachment.to_u32!, texture.to_u32!, level.to_i32!)
   end
 
   # Calls `glFramebufferTexture1D`.
   @[AlwaysInline]
   def self.framebuffer_texture1d(target : Int, attachment : Int, textarget : Int, texture : Int, level : Int) : Nil
-    Proc(UInt32, UInt32, UInt32, UInt32, Int32, Nil).new(@@procs[177], Pointer(Void).null).call(target.to_u32!, attachment.to_u32!, textarget.to_u32!, texture.to_u32!, level.to_i32!)
+    Proc(UInt32, UInt32, UInt32, UInt32, Int32, Nil).new(address(177), Pointer(Void).null).call(target.to_u32!, attachment.to_u32!, textarget.to_u32!, texture.to_u32!, level.to_i32!)
   end
 
   # Calls `glFramebufferTexture2D`.
   @[AlwaysInline]
   def self.framebuffer_texture2d(target : Int, attachment : Int, textarget : Int, texture : Int, level : Int) : Nil
-    Proc(UInt32, UInt32, UInt32, UInt32, Int32, Nil).new(@@procs[178], Pointer(Void).null).call(target.to_u32!, attachment.to_u32!, textarget.to_u32!, texture.to_u32!, level.to_i32!)
+    Proc(UInt32, UInt32, UInt32, UInt32, Int32, Nil).new(address(178), Pointer(Void).null).call(target.to_u32!, attachment.to_u32!, textarget.to_u32!, texture.to_u32!, level.to_i32!)
   end
 
   # Calls `glFramebufferTexture3D`.
   @[AlwaysInline]
   def self.framebuffer_texture3d(target : Int, attachment : Int, textarget : Int, texture : Int, level : Int, zoffset : Int) : Nil
-    Proc(UInt32, UInt32, UInt32, UInt32, Int32, Int32, Nil).new(@@procs[179], Pointer(Void).null).call(target.to_u32!, attachment.to_u32!, textarget.to_u32!, texture.to_u32!, level.to_i32!, zoffset.to_i32!)
+    Proc(UInt32, UInt32, UInt32, UInt32, Int32, Int32, Nil).new(address(179), Pointer(Void).null).call(target.to_u32!, attachment.to_u32!, textarget.to_u32!, texture.to_u32!, level.to_i32!, zoffset.to_i32!)
   end
 
   # Calls `glFramebufferTextureLayer`.
   @[AlwaysInline]
   def self.framebuffer_texture_layer(target : Int, attachment : Int, texture : Int, level : Int, layer : Int) : Nil
-    Proc(UInt32, UInt32, UInt32, Int32, Int32, Nil).new(@@procs[180], Pointer(Void).null).call(target.to_u32!, attachment.to_u32!, texture.to_u32!, level.to_i32!, layer.to_i32!)
+    Proc(UInt32, UInt32, UInt32, Int32, Int32, Nil).new(address(180), Pointer(Void).null).call(target.to_u32!, attachment.to_u32!, texture.to_u32!, level.to_i32!, layer.to_i32!)
   end
 
   # Calls `glFrontFace`.
   @[AlwaysInline]
   def self.front_face(mode : Int) : Nil
-    Proc(UInt32, Nil).new(@@procs[181], Pointer(Void).null).call(mode.to_u32!)
+    Proc(UInt32, Nil).new(address(181), Pointer(Void).null).call(mode.to_u32!)
   end
 
   # Calls `glGenBuffers`.
   @[AlwaysInline]
   def self.gen_buffers(n : Int, buffers : Pointer(UInt32)?) : Nil
-    Proc(Int32, Pointer(UInt32), Nil).new(@@procs[182], Pointer(Void).null).call(n.to_i32!, (buffers || Pointer(UInt32).null))
+    Proc(Int32, Pointer(UInt32), Nil).new(address(182), Pointer(Void).null).call(n.to_i32!, (buffers || Pointer(UInt32).null))
   end
 
   # Calls `glGenFramebuffers`.
   @[AlwaysInline]
   def self.gen_framebuffers(n : Int, framebuffers : Pointer(UInt32)?) : Nil
-    Proc(Int32, Pointer(UInt32), Nil).new(@@procs[183], Pointer(Void).null).call(n.to_i32!, (framebuffers || Pointer(UInt32).null))
+    Proc(Int32, Pointer(UInt32), Nil).new(address(183), Pointer(Void).null).call(n.to_i32!, (framebuffers || Pointer(UInt32).null))
   end
 
   # Calls `glGenProgramPipelines`.
   @[AlwaysInline]
   def self.gen_program_pipelines(n : Int, pipelines : Pointer(UInt32)?) : Nil
-    Proc(Int32, Pointer(UInt32), Nil).new(@@procs[184], Pointer(Void).null).call(n.to_i32!, (pipelines || Pointer(UInt32).null))
+    Proc(Int32, Pointer(UInt32), Nil).new(address(184), Pointer(Void).null).call(n.to_i32!, (pipelines || Pointer(UInt32).null))
   end
 
   # Calls `glGenQueries`.
   @[AlwaysInline]
   def self.gen_queries(n : Int, ids : Pointer(UInt32)?) : Nil
-    Proc(Int32, Pointer(UInt32), Nil).new(@@procs[185], Pointer(Void).null).call(n.to_i32!, (ids || Pointer(UInt32).null))
+    Proc(Int32, Pointer(UInt32), Nil).new(address(185), Pointer(Void).null).call(n.to_i32!, (ids || Pointer(UInt32).null))
   end
 
   # Calls `glGenRenderbuffers`.
   @[AlwaysInline]
   def self.gen_renderbuffers(n : Int, renderbuffers : Pointer(UInt32)?) : Nil
-    Proc(Int32, Pointer(UInt32), Nil).new(@@procs[186], Pointer(Void).null).call(n.to_i32!, (renderbuffers || Pointer(UInt32).null))
+    Proc(Int32, Pointer(UInt32), Nil).new(address(186), Pointer(Void).null).call(n.to_i32!, (renderbuffers || Pointer(UInt32).null))
   end
 
   # Calls `glGenSamplers`.
   @[AlwaysInline]
   def self.gen_samplers(count : Int, samplers : Pointer(UInt32)?) : Nil
-    Proc(Int32, Pointer(UInt32), Nil).new(@@procs[187], Pointer(Void).null).call(count.to_i32!, (samplers || Pointer(UInt32).null))
+    Proc(Int32, Pointer(UInt32), Nil).new(address(187), Pointer(Void).null).call(count.to_i32!, (samplers || Pointer(UInt32).null))
   end
 
   # Calls `glGenTextures`.
   @[AlwaysInline]
   def self.gen_textures(n : Int, textures : Pointer(UInt32)?) : Nil
-    Proc(Int32, Pointer(UInt32), Nil).new(@@procs[188], Pointer(Void).null).call(n.to_i32!, (textures || Pointer(UInt32).null))
+    Proc(Int32, Pointer(UInt32), Nil).new(address(188), Pointer(Void).null).call(n.to_i32!, (textures || Pointer(UInt32).null))
   end
 
   # Calls `glGenTransformFeedbacks`.
   @[AlwaysInline]
   def self.gen_transform_feedbacks(n : Int, ids : Pointer(UInt32)?) : Nil
-    Proc(Int32, Pointer(UInt32), Nil).new(@@procs[189], Pointer(Void).null).call(n.to_i32!, (ids || Pointer(UInt32).null))
+    Proc(Int32, Pointer(UInt32), Nil).new(address(189), Pointer(Void).null).call(n.to_i32!, (ids || Pointer(UInt32).null))
   end
 
   # Calls `glGenVertexArrays`.
   @[AlwaysInline]
   def self.gen_vertex_arrays(n : Int, arrays : Pointer(UInt32)?) : Nil
-    Proc(Int32, Pointer(UInt32), Nil).new(@@procs[190], Pointer(Void).null).call(n.to_i32!, (arrays || Pointer(UInt32).null))
+    Proc(Int32, Pointer(UInt32), Nil).new(address(190), Pointer(Void).null).call(n.to_i32!, (arrays || Pointer(UInt32).null))
   end
 
   # Calls `glGenerateMipmap`.
   @[AlwaysInline]
   def self.generate_mipmap(target : Int) : Nil
-    Proc(UInt32, Nil).new(@@procs[191], Pointer(Void).null).call(target.to_u32!)
+    Proc(UInt32, Nil).new(address(191), Pointer(Void).null).call(target.to_u32!)
   end
 
   # Calls `glGenerateTextureMipmap`.
   @[AlwaysInline]
   def self.generate_texture_mipmap(texture : Int) : Nil
-    Proc(UInt32, Nil).new(@@procs[192], Pointer(Void).null).call(texture.to_u32!)
+    Proc(UInt32, Nil).new(address(192), Pointer(Void).null).call(texture.to_u32!)
   end
 
   # Calls `glGetActiveAtomicCounterBufferiv`.
   @[AlwaysInline]
   def self.get_active_atomic_counter_bufferiv(program : Int, buffer_index : Int, pname : Int, params : Pointer(Int32)?) : Nil
-    Proc(UInt32, UInt32, UInt32, Pointer(Int32), Nil).new(@@procs[193], Pointer(Void).null).call(program.to_u32!, buffer_index.to_u32!, pname.to_u32!, (params || Pointer(Int32).null))
+    Proc(UInt32, UInt32, UInt32, Pointer(Int32), Nil).new(address(193), Pointer(Void).null).call(program.to_u32!, buffer_index.to_u32!, pname.to_u32!, (params || Pointer(Int32).null))
   end
 
   # Calls `glGetActiveAttrib`.
   @[AlwaysInline]
   def self.get_active_attrib(program : Int, index : Int, buf_size : Int, length : Pointer(Int32)?, size : Pointer(Int32)?, type_ : Pointer(UInt32)?, name : Pointer(UInt8)?) : Nil
-    Proc(UInt32, UInt32, Int32, Pointer(Int32), Pointer(Int32), Pointer(UInt32), Pointer(UInt8), Nil).new(@@procs[194], Pointer(Void).null).call(program.to_u32!, index.to_u32!, buf_size.to_i32!, (length || Pointer(Int32).null), (size || Pointer(Int32).null), (type_ || Pointer(UInt32).null), (name || Pointer(UInt8).null))
+    Proc(UInt32, UInt32, Int32, Pointer(Int32), Pointer(Int32), Pointer(UInt32), Pointer(UInt8), Nil).new(address(194), Pointer(Void).null).call(program.to_u32!, index.to_u32!, buf_size.to_i32!, (length || Pointer(Int32).null), (size || Pointer(Int32).null), (type_ || Pointer(UInt32).null), (name || Pointer(UInt8).null))
   end
 
   # Calls `glGetActiveSubroutineName`.
   @[AlwaysInline]
   def self.get_active_subroutine_name(program : Int, shadertype : Int, index : Int, buf_size : Int, length : Pointer(Int32)?, name : Pointer(UInt8)?) : Nil
-    Proc(UInt32, UInt32, UInt32, Int32, Pointer(Int32), Pointer(UInt8), Nil).new(@@procs[195], Pointer(Void).null).call(program.to_u32!, shadertype.to_u32!, index.to_u32!, buf_size.to_i32!, (length || Pointer(Int32).null), (name || Pointer(UInt8).null))
+    Proc(UInt32, UInt32, UInt32, Int32, Pointer(Int32), Pointer(UInt8), Nil).new(address(195), Pointer(Void).null).call(program.to_u32!, shadertype.to_u32!, index.to_u32!, buf_size.to_i32!, (length || Pointer(Int32).null), (name || Pointer(UInt8).null))
   end
 
   # Calls `glGetActiveSubroutineUniformName`.
   @[AlwaysInline]
   def self.get_active_subroutine_uniform_name(program : Int, shadertype : Int, index : Int, buf_size : Int, length : Pointer(Int32)?, name : Pointer(UInt8)?) : Nil
-    Proc(UInt32, UInt32, UInt32, Int32, Pointer(Int32), Pointer(UInt8), Nil).new(@@procs[196], Pointer(Void).null).call(program.to_u32!, shadertype.to_u32!, index.to_u32!, buf_size.to_i32!, (length || Pointer(Int32).null), (name || Pointer(UInt8).null))
+    Proc(UInt32, UInt32, UInt32, Int32, Pointer(Int32), Pointer(UInt8), Nil).new(address(196), Pointer(Void).null).call(program.to_u32!, shadertype.to_u32!, index.to_u32!, buf_size.to_i32!, (length || Pointer(Int32).null), (name || Pointer(UInt8).null))
   end
 
   # Calls `glGetActiveSubroutineUniformiv`.
   @[AlwaysInline]
   def self.get_active_subroutine_uniformiv(program : Int, shadertype : Int, index : Int, pname : Int, values : Pointer(Int32)?) : Nil
-    Proc(UInt32, UInt32, UInt32, UInt32, Pointer(Int32), Nil).new(@@procs[197], Pointer(Void).null).call(program.to_u32!, shadertype.to_u32!, index.to_u32!, pname.to_u32!, (values || Pointer(Int32).null))
+    Proc(UInt32, UInt32, UInt32, UInt32, Pointer(Int32), Nil).new(address(197), Pointer(Void).null).call(program.to_u32!, shadertype.to_u32!, index.to_u32!, pname.to_u32!, (values || Pointer(Int32).null))
   end
 
   # Calls `glGetActiveUniform`.
   @[AlwaysInline]
   def self.get_active_uniform(program : Int, index : Int, buf_size : Int, length : Pointer(Int32)?, size : Pointer(Int32)?, type_ : Pointer(UInt32)?, name : Pointer(UInt8)?) : Nil
-    Proc(UInt32, UInt32, Int32, Pointer(Int32), Pointer(Int32), Pointer(UInt32), Pointer(UInt8), Nil).new(@@procs[198], Pointer(Void).null).call(program.to_u32!, index.to_u32!, buf_size.to_i32!, (length || Pointer(Int32).null), (size || Pointer(Int32).null), (type_ || Pointer(UInt32).null), (name || Pointer(UInt8).null))
+    Proc(UInt32, UInt32, Int32, Pointer(Int32), Pointer(Int32), Pointer(UInt32), Pointer(UInt8), Nil).new(address(198), Pointer(Void).null).call(program.to_u32!, index.to_u32!, buf_size.to_i32!, (length || Pointer(Int32).null), (size || Pointer(Int32).null), (type_ || Pointer(UInt32).null), (name || Pointer(UInt8).null))
   end
 
   # Calls `glGetActiveUniformBlockName`.
   @[AlwaysInline]
   def self.get_active_uniform_block_name(program : Int, uniform_block_index : Int, buf_size : Int, length : Pointer(Int32)?, uniform_block_name : Pointer(UInt8)?) : Nil
-    Proc(UInt32, UInt32, Int32, Pointer(Int32), Pointer(UInt8), Nil).new(@@procs[199], Pointer(Void).null).call(program.to_u32!, uniform_block_index.to_u32!, buf_size.to_i32!, (length || Pointer(Int32).null), (uniform_block_name || Pointer(UInt8).null))
+    Proc(UInt32, UInt32, Int32, Pointer(Int32), Pointer(UInt8), Nil).new(address(199), Pointer(Void).null).call(program.to_u32!, uniform_block_index.to_u32!, buf_size.to_i32!, (length || Pointer(Int32).null), (uniform_block_name || Pointer(UInt8).null))
   end
 
   # Calls `glGetActiveUniformBlockiv`.
   @[AlwaysInline]
   def self.get_active_uniform_blockiv(program : Int, uniform_block_index : Int, pname : Int, params : Pointer(Int32)?) : Nil
-    Proc(UInt32, UInt32, UInt32, Pointer(Int32), Nil).new(@@procs[200], Pointer(Void).null).call(program.to_u32!, uniform_block_index.to_u32!, pname.to_u32!, (params || Pointer(Int32).null))
+    Proc(UInt32, UInt32, UInt32, Pointer(Int32), Nil).new(address(200), Pointer(Void).null).call(program.to_u32!, uniform_block_index.to_u32!, pname.to_u32!, (params || Pointer(Int32).null))
   end
 
   # Calls `glGetActiveUniformName`.
   @[AlwaysInline]
   def self.get_active_uniform_name(program : Int, uniform_index : Int, buf_size : Int, length : Pointer(Int32)?, uniform_name : Pointer(UInt8)?) : Nil
-    Proc(UInt32, UInt32, Int32, Pointer(Int32), Pointer(UInt8), Nil).new(@@procs[201], Pointer(Void).null).call(program.to_u32!, uniform_index.to_u32!, buf_size.to_i32!, (length || Pointer(Int32).null), (uniform_name || Pointer(UInt8).null))
+    Proc(UInt32, UInt32, Int32, Pointer(Int32), Pointer(UInt8), Nil).new(address(201), Pointer(Void).null).call(program.to_u32!, uniform_index.to_u32!, buf_size.to_i32!, (length || Pointer(Int32).null), (uniform_name || Pointer(UInt8).null))
   end
 
   # Calls `glGetActiveUniformsiv`.
   @[AlwaysInline]
   def self.get_active_uniformsiv(program : Int, uniform_count : Int, uniform_indices : Pointer(UInt32)?, pname : Int, params : Pointer(Int32)?) : Nil
-    Proc(UInt32, Int32, Pointer(UInt32), UInt32, Pointer(Int32), Nil).new(@@procs[202], Pointer(Void).null).call(program.to_u32!, uniform_count.to_i32!, (uniform_indices || Pointer(UInt32).null), pname.to_u32!, (params || Pointer(Int32).null))
+    Proc(UInt32, Int32, Pointer(UInt32), UInt32, Pointer(Int32), Nil).new(address(202), Pointer(Void).null).call(program.to_u32!, uniform_count.to_i32!, (uniform_indices || Pointer(UInt32).null), pname.to_u32!, (params || Pointer(Int32).null))
   end
 
   # Calls `glGetAttachedShaders`.
   @[AlwaysInline]
   def self.get_attached_shaders(program : Int, max_count : Int, count : Pointer(Int32)?, shaders : Pointer(UInt32)?) : Nil
-    Proc(UInt32, Int32, Pointer(Int32), Pointer(UInt32), Nil).new(@@procs[203], Pointer(Void).null).call(program.to_u32!, max_count.to_i32!, (count || Pointer(Int32).null), (shaders || Pointer(UInt32).null))
+    Proc(UInt32, Int32, Pointer(Int32), Pointer(UInt32), Nil).new(address(203), Pointer(Void).null).call(program.to_u32!, max_count.to_i32!, (count || Pointer(Int32).null), (shaders || Pointer(UInt32).null))
   end
 
   # Calls `glGetAttribLocation`.
   @[AlwaysInline]
   def self.get_attrib_location(program : Int, name : Pointer(UInt8)?) : Int32
-    Proc(UInt32, Pointer(UInt8), Int32).new(@@procs[204], Pointer(Void).null).call(program.to_u32!, (name || Pointer(UInt8).null))
+    Proc(UInt32, Pointer(UInt8), Int32).new(address(204), Pointer(Void).null).call(program.to_u32!, (name || Pointer(UInt8).null))
   end
 
   # Calls `glGetBooleani_v`.
   @[AlwaysInline]
   def self.get_booleani_v(target : Int, index : Int, data : Pointer(UInt8)?) : Nil
-    Proc(UInt32, UInt32, Pointer(UInt8), Nil).new(@@procs[205], Pointer(Void).null).call(target.to_u32!, index.to_u32!, (data || Pointer(UInt8).null))
+    Proc(UInt32, UInt32, Pointer(UInt8), Nil).new(address(205), Pointer(Void).null).call(target.to_u32!, index.to_u32!, (data || Pointer(UInt8).null))
   end
 
   # Calls `glGetBooleanv`.
   @[AlwaysInline]
   def self.get_booleanv(pname : Int, data : Pointer(UInt8)?) : Nil
-    Proc(UInt32, Pointer(UInt8), Nil).new(@@procs[206], Pointer(Void).null).call(pname.to_u32!, (data || Pointer(UInt8).null))
+    Proc(UInt32, Pointer(UInt8), Nil).new(address(206), Pointer(Void).null).call(pname.to_u32!, (data || Pointer(UInt8).null))
   end
 
   # Calls `glGetBufferParameteri64v`.
   @[AlwaysInline]
   def self.get_buffer_parameteri64v(target : Int, pname : Int, params : Pointer(Int64)?) : Nil
-    Proc(UInt32, UInt32, Pointer(Int64), Nil).new(@@procs[207], Pointer(Void).null).call(target.to_u32!, pname.to_u32!, (params || Pointer(Int64).null))
+    Proc(UInt32, UInt32, Pointer(Int64), Nil).new(address(207), Pointer(Void).null).call(target.to_u32!, pname.to_u32!, (params || Pointer(Int64).null))
   end
 
   # Calls `glGetBufferParameteriv`.
   @[AlwaysInline]
   def self.get_buffer_parameteriv(target : Int, pname : Int, params : Pointer(Int32)?) : Nil
-    Proc(UInt32, UInt32, Pointer(Int32), Nil).new(@@procs[208], Pointer(Void).null).call(target.to_u32!, pname.to_u32!, (params || Pointer(Int32).null))
+    Proc(UInt32, UInt32, Pointer(Int32), Nil).new(address(208), Pointer(Void).null).call(target.to_u32!, pname.to_u32!, (params || Pointer(Int32).null))
   end
 
   # Calls `glGetBufferPointerv`.
   @[AlwaysInline]
   def self.get_buffer_pointerv(target : Int, pname : Int, params : Pointer(Pointer(Void))?) : Nil
-    Proc(UInt32, UInt32, Pointer(Pointer(Void)), Nil).new(@@procs[209], Pointer(Void).null).call(target.to_u32!, pname.to_u32!, (params || Pointer(Pointer(Void)).null))
+    Proc(UInt32, UInt32, Pointer(Pointer(Void)), Nil).new(address(209), Pointer(Void).null).call(target.to_u32!, pname.to_u32!, (params || Pointer(Pointer(Void)).null))
   end
 
   # Calls `glGetBufferSubData`.
   @[AlwaysInline]
   def self.get_buffer_sub_data(target : Int, offset : Int, size : Int, data : Pointer?) : Nil
-    Proc(UInt32, LibC::SSizeT, LibC::SSizeT, Pointer(Void), Nil).new(@@procs[210], Pointer(Void).null).call(target.to_u32!, offset.to_i64!, size.to_i64!, (data ? data.as(Void*) : Pointer(Void).null))
+    Proc(UInt32, LibC::SSizeT, LibC::SSizeT, Pointer(Void), Nil).new(address(210), Pointer(Void).null).call(target.to_u32!, offset.to_i64!, size.to_i64!, (data ? data.as(Void*) : Pointer(Void).null))
   end
 
   # Calls `glGetCompressedTexImage`.
   @[AlwaysInline]
   def self.get_compressed_tex_image(target : Int, level : Int, img : Pointer?) : Nil
-    Proc(UInt32, Int32, Pointer(Void), Nil).new(@@procs[211], Pointer(Void).null).call(target.to_u32!, level.to_i32!, (img ? img.as(Void*) : Pointer(Void).null))
+    Proc(UInt32, Int32, Pointer(Void), Nil).new(address(211), Pointer(Void).null).call(target.to_u32!, level.to_i32!, (img ? img.as(Void*) : Pointer(Void).null))
   end
 
   # Calls `glGetCompressedTextureImage`.
   @[AlwaysInline]
   def self.get_compressed_texture_image(texture : Int, level : Int, buf_size : Int, pixels : Pointer?) : Nil
-    Proc(UInt32, Int32, Int32, Pointer(Void), Nil).new(@@procs[212], Pointer(Void).null).call(texture.to_u32!, level.to_i32!, buf_size.to_i32!, (pixels ? pixels.as(Void*) : Pointer(Void).null))
+    Proc(UInt32, Int32, Int32, Pointer(Void), Nil).new(address(212), Pointer(Void).null).call(texture.to_u32!, level.to_i32!, buf_size.to_i32!, (pixels ? pixels.as(Void*) : Pointer(Void).null))
   end
 
   # Calls `glGetCompressedTextureSubImage`.
   @[AlwaysInline]
   def self.get_compressed_texture_sub_image(texture : Int, level : Int, xoffset : Int, yoffset : Int, zoffset : Int, width : Int, height : Int, depth : Int, buf_size : Int, pixels : Pointer?) : Nil
-    Proc(UInt32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Pointer(Void), Nil).new(@@procs[213], Pointer(Void).null).call(texture.to_u32!, level.to_i32!, xoffset.to_i32!, yoffset.to_i32!, zoffset.to_i32!, width.to_i32!, height.to_i32!, depth.to_i32!, buf_size.to_i32!, (pixels ? pixels.as(Void*) : Pointer(Void).null))
+    Proc(UInt32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Pointer(Void), Nil).new(address(213), Pointer(Void).null).call(texture.to_u32!, level.to_i32!, xoffset.to_i32!, yoffset.to_i32!, zoffset.to_i32!, width.to_i32!, height.to_i32!, depth.to_i32!, buf_size.to_i32!, (pixels ? pixels.as(Void*) : Pointer(Void).null))
   end
 
   # Calls `glGetDebugMessageLog`.
   @[AlwaysInline]
   def self.get_debug_message_log(count : Int, buf_size : Int, sources : Pointer(UInt32)?, types : Pointer(UInt32)?, ids : Pointer(UInt32)?, severities : Pointer(UInt32)?, lengths : Pointer(Int32)?, message_log : Pointer(UInt8)?) : UInt32
-    Proc(UInt32, Int32, Pointer(UInt32), Pointer(UInt32), Pointer(UInt32), Pointer(UInt32), Pointer(Int32), Pointer(UInt8), UInt32).new(@@procs[214], Pointer(Void).null).call(count.to_u32!, buf_size.to_i32!, (sources || Pointer(UInt32).null), (types || Pointer(UInt32).null), (ids || Pointer(UInt32).null), (severities || Pointer(UInt32).null), (lengths || Pointer(Int32).null), (message_log || Pointer(UInt8).null))
+    Proc(UInt32, Int32, Pointer(UInt32), Pointer(UInt32), Pointer(UInt32), Pointer(UInt32), Pointer(Int32), Pointer(UInt8), UInt32).new(address(214), Pointer(Void).null).call(count.to_u32!, buf_size.to_i32!, (sources || Pointer(UInt32).null), (types || Pointer(UInt32).null), (ids || Pointer(UInt32).null), (severities || Pointer(UInt32).null), (lengths || Pointer(Int32).null), (message_log || Pointer(UInt8).null))
   end
 
   # Calls `glGetDebugMessageLogKHR`.
   @[AlwaysInline]
   def self.get_debug_message_log_khr(count : Int, buf_size : Int, sources : Pointer(UInt32)?, types : Pointer(UInt32)?, ids : Pointer(UInt32)?, severities : Pointer(UInt32)?, lengths : Pointer(Int32)?, message_log : Pointer(UInt8)?) : UInt32
-    Proc(UInt32, Int32, Pointer(UInt32), Pointer(UInt32), Pointer(UInt32), Pointer(UInt32), Pointer(Int32), Pointer(UInt8), UInt32).new(@@procs[215], Pointer(Void).null).call(count.to_u32!, buf_size.to_i32!, (sources || Pointer(UInt32).null), (types || Pointer(UInt32).null), (ids || Pointer(UInt32).null), (severities || Pointer(UInt32).null), (lengths || Pointer(Int32).null), (message_log || Pointer(UInt8).null))
+    Proc(UInt32, Int32, Pointer(UInt32), Pointer(UInt32), Pointer(UInt32), Pointer(UInt32), Pointer(Int32), Pointer(UInt8), UInt32).new(address(215), Pointer(Void).null).call(count.to_u32!, buf_size.to_i32!, (sources || Pointer(UInt32).null), (types || Pointer(UInt32).null), (ids || Pointer(UInt32).null), (severities || Pointer(UInt32).null), (lengths || Pointer(Int32).null), (message_log || Pointer(UInt8).null))
   end
 
   # Calls `glGetDoublei_v`.
   @[AlwaysInline]
   def self.get_doublei_v(target : Int, index : Int, data : Pointer(Float64)?) : Nil
-    Proc(UInt32, UInt32, Pointer(Float64), Nil).new(@@procs[216], Pointer(Void).null).call(target.to_u32!, index.to_u32!, (data || Pointer(Float64).null))
+    Proc(UInt32, UInt32, Pointer(Float64), Nil).new(address(216), Pointer(Void).null).call(target.to_u32!, index.to_u32!, (data || Pointer(Float64).null))
   end
 
   # Calls `glGetDoublev`.
   @[AlwaysInline]
   def self.get_doublev(pname : Int, data : Pointer(Float64)?) : Nil
-    Proc(UInt32, Pointer(Float64), Nil).new(@@procs[217], Pointer(Void).null).call(pname.to_u32!, (data || Pointer(Float64).null))
+    Proc(UInt32, Pointer(Float64), Nil).new(address(217), Pointer(Void).null).call(pname.to_u32!, (data || Pointer(Float64).null))
   end
 
   # Calls `glGetError`.
   @[AlwaysInline]
   def self.get_error : UInt32
-    Proc(UInt32).new(@@procs[218], Pointer(Void).null).call
+    Proc(UInt32).new(address(218), Pointer(Void).null).call
   end
 
   # Calls `glGetFloati_v`.
   @[AlwaysInline]
   def self.get_floati_v(target : Int, index : Int, data : Pointer(Float32)?) : Nil
-    Proc(UInt32, UInt32, Pointer(Float32), Nil).new(@@procs[219], Pointer(Void).null).call(target.to_u32!, index.to_u32!, (data || Pointer(Float32).null))
+    Proc(UInt32, UInt32, Pointer(Float32), Nil).new(address(219), Pointer(Void).null).call(target.to_u32!, index.to_u32!, (data || Pointer(Float32).null))
   end
 
   # Calls `glGetFloatv`.
   @[AlwaysInline]
   def self.get_floatv(pname : Int, data : Pointer(Float32)?) : Nil
-    Proc(UInt32, Pointer(Float32), Nil).new(@@procs[220], Pointer(Void).null).call(pname.to_u32!, (data || Pointer(Float32).null))
+    Proc(UInt32, Pointer(Float32), Nil).new(address(220), Pointer(Void).null).call(pname.to_u32!, (data || Pointer(Float32).null))
   end
 
   # Calls `glGetFragDataIndex`.
   @[AlwaysInline]
   def self.get_frag_data_index(program : Int, name : Pointer(UInt8)?) : Int32
-    Proc(UInt32, Pointer(UInt8), Int32).new(@@procs[221], Pointer(Void).null).call(program.to_u32!, (name || Pointer(UInt8).null))
+    Proc(UInt32, Pointer(UInt8), Int32).new(address(221), Pointer(Void).null).call(program.to_u32!, (name || Pointer(UInt8).null))
   end
 
   # Calls `glGetFragDataLocation`.
   @[AlwaysInline]
   def self.get_frag_data_location(program : Int, name : Pointer(UInt8)?) : Int32
-    Proc(UInt32, Pointer(UInt8), Int32).new(@@procs[222], Pointer(Void).null).call(program.to_u32!, (name || Pointer(UInt8).null))
+    Proc(UInt32, Pointer(UInt8), Int32).new(address(222), Pointer(Void).null).call(program.to_u32!, (name || Pointer(UInt8).null))
   end
 
   # Calls `glGetFramebufferAttachmentParameteriv`.
   @[AlwaysInline]
   def self.get_framebuffer_attachment_parameteriv(target : Int, attachment : Int, pname : Int, params : Pointer(Int32)?) : Nil
-    Proc(UInt32, UInt32, UInt32, Pointer(Int32), Nil).new(@@procs[223], Pointer(Void).null).call(target.to_u32!, attachment.to_u32!, pname.to_u32!, (params || Pointer(Int32).null))
+    Proc(UInt32, UInt32, UInt32, Pointer(Int32), Nil).new(address(223), Pointer(Void).null).call(target.to_u32!, attachment.to_u32!, pname.to_u32!, (params || Pointer(Int32).null))
   end
 
   # Calls `glGetFramebufferParameteriv`.
   @[AlwaysInline]
   def self.get_framebuffer_parameteriv(target : Int, pname : Int, params : Pointer(Int32)?) : Nil
-    Proc(UInt32, UInt32, Pointer(Int32), Nil).new(@@procs[224], Pointer(Void).null).call(target.to_u32!, pname.to_u32!, (params || Pointer(Int32).null))
+    Proc(UInt32, UInt32, Pointer(Int32), Nil).new(address(224), Pointer(Void).null).call(target.to_u32!, pname.to_u32!, (params || Pointer(Int32).null))
   end
 
   # Calls `glGetGraphicsResetStatus`.
   @[AlwaysInline]
   def self.get_graphics_reset_status : UInt32
-    Proc(UInt32).new(@@procs[225], Pointer(Void).null).call
+    Proc(UInt32).new(address(225), Pointer(Void).null).call
   end
 
   # Calls `glGetInteger64i_v`.
   @[AlwaysInline]
   def self.get_integer64i_v(target : Int, index : Int, data : Pointer(Int64)?) : Nil
-    Proc(UInt32, UInt32, Pointer(Int64), Nil).new(@@procs[226], Pointer(Void).null).call(target.to_u32!, index.to_u32!, (data || Pointer(Int64).null))
+    Proc(UInt32, UInt32, Pointer(Int64), Nil).new(address(226), Pointer(Void).null).call(target.to_u32!, index.to_u32!, (data || Pointer(Int64).null))
   end
 
   # Calls `glGetInteger64v`.
   @[AlwaysInline]
   def self.get_integer64v(pname : Int, data : Pointer(Int64)?) : Nil
-    Proc(UInt32, Pointer(Int64), Nil).new(@@procs[227], Pointer(Void).null).call(pname.to_u32!, (data || Pointer(Int64).null))
+    Proc(UInt32, Pointer(Int64), Nil).new(address(227), Pointer(Void).null).call(pname.to_u32!, (data || Pointer(Int64).null))
   end
 
   # Calls `glGetIntegeri_v`.
   @[AlwaysInline]
   def self.get_integeri_v(target : Int, index : Int, data : Pointer(Int32)?) : Nil
-    Proc(UInt32, UInt32, Pointer(Int32), Nil).new(@@procs[228], Pointer(Void).null).call(target.to_u32!, index.to_u32!, (data || Pointer(Int32).null))
+    Proc(UInt32, UInt32, Pointer(Int32), Nil).new(address(228), Pointer(Void).null).call(target.to_u32!, index.to_u32!, (data || Pointer(Int32).null))
   end
 
   # Calls `glGetIntegerv`.
   @[AlwaysInline]
   def self.get_integerv(pname : Int, data : Pointer(Int32)?) : Nil
-    Proc(UInt32, Pointer(Int32), Nil).new(@@procs[229], Pointer(Void).null).call(pname.to_u32!, (data || Pointer(Int32).null))
+    Proc(UInt32, Pointer(Int32), Nil).new(address(229), Pointer(Void).null).call(pname.to_u32!, (data || Pointer(Int32).null))
   end
 
   # Calls `glGetInternalformati64v`.
   @[AlwaysInline]
   def self.get_internalformati64v(target : Int, internalformat : Int, pname : Int, count : Int, params : Pointer(Int64)?) : Nil
-    Proc(UInt32, UInt32, UInt32, Int32, Pointer(Int64), Nil).new(@@procs[230], Pointer(Void).null).call(target.to_u32!, internalformat.to_u32!, pname.to_u32!, count.to_i32!, (params || Pointer(Int64).null))
+    Proc(UInt32, UInt32, UInt32, Int32, Pointer(Int64), Nil).new(address(230), Pointer(Void).null).call(target.to_u32!, internalformat.to_u32!, pname.to_u32!, count.to_i32!, (params || Pointer(Int64).null))
   end
 
   # Calls `glGetInternalformativ`.
   @[AlwaysInline]
   def self.get_internalformativ(target : Int, internalformat : Int, pname : Int, count : Int, params : Pointer(Int32)?) : Nil
-    Proc(UInt32, UInt32, UInt32, Int32, Pointer(Int32), Nil).new(@@procs[231], Pointer(Void).null).call(target.to_u32!, internalformat.to_u32!, pname.to_u32!, count.to_i32!, (params || Pointer(Int32).null))
+    Proc(UInt32, UInt32, UInt32, Int32, Pointer(Int32), Nil).new(address(231), Pointer(Void).null).call(target.to_u32!, internalformat.to_u32!, pname.to_u32!, count.to_i32!, (params || Pointer(Int32).null))
   end
 
   # Calls `glGetMultisamplefv`.
   @[AlwaysInline]
   def self.get_multisamplefv(pname : Int, index : Int, val : Pointer(Float32)?) : Nil
-    Proc(UInt32, UInt32, Pointer(Float32), Nil).new(@@procs[232], Pointer(Void).null).call(pname.to_u32!, index.to_u32!, (val || Pointer(Float32).null))
+    Proc(UInt32, UInt32, Pointer(Float32), Nil).new(address(232), Pointer(Void).null).call(pname.to_u32!, index.to_u32!, (val || Pointer(Float32).null))
   end
 
   # Calls `glGetNamedBufferParameteri64v`.
   @[AlwaysInline]
   def self.get_named_buffer_parameteri64v(buffer : Int, pname : Int, params : Pointer(Int64)?) : Nil
-    Proc(UInt32, UInt32, Pointer(Int64), Nil).new(@@procs[233], Pointer(Void).null).call(buffer.to_u32!, pname.to_u32!, (params || Pointer(Int64).null))
+    Proc(UInt32, UInt32, Pointer(Int64), Nil).new(address(233), Pointer(Void).null).call(buffer.to_u32!, pname.to_u32!, (params || Pointer(Int64).null))
   end
 
   # Calls `glGetNamedBufferParameteriv`.
   @[AlwaysInline]
   def self.get_named_buffer_parameteriv(buffer : Int, pname : Int, params : Pointer(Int32)?) : Nil
-    Proc(UInt32, UInt32, Pointer(Int32), Nil).new(@@procs[234], Pointer(Void).null).call(buffer.to_u32!, pname.to_u32!, (params || Pointer(Int32).null))
+    Proc(UInt32, UInt32, Pointer(Int32), Nil).new(address(234), Pointer(Void).null).call(buffer.to_u32!, pname.to_u32!, (params || Pointer(Int32).null))
   end
 
   # Calls `glGetNamedBufferPointerv`.
   @[AlwaysInline]
   def self.get_named_buffer_pointerv(buffer : Int, pname : Int, params : Pointer(Pointer(Void))?) : Nil
-    Proc(UInt32, UInt32, Pointer(Pointer(Void)), Nil).new(@@procs[235], Pointer(Void).null).call(buffer.to_u32!, pname.to_u32!, (params || Pointer(Pointer(Void)).null))
+    Proc(UInt32, UInt32, Pointer(Pointer(Void)), Nil).new(address(235), Pointer(Void).null).call(buffer.to_u32!, pname.to_u32!, (params || Pointer(Pointer(Void)).null))
   end
 
   # Calls `glGetNamedBufferSubData`.
   @[AlwaysInline]
   def self.get_named_buffer_sub_data(buffer : Int, offset : Int, size : Int, data : Pointer?) : Nil
-    Proc(UInt32, LibC::SSizeT, LibC::SSizeT, Pointer(Void), Nil).new(@@procs[236], Pointer(Void).null).call(buffer.to_u32!, offset.to_i64!, size.to_i64!, (data ? data.as(Void*) : Pointer(Void).null))
+    Proc(UInt32, LibC::SSizeT, LibC::SSizeT, Pointer(Void), Nil).new(address(236), Pointer(Void).null).call(buffer.to_u32!, offset.to_i64!, size.to_i64!, (data ? data.as(Void*) : Pointer(Void).null))
   end
 
   # Calls `glGetNamedFramebufferAttachmentParameteriv`.
   @[AlwaysInline]
   def self.get_named_framebuffer_attachment_parameteriv(framebuffer : Int, attachment : Int, pname : Int, params : Pointer(Int32)?) : Nil
-    Proc(UInt32, UInt32, UInt32, Pointer(Int32), Nil).new(@@procs[237], Pointer(Void).null).call(framebuffer.to_u32!, attachment.to_u32!, pname.to_u32!, (params || Pointer(Int32).null))
+    Proc(UInt32, UInt32, UInt32, Pointer(Int32), Nil).new(address(237), Pointer(Void).null).call(framebuffer.to_u32!, attachment.to_u32!, pname.to_u32!, (params || Pointer(Int32).null))
   end
 
   # Calls `glGetNamedFramebufferParameteriv`.
   @[AlwaysInline]
   def self.get_named_framebuffer_parameteriv(framebuffer : Int, pname : Int, param : Pointer(Int32)?) : Nil
-    Proc(UInt32, UInt32, Pointer(Int32), Nil).new(@@procs[238], Pointer(Void).null).call(framebuffer.to_u32!, pname.to_u32!, (param || Pointer(Int32).null))
+    Proc(UInt32, UInt32, Pointer(Int32), Nil).new(address(238), Pointer(Void).null).call(framebuffer.to_u32!, pname.to_u32!, (param || Pointer(Int32).null))
   end
 
   # Calls `glGetNamedRenderbufferParameteriv`.
   @[AlwaysInline]
   def self.get_named_renderbuffer_parameteriv(renderbuffer : Int, pname : Int, params : Pointer(Int32)?) : Nil
-    Proc(UInt32, UInt32, Pointer(Int32), Nil).new(@@procs[239], Pointer(Void).null).call(renderbuffer.to_u32!, pname.to_u32!, (params || Pointer(Int32).null))
+    Proc(UInt32, UInt32, Pointer(Int32), Nil).new(address(239), Pointer(Void).null).call(renderbuffer.to_u32!, pname.to_u32!, (params || Pointer(Int32).null))
   end
 
   # Calls `glGetObjectLabel`.
   @[AlwaysInline]
   def self.get_object_label(identifier : Int, name : Int, buf_size : Int, length : Pointer(Int32)?, label : Pointer(UInt8)?) : Nil
-    Proc(UInt32, UInt32, Int32, Pointer(Int32), Pointer(UInt8), Nil).new(@@procs[240], Pointer(Void).null).call(identifier.to_u32!, name.to_u32!, buf_size.to_i32!, (length || Pointer(Int32).null), (label || Pointer(UInt8).null))
+    Proc(UInt32, UInt32, Int32, Pointer(Int32), Pointer(UInt8), Nil).new(address(240), Pointer(Void).null).call(identifier.to_u32!, name.to_u32!, buf_size.to_i32!, (length || Pointer(Int32).null), (label || Pointer(UInt8).null))
   end
 
   # Calls `glGetObjectLabelKHR`.
   @[AlwaysInline]
   def self.get_object_label_khr(identifier : Int, name : Int, buf_size : Int, length : Pointer(Int32)?, label : Pointer(UInt8)?) : Nil
-    Proc(UInt32, UInt32, Int32, Pointer(Int32), Pointer(UInt8), Nil).new(@@procs[241], Pointer(Void).null).call(identifier.to_u32!, name.to_u32!, buf_size.to_i32!, (length || Pointer(Int32).null), (label || Pointer(UInt8).null))
+    Proc(UInt32, UInt32, Int32, Pointer(Int32), Pointer(UInt8), Nil).new(address(241), Pointer(Void).null).call(identifier.to_u32!, name.to_u32!, buf_size.to_i32!, (length || Pointer(Int32).null), (label || Pointer(UInt8).null))
   end
 
   # Calls `glGetObjectPtrLabel`.
   @[AlwaysInline]
   def self.get_object_ptr_label(ptr : Pointer?, buf_size : Int, length : Pointer(Int32)?, label : Pointer(UInt8)?) : Nil
-    Proc(Pointer(Void), Int32, Pointer(Int32), Pointer(UInt8), Nil).new(@@procs[242], Pointer(Void).null).call((ptr ? ptr.as(Void*) : Pointer(Void).null), buf_size.to_i32!, (length || Pointer(Int32).null), (label || Pointer(UInt8).null))
+    Proc(Pointer(Void), Int32, Pointer(Int32), Pointer(UInt8), Nil).new(address(242), Pointer(Void).null).call((ptr ? ptr.as(Void*) : Pointer(Void).null), buf_size.to_i32!, (length || Pointer(Int32).null), (label || Pointer(UInt8).null))
   end
 
   # Calls `glGetObjectPtrLabelKHR`.
   @[AlwaysInline]
   def self.get_object_ptr_label_khr(ptr : Pointer?, buf_size : Int, length : Pointer(Int32)?, label : Pointer(UInt8)?) : Nil
-    Proc(Pointer(Void), Int32, Pointer(Int32), Pointer(UInt8), Nil).new(@@procs[243], Pointer(Void).null).call((ptr ? ptr.as(Void*) : Pointer(Void).null), buf_size.to_i32!, (length || Pointer(Int32).null), (label || Pointer(UInt8).null))
+    Proc(Pointer(Void), Int32, Pointer(Int32), Pointer(UInt8), Nil).new(address(243), Pointer(Void).null).call((ptr ? ptr.as(Void*) : Pointer(Void).null), buf_size.to_i32!, (length || Pointer(Int32).null), (label || Pointer(UInt8).null))
   end
 
   # Calls `glGetPointerv`.
   @[AlwaysInline]
   def self.get_pointerv(pname : Int, params : Pointer(Pointer(Void))?) : Nil
-    Proc(UInt32, Pointer(Pointer(Void)), Nil).new(@@procs[244], Pointer(Void).null).call(pname.to_u32!, (params || Pointer(Pointer(Void)).null))
+    Proc(UInt32, Pointer(Pointer(Void)), Nil).new(address(244), Pointer(Void).null).call(pname.to_u32!, (params || Pointer(Pointer(Void)).null))
   end
 
   # Calls `glGetPointervKHR`.
   @[AlwaysInline]
   def self.get_pointerv_khr(pname : Int, params : Pointer(Pointer(Void))?) : Nil
-    Proc(UInt32, Pointer(Pointer(Void)), Nil).new(@@procs[245], Pointer(Void).null).call(pname.to_u32!, (params || Pointer(Pointer(Void)).null))
+    Proc(UInt32, Pointer(Pointer(Void)), Nil).new(address(245), Pointer(Void).null).call(pname.to_u32!, (params || Pointer(Pointer(Void)).null))
   end
 
   # Calls `glGetProgramBinary`.
   @[AlwaysInline]
   def self.get_program_binary(program : Int, buf_size : Int, length : Pointer(Int32)?, binary_format : Pointer(UInt32)?, binary : Pointer?) : Nil
-    Proc(UInt32, Int32, Pointer(Int32), Pointer(UInt32), Pointer(Void), Nil).new(@@procs[246], Pointer(Void).null).call(program.to_u32!, buf_size.to_i32!, (length || Pointer(Int32).null), (binary_format || Pointer(UInt32).null), (binary ? binary.as(Void*) : Pointer(Void).null))
+    Proc(UInt32, Int32, Pointer(Int32), Pointer(UInt32), Pointer(Void), Nil).new(address(246), Pointer(Void).null).call(program.to_u32!, buf_size.to_i32!, (length || Pointer(Int32).null), (binary_format || Pointer(UInt32).null), (binary ? binary.as(Void*) : Pointer(Void).null))
   end
 
   # Calls `glGetProgramInfoLog`.
   @[AlwaysInline]
   def self.get_program_info_log(program : Int, buf_size : Int, length : Pointer(Int32)?, info_log : Pointer(UInt8)?) : Nil
-    Proc(UInt32, Int32, Pointer(Int32), Pointer(UInt8), Nil).new(@@procs[247], Pointer(Void).null).call(program.to_u32!, buf_size.to_i32!, (length || Pointer(Int32).null), (info_log || Pointer(UInt8).null))
+    Proc(UInt32, Int32, Pointer(Int32), Pointer(UInt8), Nil).new(address(247), Pointer(Void).null).call(program.to_u32!, buf_size.to_i32!, (length || Pointer(Int32).null), (info_log || Pointer(UInt8).null))
   end
 
   # Calls `glGetProgramInterfaceiv`.
   @[AlwaysInline]
   def self.get_program_interfaceiv(program : Int, program_interface : Int, pname : Int, params : Pointer(Int32)?) : Nil
-    Proc(UInt32, UInt32, UInt32, Pointer(Int32), Nil).new(@@procs[248], Pointer(Void).null).call(program.to_u32!, program_interface.to_u32!, pname.to_u32!, (params || Pointer(Int32).null))
+    Proc(UInt32, UInt32, UInt32, Pointer(Int32), Nil).new(address(248), Pointer(Void).null).call(program.to_u32!, program_interface.to_u32!, pname.to_u32!, (params || Pointer(Int32).null))
   end
 
   # Calls `glGetProgramPipelineInfoLog`.
   @[AlwaysInline]
   def self.get_program_pipeline_info_log(pipeline : Int, buf_size : Int, length : Pointer(Int32)?, info_log : Pointer(UInt8)?) : Nil
-    Proc(UInt32, Int32, Pointer(Int32), Pointer(UInt8), Nil).new(@@procs[249], Pointer(Void).null).call(pipeline.to_u32!, buf_size.to_i32!, (length || Pointer(Int32).null), (info_log || Pointer(UInt8).null))
+    Proc(UInt32, Int32, Pointer(Int32), Pointer(UInt8), Nil).new(address(249), Pointer(Void).null).call(pipeline.to_u32!, buf_size.to_i32!, (length || Pointer(Int32).null), (info_log || Pointer(UInt8).null))
   end
 
   # Calls `glGetProgramPipelineiv`.
   @[AlwaysInline]
   def self.get_program_pipelineiv(pipeline : Int, pname : Int, params : Pointer(Int32)?) : Nil
-    Proc(UInt32, UInt32, Pointer(Int32), Nil).new(@@procs[250], Pointer(Void).null).call(pipeline.to_u32!, pname.to_u32!, (params || Pointer(Int32).null))
+    Proc(UInt32, UInt32, Pointer(Int32), Nil).new(address(250), Pointer(Void).null).call(pipeline.to_u32!, pname.to_u32!, (params || Pointer(Int32).null))
   end
 
   # Calls `glGetProgramResourceIndex`.
   @[AlwaysInline]
   def self.get_program_resource_index(program : Int, program_interface : Int, name : Pointer(UInt8)?) : UInt32
-    Proc(UInt32, UInt32, Pointer(UInt8), UInt32).new(@@procs[251], Pointer(Void).null).call(program.to_u32!, program_interface.to_u32!, (name || Pointer(UInt8).null))
+    Proc(UInt32, UInt32, Pointer(UInt8), UInt32).new(address(251), Pointer(Void).null).call(program.to_u32!, program_interface.to_u32!, (name || Pointer(UInt8).null))
   end
 
   # Calls `glGetProgramResourceLocation`.
   @[AlwaysInline]
   def self.get_program_resource_location(program : Int, program_interface : Int, name : Pointer(UInt8)?) : Int32
-    Proc(UInt32, UInt32, Pointer(UInt8), Int32).new(@@procs[252], Pointer(Void).null).call(program.to_u32!, program_interface.to_u32!, (name || Pointer(UInt8).null))
+    Proc(UInt32, UInt32, Pointer(UInt8), Int32).new(address(252), Pointer(Void).null).call(program.to_u32!, program_interface.to_u32!, (name || Pointer(UInt8).null))
   end
 
   # Calls `glGetProgramResourceLocationIndex`.
   @[AlwaysInline]
   def self.get_program_resource_location_index(program : Int, program_interface : Int, name : Pointer(UInt8)?) : Int32
-    Proc(UInt32, UInt32, Pointer(UInt8), Int32).new(@@procs[253], Pointer(Void).null).call(program.to_u32!, program_interface.to_u32!, (name || Pointer(UInt8).null))
+    Proc(UInt32, UInt32, Pointer(UInt8), Int32).new(address(253), Pointer(Void).null).call(program.to_u32!, program_interface.to_u32!, (name || Pointer(UInt8).null))
   end
 
   # Calls `glGetProgramResourceName`.
   @[AlwaysInline]
   def self.get_program_resource_name(program : Int, program_interface : Int, index : Int, buf_size : Int, length : Pointer(Int32)?, name : Pointer(UInt8)?) : Nil
-    Proc(UInt32, UInt32, UInt32, Int32, Pointer(Int32), Pointer(UInt8), Nil).new(@@procs[254], Pointer(Void).null).call(program.to_u32!, program_interface.to_u32!, index.to_u32!, buf_size.to_i32!, (length || Pointer(Int32).null), (name || Pointer(UInt8).null))
+    Proc(UInt32, UInt32, UInt32, Int32, Pointer(Int32), Pointer(UInt8), Nil).new(address(254), Pointer(Void).null).call(program.to_u32!, program_interface.to_u32!, index.to_u32!, buf_size.to_i32!, (length || Pointer(Int32).null), (name || Pointer(UInt8).null))
   end
 
   # Calls `glGetProgramResourceiv`.
   @[AlwaysInline]
   def self.get_program_resourceiv(program : Int, program_interface : Int, index : Int, prop_count : Int, props : Pointer(UInt32)?, count : Int, length : Pointer(Int32)?, params : Pointer(Int32)?) : Nil
-    Proc(UInt32, UInt32, UInt32, Int32, Pointer(UInt32), Int32, Pointer(Int32), Pointer(Int32), Nil).new(@@procs[255], Pointer(Void).null).call(program.to_u32!, program_interface.to_u32!, index.to_u32!, prop_count.to_i32!, (props || Pointer(UInt32).null), count.to_i32!, (length || Pointer(Int32).null), (params || Pointer(Int32).null))
+    Proc(UInt32, UInt32, UInt32, Int32, Pointer(UInt32), Int32, Pointer(Int32), Pointer(Int32), Nil).new(address(255), Pointer(Void).null).call(program.to_u32!, program_interface.to_u32!, index.to_u32!, prop_count.to_i32!, (props || Pointer(UInt32).null), count.to_i32!, (length || Pointer(Int32).null), (params || Pointer(Int32).null))
   end
 
   # Calls `glGetProgramStageiv`.
   @[AlwaysInline]
   def self.get_program_stageiv(program : Int, shadertype : Int, pname : Int, values : Pointer(Int32)?) : Nil
-    Proc(UInt32, UInt32, UInt32, Pointer(Int32), Nil).new(@@procs[256], Pointer(Void).null).call(program.to_u32!, shadertype.to_u32!, pname.to_u32!, (values || Pointer(Int32).null))
+    Proc(UInt32, UInt32, UInt32, Pointer(Int32), Nil).new(address(256), Pointer(Void).null).call(program.to_u32!, shadertype.to_u32!, pname.to_u32!, (values || Pointer(Int32).null))
   end
 
   # Calls `glGetProgramiv`.
   @[AlwaysInline]
   def self.get_programiv(program : Int, pname : Int, params : Pointer(Int32)?) : Nil
-    Proc(UInt32, UInt32, Pointer(Int32), Nil).new(@@procs[257], Pointer(Void).null).call(program.to_u32!, pname.to_u32!, (params || Pointer(Int32).null))
+    Proc(UInt32, UInt32, Pointer(Int32), Nil).new(address(257), Pointer(Void).null).call(program.to_u32!, pname.to_u32!, (params || Pointer(Int32).null))
   end
 
   # Calls `glGetQueryBufferObjecti64v`.
   @[AlwaysInline]
   def self.get_query_buffer_objecti64v(id : Int, buffer : Int, pname : Int, offset : Int) : Nil
-    Proc(UInt32, UInt32, UInt32, LibC::SSizeT, Nil).new(@@procs[258], Pointer(Void).null).call(id.to_u32!, buffer.to_u32!, pname.to_u32!, offset.to_i64!)
+    Proc(UInt32, UInt32, UInt32, LibC::SSizeT, Nil).new(address(258), Pointer(Void).null).call(id.to_u32!, buffer.to_u32!, pname.to_u32!, offset.to_i64!)
   end
 
   # Calls `glGetQueryBufferObjectiv`.
   @[AlwaysInline]
   def self.get_query_buffer_objectiv(id : Int, buffer : Int, pname : Int, offset : Int) : Nil
-    Proc(UInt32, UInt32, UInt32, LibC::SSizeT, Nil).new(@@procs[259], Pointer(Void).null).call(id.to_u32!, buffer.to_u32!, pname.to_u32!, offset.to_i64!)
+    Proc(UInt32, UInt32, UInt32, LibC::SSizeT, Nil).new(address(259), Pointer(Void).null).call(id.to_u32!, buffer.to_u32!, pname.to_u32!, offset.to_i64!)
   end
 
   # Calls `glGetQueryBufferObjectui64v`.
   @[AlwaysInline]
   def self.get_query_buffer_objectui64v(id : Int, buffer : Int, pname : Int, offset : Int) : Nil
-    Proc(UInt32, UInt32, UInt32, LibC::SSizeT, Nil).new(@@procs[260], Pointer(Void).null).call(id.to_u32!, buffer.to_u32!, pname.to_u32!, offset.to_i64!)
+    Proc(UInt32, UInt32, UInt32, LibC::SSizeT, Nil).new(address(260), Pointer(Void).null).call(id.to_u32!, buffer.to_u32!, pname.to_u32!, offset.to_i64!)
   end
 
   # Calls `glGetQueryBufferObjectuiv`.
   @[AlwaysInline]
   def self.get_query_buffer_objectuiv(id : Int, buffer : Int, pname : Int, offset : Int) : Nil
-    Proc(UInt32, UInt32, UInt32, LibC::SSizeT, Nil).new(@@procs[261], Pointer(Void).null).call(id.to_u32!, buffer.to_u32!, pname.to_u32!, offset.to_i64!)
+    Proc(UInt32, UInt32, UInt32, LibC::SSizeT, Nil).new(address(261), Pointer(Void).null).call(id.to_u32!, buffer.to_u32!, pname.to_u32!, offset.to_i64!)
   end
 
   # Calls `glGetQueryIndexediv`.
   @[AlwaysInline]
   def self.get_query_indexediv(target : Int, index : Int, pname : Int, params : Pointer(Int32)?) : Nil
-    Proc(UInt32, UInt32, UInt32, Pointer(Int32), Nil).new(@@procs[262], Pointer(Void).null).call(target.to_u32!, index.to_u32!, pname.to_u32!, (params || Pointer(Int32).null))
+    Proc(UInt32, UInt32, UInt32, Pointer(Int32), Nil).new(address(262), Pointer(Void).null).call(target.to_u32!, index.to_u32!, pname.to_u32!, (params || Pointer(Int32).null))
   end
 
   # Calls `glGetQueryObjecti64v`.
   @[AlwaysInline]
   def self.get_query_objecti64v(id : Int, pname : Int, params : Pointer(Int64)?) : Nil
-    Proc(UInt32, UInt32, Pointer(Int64), Nil).new(@@procs[263], Pointer(Void).null).call(id.to_u32!, pname.to_u32!, (params || Pointer(Int64).null))
+    Proc(UInt32, UInt32, Pointer(Int64), Nil).new(address(263), Pointer(Void).null).call(id.to_u32!, pname.to_u32!, (params || Pointer(Int64).null))
   end
 
   # Calls `glGetQueryObjectiv`.
   @[AlwaysInline]
   def self.get_query_objectiv(id : Int, pname : Int, params : Pointer(Int32)?) : Nil
-    Proc(UInt32, UInt32, Pointer(Int32), Nil).new(@@procs[264], Pointer(Void).null).call(id.to_u32!, pname.to_u32!, (params || Pointer(Int32).null))
+    Proc(UInt32, UInt32, Pointer(Int32), Nil).new(address(264), Pointer(Void).null).call(id.to_u32!, pname.to_u32!, (params || Pointer(Int32).null))
   end
 
   # Calls `glGetQueryObjectui64v`.
   @[AlwaysInline]
   def self.get_query_objectui64v(id : Int, pname : Int, params : Pointer(UInt64)?) : Nil
-    Proc(UInt32, UInt32, Pointer(UInt64), Nil).new(@@procs[265], Pointer(Void).null).call(id.to_u32!, pname.to_u32!, (params || Pointer(UInt64).null))
+    Proc(UInt32, UInt32, Pointer(UInt64), Nil).new(address(265), Pointer(Void).null).call(id.to_u32!, pname.to_u32!, (params || Pointer(UInt64).null))
   end
 
   # Calls `glGetQueryObjectuiv`.
   @[AlwaysInline]
   def self.get_query_objectuiv(id : Int, pname : Int, params : Pointer(UInt32)?) : Nil
-    Proc(UInt32, UInt32, Pointer(UInt32), Nil).new(@@procs[266], Pointer(Void).null).call(id.to_u32!, pname.to_u32!, (params || Pointer(UInt32).null))
+    Proc(UInt32, UInt32, Pointer(UInt32), Nil).new(address(266), Pointer(Void).null).call(id.to_u32!, pname.to_u32!, (params || Pointer(UInt32).null))
   end
 
   # Calls `glGetQueryiv`.
   @[AlwaysInline]
   def self.get_queryiv(target : Int, pname : Int, params : Pointer(Int32)?) : Nil
-    Proc(UInt32, UInt32, Pointer(Int32), Nil).new(@@procs[267], Pointer(Void).null).call(target.to_u32!, pname.to_u32!, (params || Pointer(Int32).null))
+    Proc(UInt32, UInt32, Pointer(Int32), Nil).new(address(267), Pointer(Void).null).call(target.to_u32!, pname.to_u32!, (params || Pointer(Int32).null))
   end
 
   # Calls `glGetRenderbufferParameteriv`.
   @[AlwaysInline]
   def self.get_renderbuffer_parameteriv(target : Int, pname : Int, params : Pointer(Int32)?) : Nil
-    Proc(UInt32, UInt32, Pointer(Int32), Nil).new(@@procs[268], Pointer(Void).null).call(target.to_u32!, pname.to_u32!, (params || Pointer(Int32).null))
+    Proc(UInt32, UInt32, Pointer(Int32), Nil).new(address(268), Pointer(Void).null).call(target.to_u32!, pname.to_u32!, (params || Pointer(Int32).null))
   end
 
   # Calls `glGetSamplerParameterIiv`.
   @[AlwaysInline]
   def self.get_sampler_parameter_iiv(sampler : Int, pname : Int, params : Pointer(Int32)?) : Nil
-    Proc(UInt32, UInt32, Pointer(Int32), Nil).new(@@procs[269], Pointer(Void).null).call(sampler.to_u32!, pname.to_u32!, (params || Pointer(Int32).null))
+    Proc(UInt32, UInt32, Pointer(Int32), Nil).new(address(269), Pointer(Void).null).call(sampler.to_u32!, pname.to_u32!, (params || Pointer(Int32).null))
   end
 
   # Calls `glGetSamplerParameterIuiv`.
   @[AlwaysInline]
   def self.get_sampler_parameter_iuiv(sampler : Int, pname : Int, params : Pointer(UInt32)?) : Nil
-    Proc(UInt32, UInt32, Pointer(UInt32), Nil).new(@@procs[270], Pointer(Void).null).call(sampler.to_u32!, pname.to_u32!, (params || Pointer(UInt32).null))
+    Proc(UInt32, UInt32, Pointer(UInt32), Nil).new(address(270), Pointer(Void).null).call(sampler.to_u32!, pname.to_u32!, (params || Pointer(UInt32).null))
   end
 
   # Calls `glGetSamplerParameterfv`.
   @[AlwaysInline]
   def self.get_sampler_parameterfv(sampler : Int, pname : Int, params : Pointer(Float32)?) : Nil
-    Proc(UInt32, UInt32, Pointer(Float32), Nil).new(@@procs[271], Pointer(Void).null).call(sampler.to_u32!, pname.to_u32!, (params || Pointer(Float32).null))
+    Proc(UInt32, UInt32, Pointer(Float32), Nil).new(address(271), Pointer(Void).null).call(sampler.to_u32!, pname.to_u32!, (params || Pointer(Float32).null))
   end
 
   # Calls `glGetSamplerParameteriv`.
   @[AlwaysInline]
   def self.get_sampler_parameteriv(sampler : Int, pname : Int, params : Pointer(Int32)?) : Nil
-    Proc(UInt32, UInt32, Pointer(Int32), Nil).new(@@procs[272], Pointer(Void).null).call(sampler.to_u32!, pname.to_u32!, (params || Pointer(Int32).null))
+    Proc(UInt32, UInt32, Pointer(Int32), Nil).new(address(272), Pointer(Void).null).call(sampler.to_u32!, pname.to_u32!, (params || Pointer(Int32).null))
   end
 
   # Calls `glGetShaderInfoLog`.
   @[AlwaysInline]
   def self.get_shader_info_log(shader : Int, buf_size : Int, length : Pointer(Int32)?, info_log : Pointer(UInt8)?) : Nil
-    Proc(UInt32, Int32, Pointer(Int32), Pointer(UInt8), Nil).new(@@procs[273], Pointer(Void).null).call(shader.to_u32!, buf_size.to_i32!, (length || Pointer(Int32).null), (info_log || Pointer(UInt8).null))
+    Proc(UInt32, Int32, Pointer(Int32), Pointer(UInt8), Nil).new(address(273), Pointer(Void).null).call(shader.to_u32!, buf_size.to_i32!, (length || Pointer(Int32).null), (info_log || Pointer(UInt8).null))
   end
 
   # Calls `glGetShaderPrecisionFormat`.
   @[AlwaysInline]
   def self.get_shader_precision_format(shadertype : Int, precisiontype : Int, range : Pointer(Int32)?, precision : Pointer(Int32)?) : Nil
-    Proc(UInt32, UInt32, Pointer(Int32), Pointer(Int32), Nil).new(@@procs[274], Pointer(Void).null).call(shadertype.to_u32!, precisiontype.to_u32!, (range || Pointer(Int32).null), (precision || Pointer(Int32).null))
+    Proc(UInt32, UInt32, Pointer(Int32), Pointer(Int32), Nil).new(address(274), Pointer(Void).null).call(shadertype.to_u32!, precisiontype.to_u32!, (range || Pointer(Int32).null), (precision || Pointer(Int32).null))
   end
 
   # Calls `glGetShaderSource`.
   @[AlwaysInline]
   def self.get_shader_source(shader : Int, buf_size : Int, length : Pointer(Int32)?, source : Pointer(UInt8)?) : Nil
-    Proc(UInt32, Int32, Pointer(Int32), Pointer(UInt8), Nil).new(@@procs[275], Pointer(Void).null).call(shader.to_u32!, buf_size.to_i32!, (length || Pointer(Int32).null), (source || Pointer(UInt8).null))
+    Proc(UInt32, Int32, Pointer(Int32), Pointer(UInt8), Nil).new(address(275), Pointer(Void).null).call(shader.to_u32!, buf_size.to_i32!, (length || Pointer(Int32).null), (source || Pointer(UInt8).null))
   end
 
   # Calls `glGetShaderiv`.
   @[AlwaysInline]
   def self.get_shaderiv(shader : Int, pname : Int, params : Pointer(Int32)?) : Nil
-    Proc(UInt32, UInt32, Pointer(Int32), Nil).new(@@procs[276], Pointer(Void).null).call(shader.to_u32!, pname.to_u32!, (params || Pointer(Int32).null))
+    Proc(UInt32, UInt32, Pointer(Int32), Nil).new(address(276), Pointer(Void).null).call(shader.to_u32!, pname.to_u32!, (params || Pointer(Int32).null))
   end
 
   # Calls `glGetString`.
   @[AlwaysInline]
   def self.get_string(name : Int) : Pointer(UInt8)
-    Proc(UInt32, Pointer(UInt8)).new(@@procs[277], Pointer(Void).null).call(name.to_u32!)
+    Proc(UInt32, Pointer(UInt8)).new(address(277), Pointer(Void).null).call(name.to_u32!)
   end
 
   # Calls `glGetStringi`.
   @[AlwaysInline]
   def self.get_stringi(name : Int, index : Int) : Pointer(UInt8)
-    Proc(UInt32, UInt32, Pointer(UInt8)).new(@@procs[278], Pointer(Void).null).call(name.to_u32!, index.to_u32!)
+    Proc(UInt32, UInt32, Pointer(UInt8)).new(address(278), Pointer(Void).null).call(name.to_u32!, index.to_u32!)
   end
 
   # Calls `glGetSubroutineIndex`.
   @[AlwaysInline]
   def self.get_subroutine_index(program : Int, shadertype : Int, name : Pointer(UInt8)?) : UInt32
-    Proc(UInt32, UInt32, Pointer(UInt8), UInt32).new(@@procs[279], Pointer(Void).null).call(program.to_u32!, shadertype.to_u32!, (name || Pointer(UInt8).null))
+    Proc(UInt32, UInt32, Pointer(UInt8), UInt32).new(address(279), Pointer(Void).null).call(program.to_u32!, shadertype.to_u32!, (name || Pointer(UInt8).null))
   end
 
   # Calls `glGetSubroutineUniformLocation`.
   @[AlwaysInline]
   def self.get_subroutine_uniform_location(program : Int, shadertype : Int, name : Pointer(UInt8)?) : Int32
-    Proc(UInt32, UInt32, Pointer(UInt8), Int32).new(@@procs[280], Pointer(Void).null).call(program.to_u32!, shadertype.to_u32!, (name || Pointer(UInt8).null))
+    Proc(UInt32, UInt32, Pointer(UInt8), Int32).new(address(280), Pointer(Void).null).call(program.to_u32!, shadertype.to_u32!, (name || Pointer(UInt8).null))
   end
 
   # Calls `glGetSynciv`.
   @[AlwaysInline]
   def self.get_synciv(sync : Void*, pname : Int, count : Int, length : Pointer(Int32)?, values : Pointer(Int32)?) : Nil
-    Proc(Void*, UInt32, Int32, Pointer(Int32), Pointer(Int32), Nil).new(@@procs[281], Pointer(Void).null).call(sync, pname.to_u32!, count.to_i32!, (length || Pointer(Int32).null), (values || Pointer(Int32).null))
+    Proc(Void*, UInt32, Int32, Pointer(Int32), Pointer(Int32), Nil).new(address(281), Pointer(Void).null).call(sync, pname.to_u32!, count.to_i32!, (length || Pointer(Int32).null), (values || Pointer(Int32).null))
   end
 
   # Calls `glGetTexImage`.
   @[AlwaysInline]
   def self.get_tex_image(target : Int, level : Int, format : Int, type_ : Int, pixels : Pointer?) : Nil
-    Proc(UInt32, Int32, UInt32, UInt32, Pointer(Void), Nil).new(@@procs[282], Pointer(Void).null).call(target.to_u32!, level.to_i32!, format.to_u32!, type_.to_u32!, (pixels ? pixels.as(Void*) : Pointer(Void).null))
+    Proc(UInt32, Int32, UInt32, UInt32, Pointer(Void), Nil).new(address(282), Pointer(Void).null).call(target.to_u32!, level.to_i32!, format.to_u32!, type_.to_u32!, (pixels ? pixels.as(Void*) : Pointer(Void).null))
   end
 
   # Calls `glGetTexLevelParameterfv`.
   @[AlwaysInline]
   def self.get_tex_level_parameterfv(target : Int, level : Int, pname : Int, params : Pointer(Float32)?) : Nil
-    Proc(UInt32, Int32, UInt32, Pointer(Float32), Nil).new(@@procs[283], Pointer(Void).null).call(target.to_u32!, level.to_i32!, pname.to_u32!, (params || Pointer(Float32).null))
+    Proc(UInt32, Int32, UInt32, Pointer(Float32), Nil).new(address(283), Pointer(Void).null).call(target.to_u32!, level.to_i32!, pname.to_u32!, (params || Pointer(Float32).null))
   end
 
   # Calls `glGetTexLevelParameteriv`.
   @[AlwaysInline]
   def self.get_tex_level_parameteriv(target : Int, level : Int, pname : Int, params : Pointer(Int32)?) : Nil
-    Proc(UInt32, Int32, UInt32, Pointer(Int32), Nil).new(@@procs[284], Pointer(Void).null).call(target.to_u32!, level.to_i32!, pname.to_u32!, (params || Pointer(Int32).null))
+    Proc(UInt32, Int32, UInt32, Pointer(Int32), Nil).new(address(284), Pointer(Void).null).call(target.to_u32!, level.to_i32!, pname.to_u32!, (params || Pointer(Int32).null))
   end
 
   # Calls `glGetTexParameterIiv`.
   @[AlwaysInline]
   def self.get_tex_parameter_iiv(target : Int, pname : Int, params : Pointer(Int32)?) : Nil
-    Proc(UInt32, UInt32, Pointer(Int32), Nil).new(@@procs[285], Pointer(Void).null).call(target.to_u32!, pname.to_u32!, (params || Pointer(Int32).null))
+    Proc(UInt32, UInt32, Pointer(Int32), Nil).new(address(285), Pointer(Void).null).call(target.to_u32!, pname.to_u32!, (params || Pointer(Int32).null))
   end
 
   # Calls `glGetTexParameterIuiv`.
   @[AlwaysInline]
   def self.get_tex_parameter_iuiv(target : Int, pname : Int, params : Pointer(UInt32)?) : Nil
-    Proc(UInt32, UInt32, Pointer(UInt32), Nil).new(@@procs[286], Pointer(Void).null).call(target.to_u32!, pname.to_u32!, (params || Pointer(UInt32).null))
+    Proc(UInt32, UInt32, Pointer(UInt32), Nil).new(address(286), Pointer(Void).null).call(target.to_u32!, pname.to_u32!, (params || Pointer(UInt32).null))
   end
 
   # Calls `glGetTexParameterfv`.
   @[AlwaysInline]
   def self.get_tex_parameterfv(target : Int, pname : Int, params : Pointer(Float32)?) : Nil
-    Proc(UInt32, UInt32, Pointer(Float32), Nil).new(@@procs[287], Pointer(Void).null).call(target.to_u32!, pname.to_u32!, (params || Pointer(Float32).null))
+    Proc(UInt32, UInt32, Pointer(Float32), Nil).new(address(287), Pointer(Void).null).call(target.to_u32!, pname.to_u32!, (params || Pointer(Float32).null))
   end
 
   # Calls `glGetTexParameteriv`.
   @[AlwaysInline]
   def self.get_tex_parameteriv(target : Int, pname : Int, params : Pointer(Int32)?) : Nil
-    Proc(UInt32, UInt32, Pointer(Int32), Nil).new(@@procs[288], Pointer(Void).null).call(target.to_u32!, pname.to_u32!, (params || Pointer(Int32).null))
+    Proc(UInt32, UInt32, Pointer(Int32), Nil).new(address(288), Pointer(Void).null).call(target.to_u32!, pname.to_u32!, (params || Pointer(Int32).null))
   end
 
   # Calls `glGetTextureImage`.
   @[AlwaysInline]
   def self.get_texture_image(texture : Int, level : Int, format : Int, type_ : Int, buf_size : Int, pixels : Pointer?) : Nil
-    Proc(UInt32, Int32, UInt32, UInt32, Int32, Pointer(Void), Nil).new(@@procs[289], Pointer(Void).null).call(texture.to_u32!, level.to_i32!, format.to_u32!, type_.to_u32!, buf_size.to_i32!, (pixels ? pixels.as(Void*) : Pointer(Void).null))
+    Proc(UInt32, Int32, UInt32, UInt32, Int32, Pointer(Void), Nil).new(address(289), Pointer(Void).null).call(texture.to_u32!, level.to_i32!, format.to_u32!, type_.to_u32!, buf_size.to_i32!, (pixels ? pixels.as(Void*) : Pointer(Void).null))
   end
 
   # Calls `glGetTextureLevelParameterfv`.
   @[AlwaysInline]
   def self.get_texture_level_parameterfv(texture : Int, level : Int, pname : Int, params : Pointer(Float32)?) : Nil
-    Proc(UInt32, Int32, UInt32, Pointer(Float32), Nil).new(@@procs[290], Pointer(Void).null).call(texture.to_u32!, level.to_i32!, pname.to_u32!, (params || Pointer(Float32).null))
+    Proc(UInt32, Int32, UInt32, Pointer(Float32), Nil).new(address(290), Pointer(Void).null).call(texture.to_u32!, level.to_i32!, pname.to_u32!, (params || Pointer(Float32).null))
   end
 
   # Calls `glGetTextureLevelParameteriv`.
   @[AlwaysInline]
   def self.get_texture_level_parameteriv(texture : Int, level : Int, pname : Int, params : Pointer(Int32)?) : Nil
-    Proc(UInt32, Int32, UInt32, Pointer(Int32), Nil).new(@@procs[291], Pointer(Void).null).call(texture.to_u32!, level.to_i32!, pname.to_u32!, (params || Pointer(Int32).null))
+    Proc(UInt32, Int32, UInt32, Pointer(Int32), Nil).new(address(291), Pointer(Void).null).call(texture.to_u32!, level.to_i32!, pname.to_u32!, (params || Pointer(Int32).null))
   end
 
   # Calls `glGetTextureParameterIiv`.
   @[AlwaysInline]
   def self.get_texture_parameter_iiv(texture : Int, pname : Int, params : Pointer(Int32)?) : Nil
-    Proc(UInt32, UInt32, Pointer(Int32), Nil).new(@@procs[292], Pointer(Void).null).call(texture.to_u32!, pname.to_u32!, (params || Pointer(Int32).null))
+    Proc(UInt32, UInt32, Pointer(Int32), Nil).new(address(292), Pointer(Void).null).call(texture.to_u32!, pname.to_u32!, (params || Pointer(Int32).null))
   end
 
   # Calls `glGetTextureParameterIuiv`.
   @[AlwaysInline]
   def self.get_texture_parameter_iuiv(texture : Int, pname : Int, params : Pointer(UInt32)?) : Nil
-    Proc(UInt32, UInt32, Pointer(UInt32), Nil).new(@@procs[293], Pointer(Void).null).call(texture.to_u32!, pname.to_u32!, (params || Pointer(UInt32).null))
+    Proc(UInt32, UInt32, Pointer(UInt32), Nil).new(address(293), Pointer(Void).null).call(texture.to_u32!, pname.to_u32!, (params || Pointer(UInt32).null))
   end
 
   # Calls `glGetTextureParameterfv`.
   @[AlwaysInline]
   def self.get_texture_parameterfv(texture : Int, pname : Int, params : Pointer(Float32)?) : Nil
-    Proc(UInt32, UInt32, Pointer(Float32), Nil).new(@@procs[294], Pointer(Void).null).call(texture.to_u32!, pname.to_u32!, (params || Pointer(Float32).null))
+    Proc(UInt32, UInt32, Pointer(Float32), Nil).new(address(294), Pointer(Void).null).call(texture.to_u32!, pname.to_u32!, (params || Pointer(Float32).null))
   end
 
   # Calls `glGetTextureParameteriv`.
   @[AlwaysInline]
   def self.get_texture_parameteriv(texture : Int, pname : Int, params : Pointer(Int32)?) : Nil
-    Proc(UInt32, UInt32, Pointer(Int32), Nil).new(@@procs[295], Pointer(Void).null).call(texture.to_u32!, pname.to_u32!, (params || Pointer(Int32).null))
+    Proc(UInt32, UInt32, Pointer(Int32), Nil).new(address(295), Pointer(Void).null).call(texture.to_u32!, pname.to_u32!, (params || Pointer(Int32).null))
   end
 
   # Calls `glGetTextureSubImage`.
   @[AlwaysInline]
   def self.get_texture_sub_image(texture : Int, level : Int, xoffset : Int, yoffset : Int, zoffset : Int, width : Int, height : Int, depth : Int, format : Int, type_ : Int, buf_size : Int, pixels : Pointer?) : Nil
-    Proc(UInt32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, UInt32, UInt32, Int32, Pointer(Void), Nil).new(@@procs[296], Pointer(Void).null).call(texture.to_u32!, level.to_i32!, xoffset.to_i32!, yoffset.to_i32!, zoffset.to_i32!, width.to_i32!, height.to_i32!, depth.to_i32!, format.to_u32!, type_.to_u32!, buf_size.to_i32!, (pixels ? pixels.as(Void*) : Pointer(Void).null))
+    Proc(UInt32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, UInt32, UInt32, Int32, Pointer(Void), Nil).new(address(296), Pointer(Void).null).call(texture.to_u32!, level.to_i32!, xoffset.to_i32!, yoffset.to_i32!, zoffset.to_i32!, width.to_i32!, height.to_i32!, depth.to_i32!, format.to_u32!, type_.to_u32!, buf_size.to_i32!, (pixels ? pixels.as(Void*) : Pointer(Void).null))
   end
 
   # Calls `glGetTransformFeedbackVarying`.
   @[AlwaysInline]
   def self.get_transform_feedback_varying(program : Int, index : Int, buf_size : Int, length : Pointer(Int32)?, size : Pointer(Int32)?, type_ : Pointer(UInt32)?, name : Pointer(UInt8)?) : Nil
-    Proc(UInt32, UInt32, Int32, Pointer(Int32), Pointer(Int32), Pointer(UInt32), Pointer(UInt8), Nil).new(@@procs[297], Pointer(Void).null).call(program.to_u32!, index.to_u32!, buf_size.to_i32!, (length || Pointer(Int32).null), (size || Pointer(Int32).null), (type_ || Pointer(UInt32).null), (name || Pointer(UInt8).null))
+    Proc(UInt32, UInt32, Int32, Pointer(Int32), Pointer(Int32), Pointer(UInt32), Pointer(UInt8), Nil).new(address(297), Pointer(Void).null).call(program.to_u32!, index.to_u32!, buf_size.to_i32!, (length || Pointer(Int32).null), (size || Pointer(Int32).null), (type_ || Pointer(UInt32).null), (name || Pointer(UInt8).null))
   end
 
   # Calls `glGetTransformFeedbacki64_v`.
   @[AlwaysInline]
   def self.get_transform_feedbacki64_v(xfb : Int, pname : Int, index : Int, param : Pointer(Int64)?) : Nil
-    Proc(UInt32, UInt32, UInt32, Pointer(Int64), Nil).new(@@procs[298], Pointer(Void).null).call(xfb.to_u32!, pname.to_u32!, index.to_u32!, (param || Pointer(Int64).null))
+    Proc(UInt32, UInt32, UInt32, Pointer(Int64), Nil).new(address(298), Pointer(Void).null).call(xfb.to_u32!, pname.to_u32!, index.to_u32!, (param || Pointer(Int64).null))
   end
 
   # Calls `glGetTransformFeedbacki_v`.
   @[AlwaysInline]
   def self.get_transform_feedbacki_v(xfb : Int, pname : Int, index : Int, param : Pointer(Int32)?) : Nil
-    Proc(UInt32, UInt32, UInt32, Pointer(Int32), Nil).new(@@procs[299], Pointer(Void).null).call(xfb.to_u32!, pname.to_u32!, index.to_u32!, (param || Pointer(Int32).null))
+    Proc(UInt32, UInt32, UInt32, Pointer(Int32), Nil).new(address(299), Pointer(Void).null).call(xfb.to_u32!, pname.to_u32!, index.to_u32!, (param || Pointer(Int32).null))
   end
 
   # Calls `glGetTransformFeedbackiv`.
   @[AlwaysInline]
   def self.get_transform_feedbackiv(xfb : Int, pname : Int, param : Pointer(Int32)?) : Nil
-    Proc(UInt32, UInt32, Pointer(Int32), Nil).new(@@procs[300], Pointer(Void).null).call(xfb.to_u32!, pname.to_u32!, (param || Pointer(Int32).null))
+    Proc(UInt32, UInt32, Pointer(Int32), Nil).new(address(300), Pointer(Void).null).call(xfb.to_u32!, pname.to_u32!, (param || Pointer(Int32).null))
   end
 
   # Calls `glGetUniformBlockIndex`.
   @[AlwaysInline]
   def self.get_uniform_block_index(program : Int, uniform_block_name : Pointer(UInt8)?) : UInt32
-    Proc(UInt32, Pointer(UInt8), UInt32).new(@@procs[301], Pointer(Void).null).call(program.to_u32!, (uniform_block_name || Pointer(UInt8).null))
+    Proc(UInt32, Pointer(UInt8), UInt32).new(address(301), Pointer(Void).null).call(program.to_u32!, (uniform_block_name || Pointer(UInt8).null))
   end
 
   # Calls `glGetUniformIndices`.
   @[AlwaysInline]
   def self.get_uniform_indices(program : Int, uniform_count : Int, uniform_names : Pointer(Pointer(UInt8))?, uniform_indices : Pointer(UInt32)?) : Nil
-    Proc(UInt32, Int32, Pointer(Pointer(UInt8)), Pointer(UInt32), Nil).new(@@procs[302], Pointer(Void).null).call(program.to_u32!, uniform_count.to_i32!, (uniform_names || Pointer(Pointer(UInt8)).null), (uniform_indices || Pointer(UInt32).null))
+    Proc(UInt32, Int32, Pointer(Pointer(UInt8)), Pointer(UInt32), Nil).new(address(302), Pointer(Void).null).call(program.to_u32!, uniform_count.to_i32!, (uniform_names || Pointer(Pointer(UInt8)).null), (uniform_indices || Pointer(UInt32).null))
   end
 
   # Calls `glGetUniformLocation`.
   @[AlwaysInline]
   def self.get_uniform_location(program : Int, name : Pointer(UInt8)?) : Int32
-    Proc(UInt32, Pointer(UInt8), Int32).new(@@procs[303], Pointer(Void).null).call(program.to_u32!, (name || Pointer(UInt8).null))
+    Proc(UInt32, Pointer(UInt8), Int32).new(address(303), Pointer(Void).null).call(program.to_u32!, (name || Pointer(UInt8).null))
   end
 
   # Calls `glGetUniformSubroutineuiv`.
   @[AlwaysInline]
   def self.get_uniform_subroutineuiv(shadertype : Int, location : Int, params : Pointer(UInt32)?) : Nil
-    Proc(UInt32, Int32, Pointer(UInt32), Nil).new(@@procs[304], Pointer(Void).null).call(shadertype.to_u32!, location.to_i32!, (params || Pointer(UInt32).null))
+    Proc(UInt32, Int32, Pointer(UInt32), Nil).new(address(304), Pointer(Void).null).call(shadertype.to_u32!, location.to_i32!, (params || Pointer(UInt32).null))
   end
 
   # Calls `glGetUniformdv`.
   @[AlwaysInline]
   def self.get_uniformdv(program : Int, location : Int, params : Pointer(Float64)?) : Nil
-    Proc(UInt32, Int32, Pointer(Float64), Nil).new(@@procs[305], Pointer(Void).null).call(program.to_u32!, location.to_i32!, (params || Pointer(Float64).null))
+    Proc(UInt32, Int32, Pointer(Float64), Nil).new(address(305), Pointer(Void).null).call(program.to_u32!, location.to_i32!, (params || Pointer(Float64).null))
   end
 
   # Calls `glGetUniformfv`.
   @[AlwaysInline]
   def self.get_uniformfv(program : Int, location : Int, params : Pointer(Float32)?) : Nil
-    Proc(UInt32, Int32, Pointer(Float32), Nil).new(@@procs[306], Pointer(Void).null).call(program.to_u32!, location.to_i32!, (params || Pointer(Float32).null))
+    Proc(UInt32, Int32, Pointer(Float32), Nil).new(address(306), Pointer(Void).null).call(program.to_u32!, location.to_i32!, (params || Pointer(Float32).null))
   end
 
   # Calls `glGetUniformiv`.
   @[AlwaysInline]
   def self.get_uniformiv(program : Int, location : Int, params : Pointer(Int32)?) : Nil
-    Proc(UInt32, Int32, Pointer(Int32), Nil).new(@@procs[307], Pointer(Void).null).call(program.to_u32!, location.to_i32!, (params || Pointer(Int32).null))
+    Proc(UInt32, Int32, Pointer(Int32), Nil).new(address(307), Pointer(Void).null).call(program.to_u32!, location.to_i32!, (params || Pointer(Int32).null))
   end
 
   # Calls `glGetUniformuiv`.
   @[AlwaysInline]
   def self.get_uniformuiv(program : Int, location : Int, params : Pointer(UInt32)?) : Nil
-    Proc(UInt32, Int32, Pointer(UInt32), Nil).new(@@procs[308], Pointer(Void).null).call(program.to_u32!, location.to_i32!, (params || Pointer(UInt32).null))
+    Proc(UInt32, Int32, Pointer(UInt32), Nil).new(address(308), Pointer(Void).null).call(program.to_u32!, location.to_i32!, (params || Pointer(UInt32).null))
   end
 
   # Calls `glGetVertexArrayIndexed64iv`.
   @[AlwaysInline]
   def self.get_vertex_array_indexed64iv(vaobj : Int, index : Int, pname : Int, param : Pointer(Int64)?) : Nil
-    Proc(UInt32, UInt32, UInt32, Pointer(Int64), Nil).new(@@procs[309], Pointer(Void).null).call(vaobj.to_u32!, index.to_u32!, pname.to_u32!, (param || Pointer(Int64).null))
+    Proc(UInt32, UInt32, UInt32, Pointer(Int64), Nil).new(address(309), Pointer(Void).null).call(vaobj.to_u32!, index.to_u32!, pname.to_u32!, (param || Pointer(Int64).null))
   end
 
   # Calls `glGetVertexArrayIndexediv`.
   @[AlwaysInline]
   def self.get_vertex_array_indexediv(vaobj : Int, index : Int, pname : Int, param : Pointer(Int32)?) : Nil
-    Proc(UInt32, UInt32, UInt32, Pointer(Int32), Nil).new(@@procs[310], Pointer(Void).null).call(vaobj.to_u32!, index.to_u32!, pname.to_u32!, (param || Pointer(Int32).null))
+    Proc(UInt32, UInt32, UInt32, Pointer(Int32), Nil).new(address(310), Pointer(Void).null).call(vaobj.to_u32!, index.to_u32!, pname.to_u32!, (param || Pointer(Int32).null))
   end
 
   # Calls `glGetVertexArrayiv`.
   @[AlwaysInline]
   def self.get_vertex_arrayiv(vaobj : Int, pname : Int, param : Pointer(Int32)?) : Nil
-    Proc(UInt32, UInt32, Pointer(Int32), Nil).new(@@procs[311], Pointer(Void).null).call(vaobj.to_u32!, pname.to_u32!, (param || Pointer(Int32).null))
+    Proc(UInt32, UInt32, Pointer(Int32), Nil).new(address(311), Pointer(Void).null).call(vaobj.to_u32!, pname.to_u32!, (param || Pointer(Int32).null))
   end
 
   # Calls `glGetVertexAttribIiv`.
   @[AlwaysInline]
   def self.get_vertex_attrib_iiv(index : Int, pname : Int, params : Pointer(Int32)?) : Nil
-    Proc(UInt32, UInt32, Pointer(Int32), Nil).new(@@procs[312], Pointer(Void).null).call(index.to_u32!, pname.to_u32!, (params || Pointer(Int32).null))
+    Proc(UInt32, UInt32, Pointer(Int32), Nil).new(address(312), Pointer(Void).null).call(index.to_u32!, pname.to_u32!, (params || Pointer(Int32).null))
   end
 
   # Calls `glGetVertexAttribIuiv`.
   @[AlwaysInline]
   def self.get_vertex_attrib_iuiv(index : Int, pname : Int, params : Pointer(UInt32)?) : Nil
-    Proc(UInt32, UInt32, Pointer(UInt32), Nil).new(@@procs[313], Pointer(Void).null).call(index.to_u32!, pname.to_u32!, (params || Pointer(UInt32).null))
+    Proc(UInt32, UInt32, Pointer(UInt32), Nil).new(address(313), Pointer(Void).null).call(index.to_u32!, pname.to_u32!, (params || Pointer(UInt32).null))
   end
 
   # Calls `glGetVertexAttribLdv`.
   @[AlwaysInline]
   def self.get_vertex_attrib_ldv(index : Int, pname : Int, params : Pointer(Float64)?) : Nil
-    Proc(UInt32, UInt32, Pointer(Float64), Nil).new(@@procs[314], Pointer(Void).null).call(index.to_u32!, pname.to_u32!, (params || Pointer(Float64).null))
+    Proc(UInt32, UInt32, Pointer(Float64), Nil).new(address(314), Pointer(Void).null).call(index.to_u32!, pname.to_u32!, (params || Pointer(Float64).null))
   end
 
   # Calls `glGetVertexAttribPointerv`.
   @[AlwaysInline]
   def self.get_vertex_attrib_pointerv(index : Int, pname : Int, pointer : Pointer(Pointer(Void))?) : Nil
-    Proc(UInt32, UInt32, Pointer(Pointer(Void)), Nil).new(@@procs[315], Pointer(Void).null).call(index.to_u32!, pname.to_u32!, (pointer || Pointer(Pointer(Void)).null))
+    Proc(UInt32, UInt32, Pointer(Pointer(Void)), Nil).new(address(315), Pointer(Void).null).call(index.to_u32!, pname.to_u32!, (pointer || Pointer(Pointer(Void)).null))
   end
 
   # Calls `glGetVertexAttribdv`.
   @[AlwaysInline]
   def self.get_vertex_attribdv(index : Int, pname : Int, params : Pointer(Float64)?) : Nil
-    Proc(UInt32, UInt32, Pointer(Float64), Nil).new(@@procs[316], Pointer(Void).null).call(index.to_u32!, pname.to_u32!, (params || Pointer(Float64).null))
+    Proc(UInt32, UInt32, Pointer(Float64), Nil).new(address(316), Pointer(Void).null).call(index.to_u32!, pname.to_u32!, (params || Pointer(Float64).null))
   end
 
   # Calls `glGetVertexAttribfv`.
   @[AlwaysInline]
   def self.get_vertex_attribfv(index : Int, pname : Int, params : Pointer(Float32)?) : Nil
-    Proc(UInt32, UInt32, Pointer(Float32), Nil).new(@@procs[317], Pointer(Void).null).call(index.to_u32!, pname.to_u32!, (params || Pointer(Float32).null))
+    Proc(UInt32, UInt32, Pointer(Float32), Nil).new(address(317), Pointer(Void).null).call(index.to_u32!, pname.to_u32!, (params || Pointer(Float32).null))
   end
 
   # Calls `glGetVertexAttribiv`.
   @[AlwaysInline]
   def self.get_vertex_attribiv(index : Int, pname : Int, params : Pointer(Int32)?) : Nil
-    Proc(UInt32, UInt32, Pointer(Int32), Nil).new(@@procs[318], Pointer(Void).null).call(index.to_u32!, pname.to_u32!, (params || Pointer(Int32).null))
+    Proc(UInt32, UInt32, Pointer(Int32), Nil).new(address(318), Pointer(Void).null).call(index.to_u32!, pname.to_u32!, (params || Pointer(Int32).null))
   end
 
   # Calls `glGetnCompressedTexImage`.
   @[AlwaysInline]
   def self.getn_compressed_tex_image(target : Int, lod : Int, buf_size : Int, pixels : Pointer?) : Nil
-    Proc(UInt32, Int32, Int32, Pointer(Void), Nil).new(@@procs[319], Pointer(Void).null).call(target.to_u32!, lod.to_i32!, buf_size.to_i32!, (pixels ? pixels.as(Void*) : Pointer(Void).null))
+    Proc(UInt32, Int32, Int32, Pointer(Void), Nil).new(address(319), Pointer(Void).null).call(target.to_u32!, lod.to_i32!, buf_size.to_i32!, (pixels ? pixels.as(Void*) : Pointer(Void).null))
   end
 
   # Calls `glGetnTexImage`.
   @[AlwaysInline]
   def self.getn_tex_image(target : Int, level : Int, format : Int, type_ : Int, buf_size : Int, pixels : Pointer?) : Nil
-    Proc(UInt32, Int32, UInt32, UInt32, Int32, Pointer(Void), Nil).new(@@procs[320], Pointer(Void).null).call(target.to_u32!, level.to_i32!, format.to_u32!, type_.to_u32!, buf_size.to_i32!, (pixels ? pixels.as(Void*) : Pointer(Void).null))
+    Proc(UInt32, Int32, UInt32, UInt32, Int32, Pointer(Void), Nil).new(address(320), Pointer(Void).null).call(target.to_u32!, level.to_i32!, format.to_u32!, type_.to_u32!, buf_size.to_i32!, (pixels ? pixels.as(Void*) : Pointer(Void).null))
   end
 
   # Calls `glGetnUniformdv`.
   @[AlwaysInline]
   def self.getn_uniformdv(program : Int, location : Int, buf_size : Int, params : Pointer(Float64)?) : Nil
-    Proc(UInt32, Int32, Int32, Pointer(Float64), Nil).new(@@procs[321], Pointer(Void).null).call(program.to_u32!, location.to_i32!, buf_size.to_i32!, (params || Pointer(Float64).null))
+    Proc(UInt32, Int32, Int32, Pointer(Float64), Nil).new(address(321), Pointer(Void).null).call(program.to_u32!, location.to_i32!, buf_size.to_i32!, (params || Pointer(Float64).null))
   end
 
   # Calls `glGetnUniformfv`.
   @[AlwaysInline]
   def self.getn_uniformfv(program : Int, location : Int, buf_size : Int, params : Pointer(Float32)?) : Nil
-    Proc(UInt32, Int32, Int32, Pointer(Float32), Nil).new(@@procs[322], Pointer(Void).null).call(program.to_u32!, location.to_i32!, buf_size.to_i32!, (params || Pointer(Float32).null))
+    Proc(UInt32, Int32, Int32, Pointer(Float32), Nil).new(address(322), Pointer(Void).null).call(program.to_u32!, location.to_i32!, buf_size.to_i32!, (params || Pointer(Float32).null))
   end
 
   # Calls `glGetnUniformiv`.
   @[AlwaysInline]
   def self.getn_uniformiv(program : Int, location : Int, buf_size : Int, params : Pointer(Int32)?) : Nil
-    Proc(UInt32, Int32, Int32, Pointer(Int32), Nil).new(@@procs[323], Pointer(Void).null).call(program.to_u32!, location.to_i32!, buf_size.to_i32!, (params || Pointer(Int32).null))
+    Proc(UInt32, Int32, Int32, Pointer(Int32), Nil).new(address(323), Pointer(Void).null).call(program.to_u32!, location.to_i32!, buf_size.to_i32!, (params || Pointer(Int32).null))
   end
 
   # Calls `glGetnUniformuiv`.
   @[AlwaysInline]
   def self.getn_uniformuiv(program : Int, location : Int, buf_size : Int, params : Pointer(UInt32)?) : Nil
-    Proc(UInt32, Int32, Int32, Pointer(UInt32), Nil).new(@@procs[324], Pointer(Void).null).call(program.to_u32!, location.to_i32!, buf_size.to_i32!, (params || Pointer(UInt32).null))
+    Proc(UInt32, Int32, Int32, Pointer(UInt32), Nil).new(address(324), Pointer(Void).null).call(program.to_u32!, location.to_i32!, buf_size.to_i32!, (params || Pointer(UInt32).null))
   end
 
   # Calls `glHint`.
   @[AlwaysInline]
   def self.hint(target : Int, mode : Int) : Nil
-    Proc(UInt32, UInt32, Nil).new(@@procs[325], Pointer(Void).null).call(target.to_u32!, mode.to_u32!)
+    Proc(UInt32, UInt32, Nil).new(address(325), Pointer(Void).null).call(target.to_u32!, mode.to_u32!)
   end
 
   # Calls `glInvalidateBufferData`.
   @[AlwaysInline]
   def self.invalidate_buffer_data(buffer : Int) : Nil
-    Proc(UInt32, Nil).new(@@procs[326], Pointer(Void).null).call(buffer.to_u32!)
+    Proc(UInt32, Nil).new(address(326), Pointer(Void).null).call(buffer.to_u32!)
   end
 
   # Calls `glInvalidateBufferSubData`.
   @[AlwaysInline]
   def self.invalidate_buffer_sub_data(buffer : Int, offset : Int, length : Int) : Nil
-    Proc(UInt32, LibC::SSizeT, LibC::SSizeT, Nil).new(@@procs[327], Pointer(Void).null).call(buffer.to_u32!, offset.to_i64!, length.to_i64!)
+    Proc(UInt32, LibC::SSizeT, LibC::SSizeT, Nil).new(address(327), Pointer(Void).null).call(buffer.to_u32!, offset.to_i64!, length.to_i64!)
   end
 
   # Calls `glInvalidateFramebuffer`.
   @[AlwaysInline]
   def self.invalidate_framebuffer(target : Int, num_attachments : Int, attachments : Pointer(UInt32)?) : Nil
-    Proc(UInt32, Int32, Pointer(UInt32), Nil).new(@@procs[328], Pointer(Void).null).call(target.to_u32!, num_attachments.to_i32!, (attachments || Pointer(UInt32).null))
+    Proc(UInt32, Int32, Pointer(UInt32), Nil).new(address(328), Pointer(Void).null).call(target.to_u32!, num_attachments.to_i32!, (attachments || Pointer(UInt32).null))
   end
 
   # Calls `glInvalidateNamedFramebufferData`.
   @[AlwaysInline]
   def self.invalidate_named_framebuffer_data(framebuffer : Int, num_attachments : Int, attachments : Pointer(UInt32)?) : Nil
-    Proc(UInt32, Int32, Pointer(UInt32), Nil).new(@@procs[329], Pointer(Void).null).call(framebuffer.to_u32!, num_attachments.to_i32!, (attachments || Pointer(UInt32).null))
+    Proc(UInt32, Int32, Pointer(UInt32), Nil).new(address(329), Pointer(Void).null).call(framebuffer.to_u32!, num_attachments.to_i32!, (attachments || Pointer(UInt32).null))
   end
 
   # Calls `glInvalidateNamedFramebufferSubData`.
   @[AlwaysInline]
   def self.invalidate_named_framebuffer_sub_data(framebuffer : Int, num_attachments : Int, attachments : Pointer(UInt32)?, x : Int, y : Int, width : Int, height : Int) : Nil
-    Proc(UInt32, Int32, Pointer(UInt32), Int32, Int32, Int32, Int32, Nil).new(@@procs[330], Pointer(Void).null).call(framebuffer.to_u32!, num_attachments.to_i32!, (attachments || Pointer(UInt32).null), x.to_i32!, y.to_i32!, width.to_i32!, height.to_i32!)
+    Proc(UInt32, Int32, Pointer(UInt32), Int32, Int32, Int32, Int32, Nil).new(address(330), Pointer(Void).null).call(framebuffer.to_u32!, num_attachments.to_i32!, (attachments || Pointer(UInt32).null), x.to_i32!, y.to_i32!, width.to_i32!, height.to_i32!)
   end
 
   # Calls `glInvalidateSubFramebuffer`.
   @[AlwaysInline]
   def self.invalidate_sub_framebuffer(target : Int, num_attachments : Int, attachments : Pointer(UInt32)?, x : Int, y : Int, width : Int, height : Int) : Nil
-    Proc(UInt32, Int32, Pointer(UInt32), Int32, Int32, Int32, Int32, Nil).new(@@procs[331], Pointer(Void).null).call(target.to_u32!, num_attachments.to_i32!, (attachments || Pointer(UInt32).null), x.to_i32!, y.to_i32!, width.to_i32!, height.to_i32!)
+    Proc(UInt32, Int32, Pointer(UInt32), Int32, Int32, Int32, Int32, Nil).new(address(331), Pointer(Void).null).call(target.to_u32!, num_attachments.to_i32!, (attachments || Pointer(UInt32).null), x.to_i32!, y.to_i32!, width.to_i32!, height.to_i32!)
   end
 
   # Calls `glInvalidateTexImage`.
   @[AlwaysInline]
   def self.invalidate_tex_image(texture : Int, level : Int) : Nil
-    Proc(UInt32, Int32, Nil).new(@@procs[332], Pointer(Void).null).call(texture.to_u32!, level.to_i32!)
+    Proc(UInt32, Int32, Nil).new(address(332), Pointer(Void).null).call(texture.to_u32!, level.to_i32!)
   end
 
   # Calls `glInvalidateTexSubImage`.
   @[AlwaysInline]
   def self.invalidate_tex_sub_image(texture : Int, level : Int, xoffset : Int, yoffset : Int, zoffset : Int, width : Int, height : Int, depth : Int) : Nil
-    Proc(UInt32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Nil).new(@@procs[333], Pointer(Void).null).call(texture.to_u32!, level.to_i32!, xoffset.to_i32!, yoffset.to_i32!, zoffset.to_i32!, width.to_i32!, height.to_i32!, depth.to_i32!)
+    Proc(UInt32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Nil).new(address(333), Pointer(Void).null).call(texture.to_u32!, level.to_i32!, xoffset.to_i32!, yoffset.to_i32!, zoffset.to_i32!, width.to_i32!, height.to_i32!, depth.to_i32!)
   end
 
   # Calls `glIsBuffer`.
   @[AlwaysInline]
   def self.is_buffer(buffer : Int) : Bool
-    Proc(UInt32, UInt8).new(@@procs[334], Pointer(Void).null).call(buffer.to_u32!) != 0
+    Proc(UInt32, UInt8).new(address(334), Pointer(Void).null).call(buffer.to_u32!) != 0
   end
 
   # Calls `glIsEnabled`.
   @[AlwaysInline]
   def self.is_enabled(cap : Int) : Bool
-    Proc(UInt32, UInt8).new(@@procs[335], Pointer(Void).null).call(cap.to_u32!) != 0
+    Proc(UInt32, UInt8).new(address(335), Pointer(Void).null).call(cap.to_u32!) != 0
   end
 
   # Calls `glIsEnabledi`.
   @[AlwaysInline]
   def self.is_enabledi(target : Int, index : Int) : Bool
-    Proc(UInt32, UInt32, UInt8).new(@@procs[336], Pointer(Void).null).call(target.to_u32!, index.to_u32!) != 0
+    Proc(UInt32, UInt32, UInt8).new(address(336), Pointer(Void).null).call(target.to_u32!, index.to_u32!) != 0
   end
 
   # Calls `glIsFramebuffer`.
   @[AlwaysInline]
   def self.is_framebuffer(framebuffer : Int) : Bool
-    Proc(UInt32, UInt8).new(@@procs[337], Pointer(Void).null).call(framebuffer.to_u32!) != 0
+    Proc(UInt32, UInt8).new(address(337), Pointer(Void).null).call(framebuffer.to_u32!) != 0
   end
 
   # Calls `glIsProgram`.
   @[AlwaysInline]
   def self.is_program(program : Int) : Bool
-    Proc(UInt32, UInt8).new(@@procs[338], Pointer(Void).null).call(program.to_u32!) != 0
+    Proc(UInt32, UInt8).new(address(338), Pointer(Void).null).call(program.to_u32!) != 0
   end
 
   # Calls `glIsProgramPipeline`.
   @[AlwaysInline]
   def self.is_program_pipeline(pipeline : Int) : Bool
-    Proc(UInt32, UInt8).new(@@procs[339], Pointer(Void).null).call(pipeline.to_u32!) != 0
+    Proc(UInt32, UInt8).new(address(339), Pointer(Void).null).call(pipeline.to_u32!) != 0
   end
 
   # Calls `glIsQuery`.
   @[AlwaysInline]
   def self.is_query(id : Int) : Bool
-    Proc(UInt32, UInt8).new(@@procs[340], Pointer(Void).null).call(id.to_u32!) != 0
+    Proc(UInt32, UInt8).new(address(340), Pointer(Void).null).call(id.to_u32!) != 0
   end
 
   # Calls `glIsRenderbuffer`.
   @[AlwaysInline]
   def self.is_renderbuffer(renderbuffer : Int) : Bool
-    Proc(UInt32, UInt8).new(@@procs[341], Pointer(Void).null).call(renderbuffer.to_u32!) != 0
+    Proc(UInt32, UInt8).new(address(341), Pointer(Void).null).call(renderbuffer.to_u32!) != 0
   end
 
   # Calls `glIsSampler`.
   @[AlwaysInline]
   def self.is_sampler(sampler : Int) : Bool
-    Proc(UInt32, UInt8).new(@@procs[342], Pointer(Void).null).call(sampler.to_u32!) != 0
+    Proc(UInt32, UInt8).new(address(342), Pointer(Void).null).call(sampler.to_u32!) != 0
   end
 
   # Calls `glIsShader`.
   @[AlwaysInline]
   def self.is_shader(shader : Int) : Bool
-    Proc(UInt32, UInt8).new(@@procs[343], Pointer(Void).null).call(shader.to_u32!) != 0
+    Proc(UInt32, UInt8).new(address(343), Pointer(Void).null).call(shader.to_u32!) != 0
   end
 
   # Calls `glIsSync`.
   @[AlwaysInline]
   def self.is_sync(sync : Void*) : Bool
-    Proc(Void*, UInt8).new(@@procs[344], Pointer(Void).null).call(sync) != 0
+    Proc(Void*, UInt8).new(address(344), Pointer(Void).null).call(sync) != 0
   end
 
   # Calls `glIsTexture`.
   @[AlwaysInline]
   def self.is_texture(texture : Int) : Bool
-    Proc(UInt32, UInt8).new(@@procs[345], Pointer(Void).null).call(texture.to_u32!) != 0
+    Proc(UInt32, UInt8).new(address(345), Pointer(Void).null).call(texture.to_u32!) != 0
   end
 
   # Calls `glIsTransformFeedback`.
   @[AlwaysInline]
   def self.is_transform_feedback(id : Int) : Bool
-    Proc(UInt32, UInt8).new(@@procs[346], Pointer(Void).null).call(id.to_u32!) != 0
+    Proc(UInt32, UInt8).new(address(346), Pointer(Void).null).call(id.to_u32!) != 0
   end
 
   # Calls `glIsVertexArray`.
   @[AlwaysInline]
   def self.is_vertex_array(array : Int) : Bool
-    Proc(UInt32, UInt8).new(@@procs[347], Pointer(Void).null).call(array.to_u32!) != 0
+    Proc(UInt32, UInt8).new(address(347), Pointer(Void).null).call(array.to_u32!) != 0
   end
 
   # Calls `glLineWidth`.
   @[AlwaysInline]
   def self.line_width(width : Float) : Nil
-    Proc(Float32, Nil).new(@@procs[348], Pointer(Void).null).call(width.to_f32)
+    Proc(Float32, Nil).new(address(348), Pointer(Void).null).call(width.to_f32)
   end
 
   # Calls `glLinkProgram`.
   @[AlwaysInline]
   def self.link_program(program : Int) : Nil
-    Proc(UInt32, Nil).new(@@procs[349], Pointer(Void).null).call(program.to_u32!)
+    Proc(UInt32, Nil).new(address(349), Pointer(Void).null).call(program.to_u32!)
   end
 
   # Calls `glLogicOp`.
   @[AlwaysInline]
   def self.logic_op(opcode : Int) : Nil
-    Proc(UInt32, Nil).new(@@procs[350], Pointer(Void).null).call(opcode.to_u32!)
+    Proc(UInt32, Nil).new(address(350), Pointer(Void).null).call(opcode.to_u32!)
   end
 
   # Calls `glMapBuffer`.
   @[AlwaysInline]
   def self.map_buffer(target : Int, access : Int) : Pointer(Void)
-    Proc(UInt32, UInt32, Pointer(Void)).new(@@procs[351], Pointer(Void).null).call(target.to_u32!, access.to_u32!)
+    Proc(UInt32, UInt32, Pointer(Void)).new(address(351), Pointer(Void).null).call(target.to_u32!, access.to_u32!)
   end
 
   # Calls `glMapBufferRange`.
   @[AlwaysInline]
   def self.map_buffer_range(target : Int, offset : Int, length : Int, access : Int) : Pointer(Void)
-    Proc(UInt32, LibC::SSizeT, LibC::SSizeT, UInt32, Pointer(Void)).new(@@procs[352], Pointer(Void).null).call(target.to_u32!, offset.to_i64!, length.to_i64!, access.to_u32!)
+    Proc(UInt32, LibC::SSizeT, LibC::SSizeT, UInt32, Pointer(Void)).new(address(352), Pointer(Void).null).call(target.to_u32!, offset.to_i64!, length.to_i64!, access.to_u32!)
   end
 
   # Calls `glMapNamedBuffer`.
   @[AlwaysInline]
   def self.map_named_buffer(buffer : Int, access : Int) : Pointer(Void)
-    Proc(UInt32, UInt32, Pointer(Void)).new(@@procs[353], Pointer(Void).null).call(buffer.to_u32!, access.to_u32!)
+    Proc(UInt32, UInt32, Pointer(Void)).new(address(353), Pointer(Void).null).call(buffer.to_u32!, access.to_u32!)
   end
 
   # Calls `glMapNamedBufferRange`.
   @[AlwaysInline]
   def self.map_named_buffer_range(buffer : Int, offset : Int, length : Int, access : Int) : Pointer(Void)
-    Proc(UInt32, LibC::SSizeT, LibC::SSizeT, UInt32, Pointer(Void)).new(@@procs[354], Pointer(Void).null).call(buffer.to_u32!, offset.to_i64!, length.to_i64!, access.to_u32!)
+    Proc(UInt32, LibC::SSizeT, LibC::SSizeT, UInt32, Pointer(Void)).new(address(354), Pointer(Void).null).call(buffer.to_u32!, offset.to_i64!, length.to_i64!, access.to_u32!)
   end
 
   # Calls `glMemoryBarrier`.
   @[AlwaysInline]
   def self.memory_barrier(barriers : Int) : Nil
-    Proc(UInt32, Nil).new(@@procs[355], Pointer(Void).null).call(barriers.to_u32!)
+    Proc(UInt32, Nil).new(address(355), Pointer(Void).null).call(barriers.to_u32!)
   end
 
   # Calls `glMemoryBarrierByRegion`.
   @[AlwaysInline]
   def self.memory_barrier_by_region(barriers : Int) : Nil
-    Proc(UInt32, Nil).new(@@procs[356], Pointer(Void).null).call(barriers.to_u32!)
+    Proc(UInt32, Nil).new(address(356), Pointer(Void).null).call(barriers.to_u32!)
   end
 
   # Calls `glMinSampleShading`.
   @[AlwaysInline]
   def self.min_sample_shading(value : Float) : Nil
-    Proc(Float32, Nil).new(@@procs[357], Pointer(Void).null).call(value.to_f32)
+    Proc(Float32, Nil).new(address(357), Pointer(Void).null).call(value.to_f32)
   end
 
   # Calls `glMultiDrawArrays`.
   @[AlwaysInline]
   def self.multi_draw_arrays(mode : Int, first : Pointer(Int32)?, count : Pointer(Int32)?, drawcount : Int) : Nil
-    Proc(UInt32, Pointer(Int32), Pointer(Int32), Int32, Nil).new(@@procs[358], Pointer(Void).null).call(mode.to_u32!, (first || Pointer(Int32).null), (count || Pointer(Int32).null), drawcount.to_i32!)
+    Proc(UInt32, Pointer(Int32), Pointer(Int32), Int32, Nil).new(address(358), Pointer(Void).null).call(mode.to_u32!, (first || Pointer(Int32).null), (count || Pointer(Int32).null), drawcount.to_i32!)
   end
 
   # Calls `glMultiDrawArraysIndirect`.
   @[AlwaysInline]
   def self.multi_draw_arrays_indirect(mode : Int, indirect : Pointer?, drawcount : Int, stride : Int) : Nil
-    Proc(UInt32, Pointer(Void), Int32, Int32, Nil).new(@@procs[359], Pointer(Void).null).call(mode.to_u32!, (indirect ? indirect.as(Void*) : Pointer(Void).null), drawcount.to_i32!, stride.to_i32!)
+    Proc(UInt32, Pointer(Void), Int32, Int32, Nil).new(address(359), Pointer(Void).null).call(mode.to_u32!, (indirect ? indirect.as(Void*) : Pointer(Void).null), drawcount.to_i32!, stride.to_i32!)
   end
 
   # Calls `glMultiDrawArraysIndirectCount`.
   @[AlwaysInline]
   def self.multi_draw_arrays_indirect_count(mode : Int, indirect : Pointer?, drawcount : Int, maxdrawcount : Int, stride : Int) : Nil
-    Proc(UInt32, Pointer(Void), LibC::SSizeT, Int32, Int32, Nil).new(@@procs[360], Pointer(Void).null).call(mode.to_u32!, (indirect ? indirect.as(Void*) : Pointer(Void).null), drawcount.to_i64!, maxdrawcount.to_i32!, stride.to_i32!)
+    Proc(UInt32, Pointer(Void), LibC::SSizeT, Int32, Int32, Nil).new(address(360), Pointer(Void).null).call(mode.to_u32!, (indirect ? indirect.as(Void*) : Pointer(Void).null), drawcount.to_i64!, maxdrawcount.to_i32!, stride.to_i32!)
   end
 
   # Calls `glMultiDrawElements`.
   @[AlwaysInline]
   def self.multi_draw_elements(mode : Int, count : Pointer(Int32)?, type_ : Int, indices : Pointer(Pointer(Void))?, drawcount : Int) : Nil
-    Proc(UInt32, Pointer(Int32), UInt32, Pointer(Pointer(Void)), Int32, Nil).new(@@procs[361], Pointer(Void).null).call(mode.to_u32!, (count || Pointer(Int32).null), type_.to_u32!, (indices || Pointer(Pointer(Void)).null), drawcount.to_i32!)
+    Proc(UInt32, Pointer(Int32), UInt32, Pointer(Pointer(Void)), Int32, Nil).new(address(361), Pointer(Void).null).call(mode.to_u32!, (count || Pointer(Int32).null), type_.to_u32!, (indices || Pointer(Pointer(Void)).null), drawcount.to_i32!)
   end
 
   # Calls `glMultiDrawElementsBaseVertex`.
   @[AlwaysInline]
   def self.multi_draw_elements_base_vertex(mode : Int, count : Pointer(Int32)?, type_ : Int, indices : Pointer(Pointer(Void))?, drawcount : Int, basevertex : Pointer(Int32)?) : Nil
-    Proc(UInt32, Pointer(Int32), UInt32, Pointer(Pointer(Void)), Int32, Pointer(Int32), Nil).new(@@procs[362], Pointer(Void).null).call(mode.to_u32!, (count || Pointer(Int32).null), type_.to_u32!, (indices || Pointer(Pointer(Void)).null), drawcount.to_i32!, (basevertex || Pointer(Int32).null))
+    Proc(UInt32, Pointer(Int32), UInt32, Pointer(Pointer(Void)), Int32, Pointer(Int32), Nil).new(address(362), Pointer(Void).null).call(mode.to_u32!, (count || Pointer(Int32).null), type_.to_u32!, (indices || Pointer(Pointer(Void)).null), drawcount.to_i32!, (basevertex || Pointer(Int32).null))
   end
 
   # Calls `glMultiDrawElementsIndirect`.
   @[AlwaysInline]
   def self.multi_draw_elements_indirect(mode : Int, type_ : Int, indirect : Pointer?, drawcount : Int, stride : Int) : Nil
-    Proc(UInt32, UInt32, Pointer(Void), Int32, Int32, Nil).new(@@procs[363], Pointer(Void).null).call(mode.to_u32!, type_.to_u32!, (indirect ? indirect.as(Void*) : Pointer(Void).null), drawcount.to_i32!, stride.to_i32!)
+    Proc(UInt32, UInt32, Pointer(Void), Int32, Int32, Nil).new(address(363), Pointer(Void).null).call(mode.to_u32!, type_.to_u32!, (indirect ? indirect.as(Void*) : Pointer(Void).null), drawcount.to_i32!, stride.to_i32!)
   end
 
   # Calls `glMultiDrawElementsIndirectCount`.
   @[AlwaysInline]
   def self.multi_draw_elements_indirect_count(mode : Int, type_ : Int, indirect : Pointer?, drawcount : Int, maxdrawcount : Int, stride : Int) : Nil
-    Proc(UInt32, UInt32, Pointer(Void), LibC::SSizeT, Int32, Int32, Nil).new(@@procs[364], Pointer(Void).null).call(mode.to_u32!, type_.to_u32!, (indirect ? indirect.as(Void*) : Pointer(Void).null), drawcount.to_i64!, maxdrawcount.to_i32!, stride.to_i32!)
+    Proc(UInt32, UInt32, Pointer(Void), LibC::SSizeT, Int32, Int32, Nil).new(address(364), Pointer(Void).null).call(mode.to_u32!, type_.to_u32!, (indirect ? indirect.as(Void*) : Pointer(Void).null), drawcount.to_i64!, maxdrawcount.to_i32!, stride.to_i32!)
   end
 
   # Calls `glNamedBufferData`.
   @[AlwaysInline]
   def self.named_buffer_data(buffer : Int, size : Int, data : Pointer?, usage : Int) : Nil
-    Proc(UInt32, LibC::SSizeT, Pointer(Void), UInt32, Nil).new(@@procs[365], Pointer(Void).null).call(buffer.to_u32!, size.to_i64!, (data ? data.as(Void*) : Pointer(Void).null), usage.to_u32!)
+    Proc(UInt32, LibC::SSizeT, Pointer(Void), UInt32, Nil).new(address(365), Pointer(Void).null).call(buffer.to_u32!, size.to_i64!, (data ? data.as(Void*) : Pointer(Void).null), usage.to_u32!)
   end
 
   # Calls `glNamedBufferStorage`.
   @[AlwaysInline]
   def self.named_buffer_storage(buffer : Int, size : Int, data : Pointer?, flags : Int) : Nil
-    Proc(UInt32, LibC::SSizeT, Pointer(Void), UInt32, Nil).new(@@procs[366], Pointer(Void).null).call(buffer.to_u32!, size.to_i64!, (data ? data.as(Void*) : Pointer(Void).null), flags.to_u32!)
+    Proc(UInt32, LibC::SSizeT, Pointer(Void), UInt32, Nil).new(address(366), Pointer(Void).null).call(buffer.to_u32!, size.to_i64!, (data ? data.as(Void*) : Pointer(Void).null), flags.to_u32!)
   end
 
   # Calls `glNamedBufferSubData`.
   @[AlwaysInline]
   def self.named_buffer_sub_data(buffer : Int, offset : Int, size : Int, data : Pointer?) : Nil
-    Proc(UInt32, LibC::SSizeT, LibC::SSizeT, Pointer(Void), Nil).new(@@procs[367], Pointer(Void).null).call(buffer.to_u32!, offset.to_i64!, size.to_i64!, (data ? data.as(Void*) : Pointer(Void).null))
+    Proc(UInt32, LibC::SSizeT, LibC::SSizeT, Pointer(Void), Nil).new(address(367), Pointer(Void).null).call(buffer.to_u32!, offset.to_i64!, size.to_i64!, (data ? data.as(Void*) : Pointer(Void).null))
   end
 
   # Calls `glNamedFramebufferDrawBuffer`.
   @[AlwaysInline]
   def self.named_framebuffer_draw_buffer(framebuffer : Int, buf : Int) : Nil
-    Proc(UInt32, UInt32, Nil).new(@@procs[368], Pointer(Void).null).call(framebuffer.to_u32!, buf.to_u32!)
+    Proc(UInt32, UInt32, Nil).new(address(368), Pointer(Void).null).call(framebuffer.to_u32!, buf.to_u32!)
   end
 
   # Calls `glNamedFramebufferDrawBuffers`.
   @[AlwaysInline]
   def self.named_framebuffer_draw_buffers(framebuffer : Int, n : Int, bufs : Pointer(UInt32)?) : Nil
-    Proc(UInt32, Int32, Pointer(UInt32), Nil).new(@@procs[369], Pointer(Void).null).call(framebuffer.to_u32!, n.to_i32!, (bufs || Pointer(UInt32).null))
+    Proc(UInt32, Int32, Pointer(UInt32), Nil).new(address(369), Pointer(Void).null).call(framebuffer.to_u32!, n.to_i32!, (bufs || Pointer(UInt32).null))
   end
 
   # Calls `glNamedFramebufferParameteri`.
   @[AlwaysInline]
   def self.named_framebuffer_parameteri(framebuffer : Int, pname : Int, param : Int) : Nil
-    Proc(UInt32, UInt32, Int32, Nil).new(@@procs[370], Pointer(Void).null).call(framebuffer.to_u32!, pname.to_u32!, param.to_i32!)
+    Proc(UInt32, UInt32, Int32, Nil).new(address(370), Pointer(Void).null).call(framebuffer.to_u32!, pname.to_u32!, param.to_i32!)
   end
 
   # Calls `glNamedFramebufferReadBuffer`.
   @[AlwaysInline]
   def self.named_framebuffer_read_buffer(framebuffer : Int, src : Int) : Nil
-    Proc(UInt32, UInt32, Nil).new(@@procs[371], Pointer(Void).null).call(framebuffer.to_u32!, src.to_u32!)
+    Proc(UInt32, UInt32, Nil).new(address(371), Pointer(Void).null).call(framebuffer.to_u32!, src.to_u32!)
   end
 
   # Calls `glNamedFramebufferRenderbuffer`.
   @[AlwaysInline]
   def self.named_framebuffer_renderbuffer(framebuffer : Int, attachment : Int, renderbuffertarget : Int, renderbuffer : Int) : Nil
-    Proc(UInt32, UInt32, UInt32, UInt32, Nil).new(@@procs[372], Pointer(Void).null).call(framebuffer.to_u32!, attachment.to_u32!, renderbuffertarget.to_u32!, renderbuffer.to_u32!)
+    Proc(UInt32, UInt32, UInt32, UInt32, Nil).new(address(372), Pointer(Void).null).call(framebuffer.to_u32!, attachment.to_u32!, renderbuffertarget.to_u32!, renderbuffer.to_u32!)
   end
 
   # Calls `glNamedFramebufferTexture`.
   @[AlwaysInline]
   def self.named_framebuffer_texture(framebuffer : Int, attachment : Int, texture : Int, level : Int) : Nil
-    Proc(UInt32, UInt32, UInt32, Int32, Nil).new(@@procs[373], Pointer(Void).null).call(framebuffer.to_u32!, attachment.to_u32!, texture.to_u32!, level.to_i32!)
+    Proc(UInt32, UInt32, UInt32, Int32, Nil).new(address(373), Pointer(Void).null).call(framebuffer.to_u32!, attachment.to_u32!, texture.to_u32!, level.to_i32!)
   end
 
   # Calls `glNamedFramebufferTextureLayer`.
   @[AlwaysInline]
   def self.named_framebuffer_texture_layer(framebuffer : Int, attachment : Int, texture : Int, level : Int, layer : Int) : Nil
-    Proc(UInt32, UInt32, UInt32, Int32, Int32, Nil).new(@@procs[374], Pointer(Void).null).call(framebuffer.to_u32!, attachment.to_u32!, texture.to_u32!, level.to_i32!, layer.to_i32!)
+    Proc(UInt32, UInt32, UInt32, Int32, Int32, Nil).new(address(374), Pointer(Void).null).call(framebuffer.to_u32!, attachment.to_u32!, texture.to_u32!, level.to_i32!, layer.to_i32!)
   end
 
   # Calls `glNamedRenderbufferStorage`.
   @[AlwaysInline]
   def self.named_renderbuffer_storage(renderbuffer : Int, internalformat : Int, width : Int, height : Int) : Nil
-    Proc(UInt32, UInt32, Int32, Int32, Nil).new(@@procs[375], Pointer(Void).null).call(renderbuffer.to_u32!, internalformat.to_u32!, width.to_i32!, height.to_i32!)
+    Proc(UInt32, UInt32, Int32, Int32, Nil).new(address(375), Pointer(Void).null).call(renderbuffer.to_u32!, internalformat.to_u32!, width.to_i32!, height.to_i32!)
   end
 
   # Calls `glNamedRenderbufferStorageMultisample`.
   @[AlwaysInline]
   def self.named_renderbuffer_storage_multisample(renderbuffer : Int, samples : Int, internalformat : Int, width : Int, height : Int) : Nil
-    Proc(UInt32, Int32, UInt32, Int32, Int32, Nil).new(@@procs[376], Pointer(Void).null).call(renderbuffer.to_u32!, samples.to_i32!, internalformat.to_u32!, width.to_i32!, height.to_i32!)
+    Proc(UInt32, Int32, UInt32, Int32, Int32, Nil).new(address(376), Pointer(Void).null).call(renderbuffer.to_u32!, samples.to_i32!, internalformat.to_u32!, width.to_i32!, height.to_i32!)
   end
 
   # Calls `glObjectLabel`.
   @[AlwaysInline]
   def self.object_label(identifier : Int, name : Int, length : Int, label : Pointer(UInt8)?) : Nil
-    Proc(UInt32, UInt32, Int32, Pointer(UInt8), Nil).new(@@procs[377], Pointer(Void).null).call(identifier.to_u32!, name.to_u32!, length.to_i32!, (label || Pointer(UInt8).null))
+    Proc(UInt32, UInt32, Int32, Pointer(UInt8), Nil).new(address(377), Pointer(Void).null).call(identifier.to_u32!, name.to_u32!, length.to_i32!, (label || Pointer(UInt8).null))
   end
 
   # Calls `glObjectLabelKHR`.
   @[AlwaysInline]
   def self.object_label_khr(identifier : Int, name : Int, length : Int, label : Pointer(UInt8)?) : Nil
-    Proc(UInt32, UInt32, Int32, Pointer(UInt8), Nil).new(@@procs[378], Pointer(Void).null).call(identifier.to_u32!, name.to_u32!, length.to_i32!, (label || Pointer(UInt8).null))
+    Proc(UInt32, UInt32, Int32, Pointer(UInt8), Nil).new(address(378), Pointer(Void).null).call(identifier.to_u32!, name.to_u32!, length.to_i32!, (label || Pointer(UInt8).null))
   end
 
   # Calls `glObjectPtrLabel`.
   @[AlwaysInline]
   def self.object_ptr_label(ptr : Pointer?, length : Int, label : Pointer(UInt8)?) : Nil
-    Proc(Pointer(Void), Int32, Pointer(UInt8), Nil).new(@@procs[379], Pointer(Void).null).call((ptr ? ptr.as(Void*) : Pointer(Void).null), length.to_i32!, (label || Pointer(UInt8).null))
+    Proc(Pointer(Void), Int32, Pointer(UInt8), Nil).new(address(379), Pointer(Void).null).call((ptr ? ptr.as(Void*) : Pointer(Void).null), length.to_i32!, (label || Pointer(UInt8).null))
   end
 
   # Calls `glObjectPtrLabelKHR`.
   @[AlwaysInline]
   def self.object_ptr_label_khr(ptr : Pointer?, length : Int, label : Pointer(UInt8)?) : Nil
-    Proc(Pointer(Void), Int32, Pointer(UInt8), Nil).new(@@procs[380], Pointer(Void).null).call((ptr ? ptr.as(Void*) : Pointer(Void).null), length.to_i32!, (label || Pointer(UInt8).null))
+    Proc(Pointer(Void), Int32, Pointer(UInt8), Nil).new(address(380), Pointer(Void).null).call((ptr ? ptr.as(Void*) : Pointer(Void).null), length.to_i32!, (label || Pointer(UInt8).null))
   end
 
   # Calls `glPatchParameterfv`.
   @[AlwaysInline]
   def self.patch_parameterfv(pname : Int, values : Pointer(Float32)?) : Nil
-    Proc(UInt32, Pointer(Float32), Nil).new(@@procs[381], Pointer(Void).null).call(pname.to_u32!, (values || Pointer(Float32).null))
+    Proc(UInt32, Pointer(Float32), Nil).new(address(381), Pointer(Void).null).call(pname.to_u32!, (values || Pointer(Float32).null))
   end
 
   # Calls `glPatchParameteri`.
   @[AlwaysInline]
   def self.patch_parameteri(pname : Int, value : Int) : Nil
-    Proc(UInt32, Int32, Nil).new(@@procs[382], Pointer(Void).null).call(pname.to_u32!, value.to_i32!)
+    Proc(UInt32, Int32, Nil).new(address(382), Pointer(Void).null).call(pname.to_u32!, value.to_i32!)
   end
 
   # Calls `glPauseTransformFeedback`.
   @[AlwaysInline]
   def self.pause_transform_feedback : Nil
-    Proc(Nil).new(@@procs[383], Pointer(Void).null).call
+    Proc(Nil).new(address(383), Pointer(Void).null).call
   end
 
   # Calls `glPixelStoref`.
   @[AlwaysInline]
   def self.pixel_storef(pname : Int, param : Float) : Nil
-    Proc(UInt32, Float32, Nil).new(@@procs[384], Pointer(Void).null).call(pname.to_u32!, param.to_f32)
+    Proc(UInt32, Float32, Nil).new(address(384), Pointer(Void).null).call(pname.to_u32!, param.to_f32)
   end
 
   # Calls `glPixelStorei`.
   @[AlwaysInline]
   def self.pixel_storei(pname : Int, param : Int) : Nil
-    Proc(UInt32, Int32, Nil).new(@@procs[385], Pointer(Void).null).call(pname.to_u32!, param.to_i32!)
+    Proc(UInt32, Int32, Nil).new(address(385), Pointer(Void).null).call(pname.to_u32!, param.to_i32!)
   end
 
   # Calls `glPointParameterf`.
   @[AlwaysInline]
   def self.point_parameterf(pname : Int, param : Float) : Nil
-    Proc(UInt32, Float32, Nil).new(@@procs[386], Pointer(Void).null).call(pname.to_u32!, param.to_f32)
+    Proc(UInt32, Float32, Nil).new(address(386), Pointer(Void).null).call(pname.to_u32!, param.to_f32)
   end
 
   # Calls `glPointParameterfv`.
   @[AlwaysInline]
   def self.point_parameterfv(pname : Int, params : Pointer(Float32)?) : Nil
-    Proc(UInt32, Pointer(Float32), Nil).new(@@procs[387], Pointer(Void).null).call(pname.to_u32!, (params || Pointer(Float32).null))
+    Proc(UInt32, Pointer(Float32), Nil).new(address(387), Pointer(Void).null).call(pname.to_u32!, (params || Pointer(Float32).null))
   end
 
   # Calls `glPointParameteri`.
   @[AlwaysInline]
   def self.point_parameteri(pname : Int, param : Int) : Nil
-    Proc(UInt32, Int32, Nil).new(@@procs[388], Pointer(Void).null).call(pname.to_u32!, param.to_i32!)
+    Proc(UInt32, Int32, Nil).new(address(388), Pointer(Void).null).call(pname.to_u32!, param.to_i32!)
   end
 
   # Calls `glPointParameteriv`.
   @[AlwaysInline]
   def self.point_parameteriv(pname : Int, params : Pointer(Int32)?) : Nil
-    Proc(UInt32, Pointer(Int32), Nil).new(@@procs[389], Pointer(Void).null).call(pname.to_u32!, (params || Pointer(Int32).null))
+    Proc(UInt32, Pointer(Int32), Nil).new(address(389), Pointer(Void).null).call(pname.to_u32!, (params || Pointer(Int32).null))
   end
 
   # Calls `glPointSize`.
   @[AlwaysInline]
   def self.point_size(size : Float) : Nil
-    Proc(Float32, Nil).new(@@procs[390], Pointer(Void).null).call(size.to_f32)
+    Proc(Float32, Nil).new(address(390), Pointer(Void).null).call(size.to_f32)
   end
 
   # Calls `glPolygonMode`.
   @[AlwaysInline]
   def self.polygon_mode(face : Int, mode : Int) : Nil
-    Proc(UInt32, UInt32, Nil).new(@@procs[391], Pointer(Void).null).call(face.to_u32!, mode.to_u32!)
+    Proc(UInt32, UInt32, Nil).new(address(391), Pointer(Void).null).call(face.to_u32!, mode.to_u32!)
   end
 
   # Calls `glPolygonOffset`.
   @[AlwaysInline]
   def self.polygon_offset(factor : Float, units : Float) : Nil
-    Proc(Float32, Float32, Nil).new(@@procs[392], Pointer(Void).null).call(factor.to_f32, units.to_f32)
+    Proc(Float32, Float32, Nil).new(address(392), Pointer(Void).null).call(factor.to_f32, units.to_f32)
   end
 
   # Calls `glPolygonOffsetClamp`.
   @[AlwaysInline]
   def self.polygon_offset_clamp(factor : Float, units : Float, clamp : Float) : Nil
-    Proc(Float32, Float32, Float32, Nil).new(@@procs[393], Pointer(Void).null).call(factor.to_f32, units.to_f32, clamp.to_f32)
+    Proc(Float32, Float32, Float32, Nil).new(address(393), Pointer(Void).null).call(factor.to_f32, units.to_f32, clamp.to_f32)
   end
 
   # Calls `glPopDebugGroup`.
   @[AlwaysInline]
   def self.pop_debug_group : Nil
-    Proc(Nil).new(@@procs[394], Pointer(Void).null).call
+    Proc(Nil).new(address(394), Pointer(Void).null).call
   end
 
   # Calls `glPopDebugGroupKHR`.
   @[AlwaysInline]
   def self.pop_debug_group_khr : Nil
-    Proc(Nil).new(@@procs[395], Pointer(Void).null).call
+    Proc(Nil).new(address(395), Pointer(Void).null).call
   end
 
   # Calls `glPrimitiveBoundingBox`.
   @[AlwaysInline]
   def self.primitive_bounding_box(min_x : Float, min_y : Float, min_z : Float, min_w : Float, max_x : Float, max_y : Float, max_z : Float, max_w : Float) : Nil
-    Proc(Float32, Float32, Float32, Float32, Float32, Float32, Float32, Float32, Nil).new(@@procs[396], Pointer(Void).null).call(min_x.to_f32, min_y.to_f32, min_z.to_f32, min_w.to_f32, max_x.to_f32, max_y.to_f32, max_z.to_f32, max_w.to_f32)
+    Proc(Float32, Float32, Float32, Float32, Float32, Float32, Float32, Float32, Nil).new(address(396), Pointer(Void).null).call(min_x.to_f32, min_y.to_f32, min_z.to_f32, min_w.to_f32, max_x.to_f32, max_y.to_f32, max_z.to_f32, max_w.to_f32)
   end
 
   # Calls `glPrimitiveRestartIndex`.
   @[AlwaysInline]
   def self.primitive_restart_index(index : Int) : Nil
-    Proc(UInt32, Nil).new(@@procs[397], Pointer(Void).null).call(index.to_u32!)
+    Proc(UInt32, Nil).new(address(397), Pointer(Void).null).call(index.to_u32!)
   end
 
   # Calls `glProgramBinary`.
   @[AlwaysInline]
   def self.program_binary(program : Int, binary_format : Int, binary : Pointer?, length : Int) : Nil
-    Proc(UInt32, UInt32, Pointer(Void), Int32, Nil).new(@@procs[398], Pointer(Void).null).call(program.to_u32!, binary_format.to_u32!, (binary ? binary.as(Void*) : Pointer(Void).null), length.to_i32!)
+    Proc(UInt32, UInt32, Pointer(Void), Int32, Nil).new(address(398), Pointer(Void).null).call(program.to_u32!, binary_format.to_u32!, (binary ? binary.as(Void*) : Pointer(Void).null), length.to_i32!)
   end
 
   # Calls `glProgramParameteri`.
   @[AlwaysInline]
   def self.program_parameteri(program : Int, pname : Int, value : Int) : Nil
-    Proc(UInt32, UInt32, Int32, Nil).new(@@procs[399], Pointer(Void).null).call(program.to_u32!, pname.to_u32!, value.to_i32!)
+    Proc(UInt32, UInt32, Int32, Nil).new(address(399), Pointer(Void).null).call(program.to_u32!, pname.to_u32!, value.to_i32!)
   end
 
   # Calls `glProgramUniform1d`.
   @[AlwaysInline]
   def self.program_uniform1d(program : Int, location : Int, v0 : Float) : Nil
-    Proc(UInt32, Int32, Float64, Nil).new(@@procs[400], Pointer(Void).null).call(program.to_u32!, location.to_i32!, v0.to_f64)
+    Proc(UInt32, Int32, Float64, Nil).new(address(400), Pointer(Void).null).call(program.to_u32!, location.to_i32!, v0.to_f64)
   end
 
   # Calls `glProgramUniform1dv`.
   @[AlwaysInline]
   def self.program_uniform1dv(program : Int, location : Int, count : Int, value : Pointer(Float64)?) : Nil
-    Proc(UInt32, Int32, Int32, Pointer(Float64), Nil).new(@@procs[401], Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, (value || Pointer(Float64).null))
+    Proc(UInt32, Int32, Int32, Pointer(Float64), Nil).new(address(401), Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, (value || Pointer(Float64).null))
   end
 
   # Calls `glProgramUniform1f`.
   @[AlwaysInline]
   def self.program_uniform1f(program : Int, location : Int, v0 : Float) : Nil
-    Proc(UInt32, Int32, Float32, Nil).new(@@procs[402], Pointer(Void).null).call(program.to_u32!, location.to_i32!, v0.to_f32)
+    Proc(UInt32, Int32, Float32, Nil).new(address(402), Pointer(Void).null).call(program.to_u32!, location.to_i32!, v0.to_f32)
   end
 
   # Calls `glProgramUniform1fv`.
   @[AlwaysInline]
   def self.program_uniform1fv(program : Int, location : Int, count : Int, value : Pointer(Float32)?) : Nil
-    Proc(UInt32, Int32, Int32, Pointer(Float32), Nil).new(@@procs[403], Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, (value || Pointer(Float32).null))
+    Proc(UInt32, Int32, Int32, Pointer(Float32), Nil).new(address(403), Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, (value || Pointer(Float32).null))
   end
 
   # Calls `glProgramUniform1i`.
   @[AlwaysInline]
   def self.program_uniform1i(program : Int, location : Int, v0 : Int) : Nil
-    Proc(UInt32, Int32, Int32, Nil).new(@@procs[404], Pointer(Void).null).call(program.to_u32!, location.to_i32!, v0.to_i32!)
+    Proc(UInt32, Int32, Int32, Nil).new(address(404), Pointer(Void).null).call(program.to_u32!, location.to_i32!, v0.to_i32!)
   end
 
   # Calls `glProgramUniform1iv`.
   @[AlwaysInline]
   def self.program_uniform1iv(program : Int, location : Int, count : Int, value : Pointer(Int32)?) : Nil
-    Proc(UInt32, Int32, Int32, Pointer(Int32), Nil).new(@@procs[405], Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, (value || Pointer(Int32).null))
+    Proc(UInt32, Int32, Int32, Pointer(Int32), Nil).new(address(405), Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, (value || Pointer(Int32).null))
   end
 
   # Calls `glProgramUniform1ui`.
   @[AlwaysInline]
   def self.program_uniform1ui(program : Int, location : Int, v0 : Int) : Nil
-    Proc(UInt32, Int32, UInt32, Nil).new(@@procs[406], Pointer(Void).null).call(program.to_u32!, location.to_i32!, v0.to_u32!)
+    Proc(UInt32, Int32, UInt32, Nil).new(address(406), Pointer(Void).null).call(program.to_u32!, location.to_i32!, v0.to_u32!)
   end
 
   # Calls `glProgramUniform1uiv`.
   @[AlwaysInline]
   def self.program_uniform1uiv(program : Int, location : Int, count : Int, value : Pointer(UInt32)?) : Nil
-    Proc(UInt32, Int32, Int32, Pointer(UInt32), Nil).new(@@procs[407], Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, (value || Pointer(UInt32).null))
+    Proc(UInt32, Int32, Int32, Pointer(UInt32), Nil).new(address(407), Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, (value || Pointer(UInt32).null))
   end
 
   # Calls `glProgramUniform2d`.
   @[AlwaysInline]
   def self.program_uniform2d(program : Int, location : Int, v0 : Float, v1 : Float) : Nil
-    Proc(UInt32, Int32, Float64, Float64, Nil).new(@@procs[408], Pointer(Void).null).call(program.to_u32!, location.to_i32!, v0.to_f64, v1.to_f64)
+    Proc(UInt32, Int32, Float64, Float64, Nil).new(address(408), Pointer(Void).null).call(program.to_u32!, location.to_i32!, v0.to_f64, v1.to_f64)
   end
 
   # Calls `glProgramUniform2dv`.
   @[AlwaysInline]
   def self.program_uniform2dv(program : Int, location : Int, count : Int, value : Pointer(Float64)?) : Nil
-    Proc(UInt32, Int32, Int32, Pointer(Float64), Nil).new(@@procs[409], Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, (value || Pointer(Float64).null))
+    Proc(UInt32, Int32, Int32, Pointer(Float64), Nil).new(address(409), Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, (value || Pointer(Float64).null))
   end
 
   # Calls `glProgramUniform2f`.
   @[AlwaysInline]
   def self.program_uniform2f(program : Int, location : Int, v0 : Float, v1 : Float) : Nil
-    Proc(UInt32, Int32, Float32, Float32, Nil).new(@@procs[410], Pointer(Void).null).call(program.to_u32!, location.to_i32!, v0.to_f32, v1.to_f32)
+    Proc(UInt32, Int32, Float32, Float32, Nil).new(address(410), Pointer(Void).null).call(program.to_u32!, location.to_i32!, v0.to_f32, v1.to_f32)
   end
 
   # Calls `glProgramUniform2fv`.
   @[AlwaysInline]
   def self.program_uniform2fv(program : Int, location : Int, count : Int, value : Pointer(Float32)?) : Nil
-    Proc(UInt32, Int32, Int32, Pointer(Float32), Nil).new(@@procs[411], Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, (value || Pointer(Float32).null))
+    Proc(UInt32, Int32, Int32, Pointer(Float32), Nil).new(address(411), Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, (value || Pointer(Float32).null))
   end
 
   # Calls `glProgramUniform2i`.
   @[AlwaysInline]
   def self.program_uniform2i(program : Int, location : Int, v0 : Int, v1 : Int) : Nil
-    Proc(UInt32, Int32, Int32, Int32, Nil).new(@@procs[412], Pointer(Void).null).call(program.to_u32!, location.to_i32!, v0.to_i32!, v1.to_i32!)
+    Proc(UInt32, Int32, Int32, Int32, Nil).new(address(412), Pointer(Void).null).call(program.to_u32!, location.to_i32!, v0.to_i32!, v1.to_i32!)
   end
 
   # Calls `glProgramUniform2iv`.
   @[AlwaysInline]
   def self.program_uniform2iv(program : Int, location : Int, count : Int, value : Pointer(Int32)?) : Nil
-    Proc(UInt32, Int32, Int32, Pointer(Int32), Nil).new(@@procs[413], Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, (value || Pointer(Int32).null))
+    Proc(UInt32, Int32, Int32, Pointer(Int32), Nil).new(address(413), Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, (value || Pointer(Int32).null))
   end
 
   # Calls `glProgramUniform2ui`.
   @[AlwaysInline]
   def self.program_uniform2ui(program : Int, location : Int, v0 : Int, v1 : Int) : Nil
-    Proc(UInt32, Int32, UInt32, UInt32, Nil).new(@@procs[414], Pointer(Void).null).call(program.to_u32!, location.to_i32!, v0.to_u32!, v1.to_u32!)
+    Proc(UInt32, Int32, UInt32, UInt32, Nil).new(address(414), Pointer(Void).null).call(program.to_u32!, location.to_i32!, v0.to_u32!, v1.to_u32!)
   end
 
   # Calls `glProgramUniform2uiv`.
   @[AlwaysInline]
   def self.program_uniform2uiv(program : Int, location : Int, count : Int, value : Pointer(UInt32)?) : Nil
-    Proc(UInt32, Int32, Int32, Pointer(UInt32), Nil).new(@@procs[415], Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, (value || Pointer(UInt32).null))
+    Proc(UInt32, Int32, Int32, Pointer(UInt32), Nil).new(address(415), Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, (value || Pointer(UInt32).null))
   end
 
   # Calls `glProgramUniform3d`.
   @[AlwaysInline]
   def self.program_uniform3d(program : Int, location : Int, v0 : Float, v1 : Float, v2 : Float) : Nil
-    Proc(UInt32, Int32, Float64, Float64, Float64, Nil).new(@@procs[416], Pointer(Void).null).call(program.to_u32!, location.to_i32!, v0.to_f64, v1.to_f64, v2.to_f64)
+    Proc(UInt32, Int32, Float64, Float64, Float64, Nil).new(address(416), Pointer(Void).null).call(program.to_u32!, location.to_i32!, v0.to_f64, v1.to_f64, v2.to_f64)
   end
 
   # Calls `glProgramUniform3dv`.
   @[AlwaysInline]
   def self.program_uniform3dv(program : Int, location : Int, count : Int, value : Pointer(Float64)?) : Nil
-    Proc(UInt32, Int32, Int32, Pointer(Float64), Nil).new(@@procs[417], Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, (value || Pointer(Float64).null))
+    Proc(UInt32, Int32, Int32, Pointer(Float64), Nil).new(address(417), Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, (value || Pointer(Float64).null))
   end
 
   # Calls `glProgramUniform3f`.
   @[AlwaysInline]
   def self.program_uniform3f(program : Int, location : Int, v0 : Float, v1 : Float, v2 : Float) : Nil
-    Proc(UInt32, Int32, Float32, Float32, Float32, Nil).new(@@procs[418], Pointer(Void).null).call(program.to_u32!, location.to_i32!, v0.to_f32, v1.to_f32, v2.to_f32)
+    Proc(UInt32, Int32, Float32, Float32, Float32, Nil).new(address(418), Pointer(Void).null).call(program.to_u32!, location.to_i32!, v0.to_f32, v1.to_f32, v2.to_f32)
   end
 
   # Calls `glProgramUniform3fv`.
   @[AlwaysInline]
   def self.program_uniform3fv(program : Int, location : Int, count : Int, value : Pointer(Float32)?) : Nil
-    Proc(UInt32, Int32, Int32, Pointer(Float32), Nil).new(@@procs[419], Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, (value || Pointer(Float32).null))
+    Proc(UInt32, Int32, Int32, Pointer(Float32), Nil).new(address(419), Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, (value || Pointer(Float32).null))
   end
 
   # Calls `glProgramUniform3i`.
   @[AlwaysInline]
   def self.program_uniform3i(program : Int, location : Int, v0 : Int, v1 : Int, v2 : Int) : Nil
-    Proc(UInt32, Int32, Int32, Int32, Int32, Nil).new(@@procs[420], Pointer(Void).null).call(program.to_u32!, location.to_i32!, v0.to_i32!, v1.to_i32!, v2.to_i32!)
+    Proc(UInt32, Int32, Int32, Int32, Int32, Nil).new(address(420), Pointer(Void).null).call(program.to_u32!, location.to_i32!, v0.to_i32!, v1.to_i32!, v2.to_i32!)
   end
 
   # Calls `glProgramUniform3iv`.
   @[AlwaysInline]
   def self.program_uniform3iv(program : Int, location : Int, count : Int, value : Pointer(Int32)?) : Nil
-    Proc(UInt32, Int32, Int32, Pointer(Int32), Nil).new(@@procs[421], Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, (value || Pointer(Int32).null))
+    Proc(UInt32, Int32, Int32, Pointer(Int32), Nil).new(address(421), Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, (value || Pointer(Int32).null))
   end
 
   # Calls `glProgramUniform3ui`.
   @[AlwaysInline]
   def self.program_uniform3ui(program : Int, location : Int, v0 : Int, v1 : Int, v2 : Int) : Nil
-    Proc(UInt32, Int32, UInt32, UInt32, UInt32, Nil).new(@@procs[422], Pointer(Void).null).call(program.to_u32!, location.to_i32!, v0.to_u32!, v1.to_u32!, v2.to_u32!)
+    Proc(UInt32, Int32, UInt32, UInt32, UInt32, Nil).new(address(422), Pointer(Void).null).call(program.to_u32!, location.to_i32!, v0.to_u32!, v1.to_u32!, v2.to_u32!)
   end
 
   # Calls `glProgramUniform3uiv`.
   @[AlwaysInline]
   def self.program_uniform3uiv(program : Int, location : Int, count : Int, value : Pointer(UInt32)?) : Nil
-    Proc(UInt32, Int32, Int32, Pointer(UInt32), Nil).new(@@procs[423], Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, (value || Pointer(UInt32).null))
+    Proc(UInt32, Int32, Int32, Pointer(UInt32), Nil).new(address(423), Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, (value || Pointer(UInt32).null))
   end
 
   # Calls `glProgramUniform4d`.
   @[AlwaysInline]
   def self.program_uniform4d(program : Int, location : Int, v0 : Float, v1 : Float, v2 : Float, v3 : Float) : Nil
-    Proc(UInt32, Int32, Float64, Float64, Float64, Float64, Nil).new(@@procs[424], Pointer(Void).null).call(program.to_u32!, location.to_i32!, v0.to_f64, v1.to_f64, v2.to_f64, v3.to_f64)
+    Proc(UInt32, Int32, Float64, Float64, Float64, Float64, Nil).new(address(424), Pointer(Void).null).call(program.to_u32!, location.to_i32!, v0.to_f64, v1.to_f64, v2.to_f64, v3.to_f64)
   end
 
   # Calls `glProgramUniform4dv`.
   @[AlwaysInline]
   def self.program_uniform4dv(program : Int, location : Int, count : Int, value : Pointer(Float64)?) : Nil
-    Proc(UInt32, Int32, Int32, Pointer(Float64), Nil).new(@@procs[425], Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, (value || Pointer(Float64).null))
+    Proc(UInt32, Int32, Int32, Pointer(Float64), Nil).new(address(425), Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, (value || Pointer(Float64).null))
   end
 
   # Calls `glProgramUniform4f`.
   @[AlwaysInline]
   def self.program_uniform4f(program : Int, location : Int, v0 : Float, v1 : Float, v2 : Float, v3 : Float) : Nil
-    Proc(UInt32, Int32, Float32, Float32, Float32, Float32, Nil).new(@@procs[426], Pointer(Void).null).call(program.to_u32!, location.to_i32!, v0.to_f32, v1.to_f32, v2.to_f32, v3.to_f32)
+    Proc(UInt32, Int32, Float32, Float32, Float32, Float32, Nil).new(address(426), Pointer(Void).null).call(program.to_u32!, location.to_i32!, v0.to_f32, v1.to_f32, v2.to_f32, v3.to_f32)
   end
 
   # Calls `glProgramUniform4fv`.
   @[AlwaysInline]
   def self.program_uniform4fv(program : Int, location : Int, count : Int, value : Pointer(Float32)?) : Nil
-    Proc(UInt32, Int32, Int32, Pointer(Float32), Nil).new(@@procs[427], Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, (value || Pointer(Float32).null))
+    Proc(UInt32, Int32, Int32, Pointer(Float32), Nil).new(address(427), Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, (value || Pointer(Float32).null))
   end
 
   # Calls `glProgramUniform4i`.
   @[AlwaysInline]
   def self.program_uniform4i(program : Int, location : Int, v0 : Int, v1 : Int, v2 : Int, v3 : Int) : Nil
-    Proc(UInt32, Int32, Int32, Int32, Int32, Int32, Nil).new(@@procs[428], Pointer(Void).null).call(program.to_u32!, location.to_i32!, v0.to_i32!, v1.to_i32!, v2.to_i32!, v3.to_i32!)
+    Proc(UInt32, Int32, Int32, Int32, Int32, Int32, Nil).new(address(428), Pointer(Void).null).call(program.to_u32!, location.to_i32!, v0.to_i32!, v1.to_i32!, v2.to_i32!, v3.to_i32!)
   end
 
   # Calls `glProgramUniform4iv`.
   @[AlwaysInline]
   def self.program_uniform4iv(program : Int, location : Int, count : Int, value : Pointer(Int32)?) : Nil
-    Proc(UInt32, Int32, Int32, Pointer(Int32), Nil).new(@@procs[429], Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, (value || Pointer(Int32).null))
+    Proc(UInt32, Int32, Int32, Pointer(Int32), Nil).new(address(429), Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, (value || Pointer(Int32).null))
   end
 
   # Calls `glProgramUniform4ui`.
   @[AlwaysInline]
   def self.program_uniform4ui(program : Int, location : Int, v0 : Int, v1 : Int, v2 : Int, v3 : Int) : Nil
-    Proc(UInt32, Int32, UInt32, UInt32, UInt32, UInt32, Nil).new(@@procs[430], Pointer(Void).null).call(program.to_u32!, location.to_i32!, v0.to_u32!, v1.to_u32!, v2.to_u32!, v3.to_u32!)
+    Proc(UInt32, Int32, UInt32, UInt32, UInt32, UInt32, Nil).new(address(430), Pointer(Void).null).call(program.to_u32!, location.to_i32!, v0.to_u32!, v1.to_u32!, v2.to_u32!, v3.to_u32!)
   end
 
   # Calls `glProgramUniform4uiv`.
   @[AlwaysInline]
   def self.program_uniform4uiv(program : Int, location : Int, count : Int, value : Pointer(UInt32)?) : Nil
-    Proc(UInt32, Int32, Int32, Pointer(UInt32), Nil).new(@@procs[431], Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, (value || Pointer(UInt32).null))
+    Proc(UInt32, Int32, Int32, Pointer(UInt32), Nil).new(address(431), Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, (value || Pointer(UInt32).null))
   end
 
   # Calls `glProgramUniformMatrix2dv`.
   @[AlwaysInline]
   def self.program_uniform_matrix2dv(program : Int, location : Int, count : Int, transpose : Bool, value : Pointer(Float64)?) : Nil
-    Proc(UInt32, Int32, Int32, UInt8, Pointer(Float64), Nil).new(@@procs[432], Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float64).null))
+    Proc(UInt32, Int32, Int32, UInt8, Pointer(Float64), Nil).new(address(432), Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float64).null))
   end
 
   # Calls `glProgramUniformMatrix2fv`.
   @[AlwaysInline]
   def self.program_uniform_matrix2fv(program : Int, location : Int, count : Int, transpose : Bool, value : Pointer(Float32)?) : Nil
-    Proc(UInt32, Int32, Int32, UInt8, Pointer(Float32), Nil).new(@@procs[433], Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float32).null))
+    Proc(UInt32, Int32, Int32, UInt8, Pointer(Float32), Nil).new(address(433), Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float32).null))
   end
 
   # Calls `glProgramUniformMatrix2x3dv`.
   @[AlwaysInline]
   def self.program_uniform_matrix2x3dv(program : Int, location : Int, count : Int, transpose : Bool, value : Pointer(Float64)?) : Nil
-    Proc(UInt32, Int32, Int32, UInt8, Pointer(Float64), Nil).new(@@procs[434], Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float64).null))
+    Proc(UInt32, Int32, Int32, UInt8, Pointer(Float64), Nil).new(address(434), Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float64).null))
   end
 
   # Calls `glProgramUniformMatrix2x3fv`.
   @[AlwaysInline]
   def self.program_uniform_matrix2x3fv(program : Int, location : Int, count : Int, transpose : Bool, value : Pointer(Float32)?) : Nil
-    Proc(UInt32, Int32, Int32, UInt8, Pointer(Float32), Nil).new(@@procs[435], Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float32).null))
+    Proc(UInt32, Int32, Int32, UInt8, Pointer(Float32), Nil).new(address(435), Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float32).null))
   end
 
   # Calls `glProgramUniformMatrix2x4dv`.
   @[AlwaysInline]
   def self.program_uniform_matrix2x4dv(program : Int, location : Int, count : Int, transpose : Bool, value : Pointer(Float64)?) : Nil
-    Proc(UInt32, Int32, Int32, UInt8, Pointer(Float64), Nil).new(@@procs[436], Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float64).null))
+    Proc(UInt32, Int32, Int32, UInt8, Pointer(Float64), Nil).new(address(436), Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float64).null))
   end
 
   # Calls `glProgramUniformMatrix2x4fv`.
   @[AlwaysInline]
   def self.program_uniform_matrix2x4fv(program : Int, location : Int, count : Int, transpose : Bool, value : Pointer(Float32)?) : Nil
-    Proc(UInt32, Int32, Int32, UInt8, Pointer(Float32), Nil).new(@@procs[437], Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float32).null))
+    Proc(UInt32, Int32, Int32, UInt8, Pointer(Float32), Nil).new(address(437), Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float32).null))
   end
 
   # Calls `glProgramUniformMatrix3dv`.
   @[AlwaysInline]
   def self.program_uniform_matrix3dv(program : Int, location : Int, count : Int, transpose : Bool, value : Pointer(Float64)?) : Nil
-    Proc(UInt32, Int32, Int32, UInt8, Pointer(Float64), Nil).new(@@procs[438], Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float64).null))
+    Proc(UInt32, Int32, Int32, UInt8, Pointer(Float64), Nil).new(address(438), Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float64).null))
   end
 
   # Calls `glProgramUniformMatrix3fv`.
   @[AlwaysInline]
   def self.program_uniform_matrix3fv(program : Int, location : Int, count : Int, transpose : Bool, value : Pointer(Float32)?) : Nil
-    Proc(UInt32, Int32, Int32, UInt8, Pointer(Float32), Nil).new(@@procs[439], Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float32).null))
+    Proc(UInt32, Int32, Int32, UInt8, Pointer(Float32), Nil).new(address(439), Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float32).null))
   end
 
   # Calls `glProgramUniformMatrix3x2dv`.
   @[AlwaysInline]
   def self.program_uniform_matrix3x2dv(program : Int, location : Int, count : Int, transpose : Bool, value : Pointer(Float64)?) : Nil
-    Proc(UInt32, Int32, Int32, UInt8, Pointer(Float64), Nil).new(@@procs[440], Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float64).null))
+    Proc(UInt32, Int32, Int32, UInt8, Pointer(Float64), Nil).new(address(440), Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float64).null))
   end
 
   # Calls `glProgramUniformMatrix3x2fv`.
   @[AlwaysInline]
   def self.program_uniform_matrix3x2fv(program : Int, location : Int, count : Int, transpose : Bool, value : Pointer(Float32)?) : Nil
-    Proc(UInt32, Int32, Int32, UInt8, Pointer(Float32), Nil).new(@@procs[441], Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float32).null))
+    Proc(UInt32, Int32, Int32, UInt8, Pointer(Float32), Nil).new(address(441), Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float32).null))
   end
 
   # Calls `glProgramUniformMatrix3x4dv`.
   @[AlwaysInline]
   def self.program_uniform_matrix3x4dv(program : Int, location : Int, count : Int, transpose : Bool, value : Pointer(Float64)?) : Nil
-    Proc(UInt32, Int32, Int32, UInt8, Pointer(Float64), Nil).new(@@procs[442], Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float64).null))
+    Proc(UInt32, Int32, Int32, UInt8, Pointer(Float64), Nil).new(address(442), Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float64).null))
   end
 
   # Calls `glProgramUniformMatrix3x4fv`.
   @[AlwaysInline]
   def self.program_uniform_matrix3x4fv(program : Int, location : Int, count : Int, transpose : Bool, value : Pointer(Float32)?) : Nil
-    Proc(UInt32, Int32, Int32, UInt8, Pointer(Float32), Nil).new(@@procs[443], Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float32).null))
+    Proc(UInt32, Int32, Int32, UInt8, Pointer(Float32), Nil).new(address(443), Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float32).null))
   end
 
   # Calls `glProgramUniformMatrix4dv`.
   @[AlwaysInline]
   def self.program_uniform_matrix4dv(program : Int, location : Int, count : Int, transpose : Bool, value : Pointer(Float64)?) : Nil
-    Proc(UInt32, Int32, Int32, UInt8, Pointer(Float64), Nil).new(@@procs[444], Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float64).null))
+    Proc(UInt32, Int32, Int32, UInt8, Pointer(Float64), Nil).new(address(444), Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float64).null))
   end
 
   # Calls `glProgramUniformMatrix4fv`.
   @[AlwaysInline]
   def self.program_uniform_matrix4fv(program : Int, location : Int, count : Int, transpose : Bool, value : Pointer(Float32)?) : Nil
-    Proc(UInt32, Int32, Int32, UInt8, Pointer(Float32), Nil).new(@@procs[445], Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float32).null))
+    Proc(UInt32, Int32, Int32, UInt8, Pointer(Float32), Nil).new(address(445), Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float32).null))
   end
 
   # Calls `glProgramUniformMatrix4x2dv`.
   @[AlwaysInline]
   def self.program_uniform_matrix4x2dv(program : Int, location : Int, count : Int, transpose : Bool, value : Pointer(Float64)?) : Nil
-    Proc(UInt32, Int32, Int32, UInt8, Pointer(Float64), Nil).new(@@procs[446], Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float64).null))
+    Proc(UInt32, Int32, Int32, UInt8, Pointer(Float64), Nil).new(address(446), Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float64).null))
   end
 
   # Calls `glProgramUniformMatrix4x2fv`.
   @[AlwaysInline]
   def self.program_uniform_matrix4x2fv(program : Int, location : Int, count : Int, transpose : Bool, value : Pointer(Float32)?) : Nil
-    Proc(UInt32, Int32, Int32, UInt8, Pointer(Float32), Nil).new(@@procs[447], Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float32).null))
+    Proc(UInt32, Int32, Int32, UInt8, Pointer(Float32), Nil).new(address(447), Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float32).null))
   end
 
   # Calls `glProgramUniformMatrix4x3dv`.
   @[AlwaysInline]
   def self.program_uniform_matrix4x3dv(program : Int, location : Int, count : Int, transpose : Bool, value : Pointer(Float64)?) : Nil
-    Proc(UInt32, Int32, Int32, UInt8, Pointer(Float64), Nil).new(@@procs[448], Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float64).null))
+    Proc(UInt32, Int32, Int32, UInt8, Pointer(Float64), Nil).new(address(448), Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float64).null))
   end
 
   # Calls `glProgramUniformMatrix4x3fv`.
   @[AlwaysInline]
   def self.program_uniform_matrix4x3fv(program : Int, location : Int, count : Int, transpose : Bool, value : Pointer(Float32)?) : Nil
-    Proc(UInt32, Int32, Int32, UInt8, Pointer(Float32), Nil).new(@@procs[449], Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float32).null))
+    Proc(UInt32, Int32, Int32, UInt8, Pointer(Float32), Nil).new(address(449), Pointer(Void).null).call(program.to_u32!, location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float32).null))
   end
 
   # Calls `glProvokingVertex`.
   @[AlwaysInline]
   def self.provoking_vertex(mode : Int) : Nil
-    Proc(UInt32, Nil).new(@@procs[450], Pointer(Void).null).call(mode.to_u32!)
+    Proc(UInt32, Nil).new(address(450), Pointer(Void).null).call(mode.to_u32!)
   end
 
   # Calls `glPushDebugGroup`.
   @[AlwaysInline]
   def self.push_debug_group(source : Int, id : Int, length : Int, message : Pointer(UInt8)?) : Nil
-    Proc(UInt32, UInt32, Int32, Pointer(UInt8), Nil).new(@@procs[451], Pointer(Void).null).call(source.to_u32!, id.to_u32!, length.to_i32!, (message || Pointer(UInt8).null))
+    Proc(UInt32, UInt32, Int32, Pointer(UInt8), Nil).new(address(451), Pointer(Void).null).call(source.to_u32!, id.to_u32!, length.to_i32!, (message || Pointer(UInt8).null))
   end
 
   # Calls `glPushDebugGroupKHR`.
   @[AlwaysInline]
   def self.push_debug_group_khr(source : Int, id : Int, length : Int, message : Pointer(UInt8)?) : Nil
-    Proc(UInt32, UInt32, Int32, Pointer(UInt8), Nil).new(@@procs[452], Pointer(Void).null).call(source.to_u32!, id.to_u32!, length.to_i32!, (message || Pointer(UInt8).null))
+    Proc(UInt32, UInt32, Int32, Pointer(UInt8), Nil).new(address(452), Pointer(Void).null).call(source.to_u32!, id.to_u32!, length.to_i32!, (message || Pointer(UInt8).null))
   end
 
   # Calls `glQueryCounter`.
   @[AlwaysInline]
   def self.query_counter(id : Int, target : Int) : Nil
-    Proc(UInt32, UInt32, Nil).new(@@procs[453], Pointer(Void).null).call(id.to_u32!, target.to_u32!)
+    Proc(UInt32, UInt32, Nil).new(address(453), Pointer(Void).null).call(id.to_u32!, target.to_u32!)
   end
 
   # Calls `glReadBuffer`.
   @[AlwaysInline]
   def self.read_buffer(src : Int) : Nil
-    Proc(UInt32, Nil).new(@@procs[454], Pointer(Void).null).call(src.to_u32!)
+    Proc(UInt32, Nil).new(address(454), Pointer(Void).null).call(src.to_u32!)
   end
 
   # Calls `glReadPixels`.
   @[AlwaysInline]
   def self.read_pixels(x : Int, y : Int, width : Int, height : Int, format : Int, type_ : Int, pixels : Pointer?) : Nil
-    Proc(Int32, Int32, Int32, Int32, UInt32, UInt32, Pointer(Void), Nil).new(@@procs[455], Pointer(Void).null).call(x.to_i32!, y.to_i32!, width.to_i32!, height.to_i32!, format.to_u32!, type_.to_u32!, (pixels ? pixels.as(Void*) : Pointer(Void).null))
+    Proc(Int32, Int32, Int32, Int32, UInt32, UInt32, Pointer(Void), Nil).new(address(455), Pointer(Void).null).call(x.to_i32!, y.to_i32!, width.to_i32!, height.to_i32!, format.to_u32!, type_.to_u32!, (pixels ? pixels.as(Void*) : Pointer(Void).null))
   end
 
   # Calls `glReadnPixels`.
   @[AlwaysInline]
   def self.readn_pixels(x : Int, y : Int, width : Int, height : Int, format : Int, type_ : Int, buf_size : Int, data : Pointer?) : Nil
-    Proc(Int32, Int32, Int32, Int32, UInt32, UInt32, Int32, Pointer(Void), Nil).new(@@procs[456], Pointer(Void).null).call(x.to_i32!, y.to_i32!, width.to_i32!, height.to_i32!, format.to_u32!, type_.to_u32!, buf_size.to_i32!, (data ? data.as(Void*) : Pointer(Void).null))
+    Proc(Int32, Int32, Int32, Int32, UInt32, UInt32, Int32, Pointer(Void), Nil).new(address(456), Pointer(Void).null).call(x.to_i32!, y.to_i32!, width.to_i32!, height.to_i32!, format.to_u32!, type_.to_u32!, buf_size.to_i32!, (data ? data.as(Void*) : Pointer(Void).null))
   end
 
   # Calls `glReleaseShaderCompiler`.
   @[AlwaysInline]
   def self.release_shader_compiler : Nil
-    Proc(Nil).new(@@procs[457], Pointer(Void).null).call
+    Proc(Nil).new(address(457), Pointer(Void).null).call
   end
 
   # Calls `glRenderbufferStorage`.
   @[AlwaysInline]
   def self.renderbuffer_storage(target : Int, internalformat : Int, width : Int, height : Int) : Nil
-    Proc(UInt32, UInt32, Int32, Int32, Nil).new(@@procs[458], Pointer(Void).null).call(target.to_u32!, internalformat.to_u32!, width.to_i32!, height.to_i32!)
+    Proc(UInt32, UInt32, Int32, Int32, Nil).new(address(458), Pointer(Void).null).call(target.to_u32!, internalformat.to_u32!, width.to_i32!, height.to_i32!)
   end
 
   # Calls `glRenderbufferStorageMultisample`.
   @[AlwaysInline]
   def self.renderbuffer_storage_multisample(target : Int, samples : Int, internalformat : Int, width : Int, height : Int) : Nil
-    Proc(UInt32, Int32, UInt32, Int32, Int32, Nil).new(@@procs[459], Pointer(Void).null).call(target.to_u32!, samples.to_i32!, internalformat.to_u32!, width.to_i32!, height.to_i32!)
+    Proc(UInt32, Int32, UInt32, Int32, Int32, Nil).new(address(459), Pointer(Void).null).call(target.to_u32!, samples.to_i32!, internalformat.to_u32!, width.to_i32!, height.to_i32!)
   end
 
   # Calls `glResumeTransformFeedback`.
   @[AlwaysInline]
   def self.resume_transform_feedback : Nil
-    Proc(Nil).new(@@procs[460], Pointer(Void).null).call
+    Proc(Nil).new(address(460), Pointer(Void).null).call
   end
 
   # Calls `glSampleCoverage`.
   @[AlwaysInline]
   def self.sample_coverage(value : Float, invert : Bool) : Nil
-    Proc(Float32, UInt8, Nil).new(@@procs[461], Pointer(Void).null).call(value.to_f32, invert ? 1_u8 : 0_u8)
+    Proc(Float32, UInt8, Nil).new(address(461), Pointer(Void).null).call(value.to_f32, invert ? 1_u8 : 0_u8)
   end
 
   # Calls `glSampleMaski`.
   @[AlwaysInline]
   def self.sample_maski(mask_number : Int, mask : Int) : Nil
-    Proc(UInt32, UInt32, Nil).new(@@procs[462], Pointer(Void).null).call(mask_number.to_u32!, mask.to_u32!)
+    Proc(UInt32, UInt32, Nil).new(address(462), Pointer(Void).null).call(mask_number.to_u32!, mask.to_u32!)
   end
 
   # Calls `glSamplerParameterIiv`.
   @[AlwaysInline]
   def self.sampler_parameter_iiv(sampler : Int, pname : Int, param : Pointer(Int32)?) : Nil
-    Proc(UInt32, UInt32, Pointer(Int32), Nil).new(@@procs[463], Pointer(Void).null).call(sampler.to_u32!, pname.to_u32!, (param || Pointer(Int32).null))
+    Proc(UInt32, UInt32, Pointer(Int32), Nil).new(address(463), Pointer(Void).null).call(sampler.to_u32!, pname.to_u32!, (param || Pointer(Int32).null))
   end
 
   # Calls `glSamplerParameterIuiv`.
   @[AlwaysInline]
   def self.sampler_parameter_iuiv(sampler : Int, pname : Int, param : Pointer(UInt32)?) : Nil
-    Proc(UInt32, UInt32, Pointer(UInt32), Nil).new(@@procs[464], Pointer(Void).null).call(sampler.to_u32!, pname.to_u32!, (param || Pointer(UInt32).null))
+    Proc(UInt32, UInt32, Pointer(UInt32), Nil).new(address(464), Pointer(Void).null).call(sampler.to_u32!, pname.to_u32!, (param || Pointer(UInt32).null))
   end
 
   # Calls `glSamplerParameterf`.
   @[AlwaysInline]
   def self.sampler_parameterf(sampler : Int, pname : Int, param : Float) : Nil
-    Proc(UInt32, UInt32, Float32, Nil).new(@@procs[465], Pointer(Void).null).call(sampler.to_u32!, pname.to_u32!, param.to_f32)
+    Proc(UInt32, UInt32, Float32, Nil).new(address(465), Pointer(Void).null).call(sampler.to_u32!, pname.to_u32!, param.to_f32)
   end
 
   # Calls `glSamplerParameterfv`.
   @[AlwaysInline]
   def self.sampler_parameterfv(sampler : Int, pname : Int, param : Pointer(Float32)?) : Nil
-    Proc(UInt32, UInt32, Pointer(Float32), Nil).new(@@procs[466], Pointer(Void).null).call(sampler.to_u32!, pname.to_u32!, (param || Pointer(Float32).null))
+    Proc(UInt32, UInt32, Pointer(Float32), Nil).new(address(466), Pointer(Void).null).call(sampler.to_u32!, pname.to_u32!, (param || Pointer(Float32).null))
   end
 
   # Calls `glSamplerParameteri`.
   @[AlwaysInline]
   def self.sampler_parameteri(sampler : Int, pname : Int, param : Int) : Nil
-    Proc(UInt32, UInt32, Int32, Nil).new(@@procs[467], Pointer(Void).null).call(sampler.to_u32!, pname.to_u32!, param.to_i32!)
+    Proc(UInt32, UInt32, Int32, Nil).new(address(467), Pointer(Void).null).call(sampler.to_u32!, pname.to_u32!, param.to_i32!)
   end
 
   # Calls `glSamplerParameteriv`.
   @[AlwaysInline]
   def self.sampler_parameteriv(sampler : Int, pname : Int, param : Pointer(Int32)?) : Nil
-    Proc(UInt32, UInt32, Pointer(Int32), Nil).new(@@procs[468], Pointer(Void).null).call(sampler.to_u32!, pname.to_u32!, (param || Pointer(Int32).null))
+    Proc(UInt32, UInt32, Pointer(Int32), Nil).new(address(468), Pointer(Void).null).call(sampler.to_u32!, pname.to_u32!, (param || Pointer(Int32).null))
   end
 
   # Calls `glScissor`.
   @[AlwaysInline]
   def self.scissor(x : Int, y : Int, width : Int, height : Int) : Nil
-    Proc(Int32, Int32, Int32, Int32, Nil).new(@@procs[469], Pointer(Void).null).call(x.to_i32!, y.to_i32!, width.to_i32!, height.to_i32!)
+    Proc(Int32, Int32, Int32, Int32, Nil).new(address(469), Pointer(Void).null).call(x.to_i32!, y.to_i32!, width.to_i32!, height.to_i32!)
   end
 
   # Calls `glScissorArrayv`.
   @[AlwaysInline]
   def self.scissor_arrayv(first : Int, count : Int, v : Pointer(Int32)?) : Nil
-    Proc(UInt32, Int32, Pointer(Int32), Nil).new(@@procs[470], Pointer(Void).null).call(first.to_u32!, count.to_i32!, (v || Pointer(Int32).null))
+    Proc(UInt32, Int32, Pointer(Int32), Nil).new(address(470), Pointer(Void).null).call(first.to_u32!, count.to_i32!, (v || Pointer(Int32).null))
   end
 
   # Calls `glScissorIndexed`.
   @[AlwaysInline]
   def self.scissor_indexed(index : Int, left : Int, bottom : Int, width : Int, height : Int) : Nil
-    Proc(UInt32, Int32, Int32, Int32, Int32, Nil).new(@@procs[471], Pointer(Void).null).call(index.to_u32!, left.to_i32!, bottom.to_i32!, width.to_i32!, height.to_i32!)
+    Proc(UInt32, Int32, Int32, Int32, Int32, Nil).new(address(471), Pointer(Void).null).call(index.to_u32!, left.to_i32!, bottom.to_i32!, width.to_i32!, height.to_i32!)
   end
 
   # Calls `glScissorIndexedv`.
   @[AlwaysInline]
   def self.scissor_indexedv(index : Int, v : Pointer(Int32)?) : Nil
-    Proc(UInt32, Pointer(Int32), Nil).new(@@procs[472], Pointer(Void).null).call(index.to_u32!, (v || Pointer(Int32).null))
+    Proc(UInt32, Pointer(Int32), Nil).new(address(472), Pointer(Void).null).call(index.to_u32!, (v || Pointer(Int32).null))
   end
 
   # Calls `glShaderBinary`.
   @[AlwaysInline]
   def self.shader_binary(count : Int, shaders : Pointer(UInt32)?, binary_format : Int, binary : Pointer?, length : Int) : Nil
-    Proc(Int32, Pointer(UInt32), UInt32, Pointer(Void), Int32, Nil).new(@@procs[473], Pointer(Void).null).call(count.to_i32!, (shaders || Pointer(UInt32).null), binary_format.to_u32!, (binary ? binary.as(Void*) : Pointer(Void).null), length.to_i32!)
+    Proc(Int32, Pointer(UInt32), UInt32, Pointer(Void), Int32, Nil).new(address(473), Pointer(Void).null).call(count.to_i32!, (shaders || Pointer(UInt32).null), binary_format.to_u32!, (binary ? binary.as(Void*) : Pointer(Void).null), length.to_i32!)
   end
 
   # Calls `glShaderSource`.
   @[AlwaysInline]
   def self.shader_source(shader : Int, count : Int, string : Pointer(Pointer(UInt8))?, length : Pointer(Int32)?) : Nil
-    Proc(UInt32, Int32, Pointer(Pointer(UInt8)), Pointer(Int32), Nil).new(@@procs[474], Pointer(Void).null).call(shader.to_u32!, count.to_i32!, (string || Pointer(Pointer(UInt8)).null), (length || Pointer(Int32).null))
+    Proc(UInt32, Int32, Pointer(Pointer(UInt8)), Pointer(Int32), Nil).new(address(474), Pointer(Void).null).call(shader.to_u32!, count.to_i32!, (string || Pointer(Pointer(UInt8)).null), (length || Pointer(Int32).null))
   end
 
   # Calls `glShaderStorageBlockBinding`.
   @[AlwaysInline]
   def self.shader_storage_block_binding(program : Int, storage_block_index : Int, storage_block_binding : Int) : Nil
-    Proc(UInt32, UInt32, UInt32, Nil).new(@@procs[475], Pointer(Void).null).call(program.to_u32!, storage_block_index.to_u32!, storage_block_binding.to_u32!)
+    Proc(UInt32, UInt32, UInt32, Nil).new(address(475), Pointer(Void).null).call(program.to_u32!, storage_block_index.to_u32!, storage_block_binding.to_u32!)
   end
 
   # Calls `glSpecializeShader`.
   @[AlwaysInline]
   def self.specialize_shader(shader : Int, p_entry_point : Pointer(UInt8)?, num_specialization_constants : Int, p_constant_index : Pointer(UInt32)?, p_constant_value : Pointer(UInt32)?) : Nil
-    Proc(UInt32, Pointer(UInt8), UInt32, Pointer(UInt32), Pointer(UInt32), Nil).new(@@procs[476], Pointer(Void).null).call(shader.to_u32!, (p_entry_point || Pointer(UInt8).null), num_specialization_constants.to_u32!, (p_constant_index || Pointer(UInt32).null), (p_constant_value || Pointer(UInt32).null))
+    Proc(UInt32, Pointer(UInt8), UInt32, Pointer(UInt32), Pointer(UInt32), Nil).new(address(476), Pointer(Void).null).call(shader.to_u32!, (p_entry_point || Pointer(UInt8).null), num_specialization_constants.to_u32!, (p_constant_index || Pointer(UInt32).null), (p_constant_value || Pointer(UInt32).null))
   end
 
   # Calls `glStencilFunc`.
   @[AlwaysInline]
   def self.stencil_func(func : Int, ref : Int, mask : Int) : Nil
-    Proc(UInt32, Int32, UInt32, Nil).new(@@procs[477], Pointer(Void).null).call(func.to_u32!, ref.to_i32!, mask.to_u32!)
+    Proc(UInt32, Int32, UInt32, Nil).new(address(477), Pointer(Void).null).call(func.to_u32!, ref.to_i32!, mask.to_u32!)
   end
 
   # Calls `glStencilFuncSeparate`.
   @[AlwaysInline]
   def self.stencil_func_separate(face : Int, func : Int, ref : Int, mask : Int) : Nil
-    Proc(UInt32, UInt32, Int32, UInt32, Nil).new(@@procs[478], Pointer(Void).null).call(face.to_u32!, func.to_u32!, ref.to_i32!, mask.to_u32!)
+    Proc(UInt32, UInt32, Int32, UInt32, Nil).new(address(478), Pointer(Void).null).call(face.to_u32!, func.to_u32!, ref.to_i32!, mask.to_u32!)
   end
 
   # Calls `glStencilMask`.
   @[AlwaysInline]
   def self.stencil_mask(mask : Int) : Nil
-    Proc(UInt32, Nil).new(@@procs[479], Pointer(Void).null).call(mask.to_u32!)
+    Proc(UInt32, Nil).new(address(479), Pointer(Void).null).call(mask.to_u32!)
   end
 
   # Calls `glStencilMaskSeparate`.
   @[AlwaysInline]
   def self.stencil_mask_separate(face : Int, mask : Int) : Nil
-    Proc(UInt32, UInt32, Nil).new(@@procs[480], Pointer(Void).null).call(face.to_u32!, mask.to_u32!)
+    Proc(UInt32, UInt32, Nil).new(address(480), Pointer(Void).null).call(face.to_u32!, mask.to_u32!)
   end
 
   # Calls `glStencilOp`.
   @[AlwaysInline]
   def self.stencil_op(fail : Int, zfail : Int, zpass : Int) : Nil
-    Proc(UInt32, UInt32, UInt32, Nil).new(@@procs[481], Pointer(Void).null).call(fail.to_u32!, zfail.to_u32!, zpass.to_u32!)
+    Proc(UInt32, UInt32, UInt32, Nil).new(address(481), Pointer(Void).null).call(fail.to_u32!, zfail.to_u32!, zpass.to_u32!)
   end
 
   # Calls `glStencilOpSeparate`.
   @[AlwaysInline]
   def self.stencil_op_separate(face : Int, sfail : Int, dpfail : Int, dppass : Int) : Nil
-    Proc(UInt32, UInt32, UInt32, UInt32, Nil).new(@@procs[482], Pointer(Void).null).call(face.to_u32!, sfail.to_u32!, dpfail.to_u32!, dppass.to_u32!)
+    Proc(UInt32, UInt32, UInt32, UInt32, Nil).new(address(482), Pointer(Void).null).call(face.to_u32!, sfail.to_u32!, dpfail.to_u32!, dppass.to_u32!)
   end
 
   # Calls `glTexBuffer`.
   @[AlwaysInline]
   def self.tex_buffer(target : Int, internalformat : Int, buffer : Int) : Nil
-    Proc(UInt32, UInt32, UInt32, Nil).new(@@procs[483], Pointer(Void).null).call(target.to_u32!, internalformat.to_u32!, buffer.to_u32!)
+    Proc(UInt32, UInt32, UInt32, Nil).new(address(483), Pointer(Void).null).call(target.to_u32!, internalformat.to_u32!, buffer.to_u32!)
   end
 
   # Calls `glTexBufferRange`.
   @[AlwaysInline]
   def self.tex_buffer_range(target : Int, internalformat : Int, buffer : Int, offset : Int, size : Int) : Nil
-    Proc(UInt32, UInt32, UInt32, LibC::SSizeT, LibC::SSizeT, Nil).new(@@procs[484], Pointer(Void).null).call(target.to_u32!, internalformat.to_u32!, buffer.to_u32!, offset.to_i64!, size.to_i64!)
+    Proc(UInt32, UInt32, UInt32, LibC::SSizeT, LibC::SSizeT, Nil).new(address(484), Pointer(Void).null).call(target.to_u32!, internalformat.to_u32!, buffer.to_u32!, offset.to_i64!, size.to_i64!)
   end
 
   # Calls `glTexImage1D`.
   @[AlwaysInline]
   def self.tex_image1d(target : Int, level : Int, internalformat : Int, width : Int, border : Int, format : Int, type_ : Int, pixels : Pointer?) : Nil
-    Proc(UInt32, Int32, Int32, Int32, Int32, UInt32, UInt32, Pointer(Void), Nil).new(@@procs[485], Pointer(Void).null).call(target.to_u32!, level.to_i32!, internalformat.to_i32!, width.to_i32!, border.to_i32!, format.to_u32!, type_.to_u32!, (pixels ? pixels.as(Void*) : Pointer(Void).null))
+    Proc(UInt32, Int32, Int32, Int32, Int32, UInt32, UInt32, Pointer(Void), Nil).new(address(485), Pointer(Void).null).call(target.to_u32!, level.to_i32!, internalformat.to_i32!, width.to_i32!, border.to_i32!, format.to_u32!, type_.to_u32!, (pixels ? pixels.as(Void*) : Pointer(Void).null))
   end
 
   # Calls `glTexImage2D`.
   @[AlwaysInline]
   def self.tex_image2d(target : Int, level : Int, internalformat : Int, width : Int, height : Int, border : Int, format : Int, type_ : Int, pixels : Pointer?) : Nil
-    Proc(UInt32, Int32, Int32, Int32, Int32, Int32, UInt32, UInt32, Pointer(Void), Nil).new(@@procs[486], Pointer(Void).null).call(target.to_u32!, level.to_i32!, internalformat.to_i32!, width.to_i32!, height.to_i32!, border.to_i32!, format.to_u32!, type_.to_u32!, (pixels ? pixels.as(Void*) : Pointer(Void).null))
+    Proc(UInt32, Int32, Int32, Int32, Int32, Int32, UInt32, UInt32, Pointer(Void), Nil).new(address(486), Pointer(Void).null).call(target.to_u32!, level.to_i32!, internalformat.to_i32!, width.to_i32!, height.to_i32!, border.to_i32!, format.to_u32!, type_.to_u32!, (pixels ? pixels.as(Void*) : Pointer(Void).null))
   end
 
   # Calls `glTexImage2DMultisample`.
   @[AlwaysInline]
   def self.tex_image2d_multisample(target : Int, samples : Int, internalformat : Int, width : Int, height : Int, fixedsamplelocations : Bool) : Nil
-    Proc(UInt32, Int32, UInt32, Int32, Int32, UInt8, Nil).new(@@procs[487], Pointer(Void).null).call(target.to_u32!, samples.to_i32!, internalformat.to_u32!, width.to_i32!, height.to_i32!, fixedsamplelocations ? 1_u8 : 0_u8)
+    Proc(UInt32, Int32, UInt32, Int32, Int32, UInt8, Nil).new(address(487), Pointer(Void).null).call(target.to_u32!, samples.to_i32!, internalformat.to_u32!, width.to_i32!, height.to_i32!, fixedsamplelocations ? 1_u8 : 0_u8)
   end
 
   # Calls `glTexImage3D`.
   @[AlwaysInline]
   def self.tex_image3d(target : Int, level : Int, internalformat : Int, width : Int, height : Int, depth : Int, border : Int, format : Int, type_ : Int, pixels : Pointer?) : Nil
-    Proc(UInt32, Int32, Int32, Int32, Int32, Int32, Int32, UInt32, UInt32, Pointer(Void), Nil).new(@@procs[488], Pointer(Void).null).call(target.to_u32!, level.to_i32!, internalformat.to_i32!, width.to_i32!, height.to_i32!, depth.to_i32!, border.to_i32!, format.to_u32!, type_.to_u32!, (pixels ? pixels.as(Void*) : Pointer(Void).null))
+    Proc(UInt32, Int32, Int32, Int32, Int32, Int32, Int32, UInt32, UInt32, Pointer(Void), Nil).new(address(488), Pointer(Void).null).call(target.to_u32!, level.to_i32!, internalformat.to_i32!, width.to_i32!, height.to_i32!, depth.to_i32!, border.to_i32!, format.to_u32!, type_.to_u32!, (pixels ? pixels.as(Void*) : Pointer(Void).null))
   end
 
   # Calls `glTexImage3DMultisample`.
   @[AlwaysInline]
   def self.tex_image3d_multisample(target : Int, samples : Int, internalformat : Int, width : Int, height : Int, depth : Int, fixedsamplelocations : Bool) : Nil
-    Proc(UInt32, Int32, UInt32, Int32, Int32, Int32, UInt8, Nil).new(@@procs[489], Pointer(Void).null).call(target.to_u32!, samples.to_i32!, internalformat.to_u32!, width.to_i32!, height.to_i32!, depth.to_i32!, fixedsamplelocations ? 1_u8 : 0_u8)
+    Proc(UInt32, Int32, UInt32, Int32, Int32, Int32, UInt8, Nil).new(address(489), Pointer(Void).null).call(target.to_u32!, samples.to_i32!, internalformat.to_u32!, width.to_i32!, height.to_i32!, depth.to_i32!, fixedsamplelocations ? 1_u8 : 0_u8)
   end
 
   # Calls `glTexParameterIiv`.
   @[AlwaysInline]
   def self.tex_parameter_iiv(target : Int, pname : Int, params : Pointer(Int32)?) : Nil
-    Proc(UInt32, UInt32, Pointer(Int32), Nil).new(@@procs[490], Pointer(Void).null).call(target.to_u32!, pname.to_u32!, (params || Pointer(Int32).null))
+    Proc(UInt32, UInt32, Pointer(Int32), Nil).new(address(490), Pointer(Void).null).call(target.to_u32!, pname.to_u32!, (params || Pointer(Int32).null))
   end
 
   # Calls `glTexParameterIuiv`.
   @[AlwaysInline]
   def self.tex_parameter_iuiv(target : Int, pname : Int, params : Pointer(UInt32)?) : Nil
-    Proc(UInt32, UInt32, Pointer(UInt32), Nil).new(@@procs[491], Pointer(Void).null).call(target.to_u32!, pname.to_u32!, (params || Pointer(UInt32).null))
+    Proc(UInt32, UInt32, Pointer(UInt32), Nil).new(address(491), Pointer(Void).null).call(target.to_u32!, pname.to_u32!, (params || Pointer(UInt32).null))
   end
 
   # Calls `glTexParameterf`.
   @[AlwaysInline]
   def self.tex_parameterf(target : Int, pname : Int, param : Float) : Nil
-    Proc(UInt32, UInt32, Float32, Nil).new(@@procs[492], Pointer(Void).null).call(target.to_u32!, pname.to_u32!, param.to_f32)
+    Proc(UInt32, UInt32, Float32, Nil).new(address(492), Pointer(Void).null).call(target.to_u32!, pname.to_u32!, param.to_f32)
   end
 
   # Calls `glTexParameterfv`.
   @[AlwaysInline]
   def self.tex_parameterfv(target : Int, pname : Int, params : Pointer(Float32)?) : Nil
-    Proc(UInt32, UInt32, Pointer(Float32), Nil).new(@@procs[493], Pointer(Void).null).call(target.to_u32!, pname.to_u32!, (params || Pointer(Float32).null))
+    Proc(UInt32, UInt32, Pointer(Float32), Nil).new(address(493), Pointer(Void).null).call(target.to_u32!, pname.to_u32!, (params || Pointer(Float32).null))
   end
 
   # Calls `glTexParameteri`.
   @[AlwaysInline]
   def self.tex_parameteri(target : Int, pname : Int, param : Int) : Nil
-    Proc(UInt32, UInt32, Int32, Nil).new(@@procs[494], Pointer(Void).null).call(target.to_u32!, pname.to_u32!, param.to_i32!)
+    Proc(UInt32, UInt32, Int32, Nil).new(address(494), Pointer(Void).null).call(target.to_u32!, pname.to_u32!, param.to_i32!)
   end
 
   # Calls `glTexParameteriv`.
   @[AlwaysInline]
   def self.tex_parameteriv(target : Int, pname : Int, params : Pointer(Int32)?) : Nil
-    Proc(UInt32, UInt32, Pointer(Int32), Nil).new(@@procs[495], Pointer(Void).null).call(target.to_u32!, pname.to_u32!, (params || Pointer(Int32).null))
+    Proc(UInt32, UInt32, Pointer(Int32), Nil).new(address(495), Pointer(Void).null).call(target.to_u32!, pname.to_u32!, (params || Pointer(Int32).null))
   end
 
   # Calls `glTexStorage1D`.
   @[AlwaysInline]
   def self.tex_storage1d(target : Int, levels : Int, internalformat : Int, width : Int) : Nil
-    Proc(UInt32, Int32, UInt32, Int32, Nil).new(@@procs[496], Pointer(Void).null).call(target.to_u32!, levels.to_i32!, internalformat.to_u32!, width.to_i32!)
+    Proc(UInt32, Int32, UInt32, Int32, Nil).new(address(496), Pointer(Void).null).call(target.to_u32!, levels.to_i32!, internalformat.to_u32!, width.to_i32!)
   end
 
   # Calls `glTexStorage2D`.
   @[AlwaysInline]
   def self.tex_storage2d(target : Int, levels : Int, internalformat : Int, width : Int, height : Int) : Nil
-    Proc(UInt32, Int32, UInt32, Int32, Int32, Nil).new(@@procs[497], Pointer(Void).null).call(target.to_u32!, levels.to_i32!, internalformat.to_u32!, width.to_i32!, height.to_i32!)
+    Proc(UInt32, Int32, UInt32, Int32, Int32, Nil).new(address(497), Pointer(Void).null).call(target.to_u32!, levels.to_i32!, internalformat.to_u32!, width.to_i32!, height.to_i32!)
   end
 
   # Calls `glTexStorage2DMultisample`.
   @[AlwaysInline]
   def self.tex_storage2d_multisample(target : Int, samples : Int, internalformat : Int, width : Int, height : Int, fixedsamplelocations : Bool) : Nil
-    Proc(UInt32, Int32, UInt32, Int32, Int32, UInt8, Nil).new(@@procs[498], Pointer(Void).null).call(target.to_u32!, samples.to_i32!, internalformat.to_u32!, width.to_i32!, height.to_i32!, fixedsamplelocations ? 1_u8 : 0_u8)
+    Proc(UInt32, Int32, UInt32, Int32, Int32, UInt8, Nil).new(address(498), Pointer(Void).null).call(target.to_u32!, samples.to_i32!, internalformat.to_u32!, width.to_i32!, height.to_i32!, fixedsamplelocations ? 1_u8 : 0_u8)
   end
 
   # Calls `glTexStorage3D`.
   @[AlwaysInline]
   def self.tex_storage3d(target : Int, levels : Int, internalformat : Int, width : Int, height : Int, depth : Int) : Nil
-    Proc(UInt32, Int32, UInt32, Int32, Int32, Int32, Nil).new(@@procs[499], Pointer(Void).null).call(target.to_u32!, levels.to_i32!, internalformat.to_u32!, width.to_i32!, height.to_i32!, depth.to_i32!)
+    Proc(UInt32, Int32, UInt32, Int32, Int32, Int32, Nil).new(address(499), Pointer(Void).null).call(target.to_u32!, levels.to_i32!, internalformat.to_u32!, width.to_i32!, height.to_i32!, depth.to_i32!)
   end
 
   # Calls `glTexStorage3DMultisample`.
   @[AlwaysInline]
   def self.tex_storage3d_multisample(target : Int, samples : Int, internalformat : Int, width : Int, height : Int, depth : Int, fixedsamplelocations : Bool) : Nil
-    Proc(UInt32, Int32, UInt32, Int32, Int32, Int32, UInt8, Nil).new(@@procs[500], Pointer(Void).null).call(target.to_u32!, samples.to_i32!, internalformat.to_u32!, width.to_i32!, height.to_i32!, depth.to_i32!, fixedsamplelocations ? 1_u8 : 0_u8)
+    Proc(UInt32, Int32, UInt32, Int32, Int32, Int32, UInt8, Nil).new(address(500), Pointer(Void).null).call(target.to_u32!, samples.to_i32!, internalformat.to_u32!, width.to_i32!, height.to_i32!, depth.to_i32!, fixedsamplelocations ? 1_u8 : 0_u8)
   end
 
   # Calls `glTexSubImage1D`.
   @[AlwaysInline]
   def self.tex_sub_image1d(target : Int, level : Int, xoffset : Int, width : Int, format : Int, type_ : Int, pixels : Pointer?) : Nil
-    Proc(UInt32, Int32, Int32, Int32, UInt32, UInt32, Pointer(Void), Nil).new(@@procs[501], Pointer(Void).null).call(target.to_u32!, level.to_i32!, xoffset.to_i32!, width.to_i32!, format.to_u32!, type_.to_u32!, (pixels ? pixels.as(Void*) : Pointer(Void).null))
+    Proc(UInt32, Int32, Int32, Int32, UInt32, UInt32, Pointer(Void), Nil).new(address(501), Pointer(Void).null).call(target.to_u32!, level.to_i32!, xoffset.to_i32!, width.to_i32!, format.to_u32!, type_.to_u32!, (pixels ? pixels.as(Void*) : Pointer(Void).null))
   end
 
   # Calls `glTexSubImage2D`.
   @[AlwaysInline]
   def self.tex_sub_image2d(target : Int, level : Int, xoffset : Int, yoffset : Int, width : Int, height : Int, format : Int, type_ : Int, pixels : Pointer?) : Nil
-    Proc(UInt32, Int32, Int32, Int32, Int32, Int32, UInt32, UInt32, Pointer(Void), Nil).new(@@procs[502], Pointer(Void).null).call(target.to_u32!, level.to_i32!, xoffset.to_i32!, yoffset.to_i32!, width.to_i32!, height.to_i32!, format.to_u32!, type_.to_u32!, (pixels ? pixels.as(Void*) : Pointer(Void).null))
+    Proc(UInt32, Int32, Int32, Int32, Int32, Int32, UInt32, UInt32, Pointer(Void), Nil).new(address(502), Pointer(Void).null).call(target.to_u32!, level.to_i32!, xoffset.to_i32!, yoffset.to_i32!, width.to_i32!, height.to_i32!, format.to_u32!, type_.to_u32!, (pixels ? pixels.as(Void*) : Pointer(Void).null))
   end
 
   # Calls `glTexSubImage3D`.
   @[AlwaysInline]
   def self.tex_sub_image3d(target : Int, level : Int, xoffset : Int, yoffset : Int, zoffset : Int, width : Int, height : Int, depth : Int, format : Int, type_ : Int, pixels : Pointer?) : Nil
-    Proc(UInt32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, UInt32, UInt32, Pointer(Void), Nil).new(@@procs[503], Pointer(Void).null).call(target.to_u32!, level.to_i32!, xoffset.to_i32!, yoffset.to_i32!, zoffset.to_i32!, width.to_i32!, height.to_i32!, depth.to_i32!, format.to_u32!, type_.to_u32!, (pixels ? pixels.as(Void*) : Pointer(Void).null))
+    Proc(UInt32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, UInt32, UInt32, Pointer(Void), Nil).new(address(503), Pointer(Void).null).call(target.to_u32!, level.to_i32!, xoffset.to_i32!, yoffset.to_i32!, zoffset.to_i32!, width.to_i32!, height.to_i32!, depth.to_i32!, format.to_u32!, type_.to_u32!, (pixels ? pixels.as(Void*) : Pointer(Void).null))
   end
 
   # Calls `glTextureBarrier`.
   @[AlwaysInline]
   def self.texture_barrier : Nil
-    Proc(Nil).new(@@procs[504], Pointer(Void).null).call
+    Proc(Nil).new(address(504), Pointer(Void).null).call
   end
 
   # Calls `glTextureBuffer`.
   @[AlwaysInline]
   def self.texture_buffer(texture : Int, internalformat : Int, buffer : Int) : Nil
-    Proc(UInt32, UInt32, UInt32, Nil).new(@@procs[505], Pointer(Void).null).call(texture.to_u32!, internalformat.to_u32!, buffer.to_u32!)
+    Proc(UInt32, UInt32, UInt32, Nil).new(address(505), Pointer(Void).null).call(texture.to_u32!, internalformat.to_u32!, buffer.to_u32!)
   end
 
   # Calls `glTextureBufferRange`.
   @[AlwaysInline]
   def self.texture_buffer_range(texture : Int, internalformat : Int, buffer : Int, offset : Int, size : Int) : Nil
-    Proc(UInt32, UInt32, UInt32, LibC::SSizeT, LibC::SSizeT, Nil).new(@@procs[506], Pointer(Void).null).call(texture.to_u32!, internalformat.to_u32!, buffer.to_u32!, offset.to_i64!, size.to_i64!)
+    Proc(UInt32, UInt32, UInt32, LibC::SSizeT, LibC::SSizeT, Nil).new(address(506), Pointer(Void).null).call(texture.to_u32!, internalformat.to_u32!, buffer.to_u32!, offset.to_i64!, size.to_i64!)
   end
 
   # Calls `glTextureParameterIiv`.
   @[AlwaysInline]
   def self.texture_parameter_iiv(texture : Int, pname : Int, params : Pointer(Int32)?) : Nil
-    Proc(UInt32, UInt32, Pointer(Int32), Nil).new(@@procs[507], Pointer(Void).null).call(texture.to_u32!, pname.to_u32!, (params || Pointer(Int32).null))
+    Proc(UInt32, UInt32, Pointer(Int32), Nil).new(address(507), Pointer(Void).null).call(texture.to_u32!, pname.to_u32!, (params || Pointer(Int32).null))
   end
 
   # Calls `glTextureParameterIuiv`.
   @[AlwaysInline]
   def self.texture_parameter_iuiv(texture : Int, pname : Int, params : Pointer(UInt32)?) : Nil
-    Proc(UInt32, UInt32, Pointer(UInt32), Nil).new(@@procs[508], Pointer(Void).null).call(texture.to_u32!, pname.to_u32!, (params || Pointer(UInt32).null))
+    Proc(UInt32, UInt32, Pointer(UInt32), Nil).new(address(508), Pointer(Void).null).call(texture.to_u32!, pname.to_u32!, (params || Pointer(UInt32).null))
   end
 
   # Calls `glTextureParameterf`.
   @[AlwaysInline]
   def self.texture_parameterf(texture : Int, pname : Int, param : Float) : Nil
-    Proc(UInt32, UInt32, Float32, Nil).new(@@procs[509], Pointer(Void).null).call(texture.to_u32!, pname.to_u32!, param.to_f32)
+    Proc(UInt32, UInt32, Float32, Nil).new(address(509), Pointer(Void).null).call(texture.to_u32!, pname.to_u32!, param.to_f32)
   end
 
   # Calls `glTextureParameterfv`.
   @[AlwaysInline]
   def self.texture_parameterfv(texture : Int, pname : Int, param : Pointer(Float32)?) : Nil
-    Proc(UInt32, UInt32, Pointer(Float32), Nil).new(@@procs[510], Pointer(Void).null).call(texture.to_u32!, pname.to_u32!, (param || Pointer(Float32).null))
+    Proc(UInt32, UInt32, Pointer(Float32), Nil).new(address(510), Pointer(Void).null).call(texture.to_u32!, pname.to_u32!, (param || Pointer(Float32).null))
   end
 
   # Calls `glTextureParameteri`.
   @[AlwaysInline]
   def self.texture_parameteri(texture : Int, pname : Int, param : Int) : Nil
-    Proc(UInt32, UInt32, Int32, Nil).new(@@procs[511], Pointer(Void).null).call(texture.to_u32!, pname.to_u32!, param.to_i32!)
+    Proc(UInt32, UInt32, Int32, Nil).new(address(511), Pointer(Void).null).call(texture.to_u32!, pname.to_u32!, param.to_i32!)
   end
 
   # Calls `glTextureParameteriv`.
   @[AlwaysInline]
   def self.texture_parameteriv(texture : Int, pname : Int, param : Pointer(Int32)?) : Nil
-    Proc(UInt32, UInt32, Pointer(Int32), Nil).new(@@procs[512], Pointer(Void).null).call(texture.to_u32!, pname.to_u32!, (param || Pointer(Int32).null))
+    Proc(UInt32, UInt32, Pointer(Int32), Nil).new(address(512), Pointer(Void).null).call(texture.to_u32!, pname.to_u32!, (param || Pointer(Int32).null))
   end
 
   # Calls `glTextureStorage1D`.
   @[AlwaysInline]
   def self.texture_storage1d(texture : Int, levels : Int, internalformat : Int, width : Int) : Nil
-    Proc(UInt32, Int32, UInt32, Int32, Nil).new(@@procs[513], Pointer(Void).null).call(texture.to_u32!, levels.to_i32!, internalformat.to_u32!, width.to_i32!)
+    Proc(UInt32, Int32, UInt32, Int32, Nil).new(address(513), Pointer(Void).null).call(texture.to_u32!, levels.to_i32!, internalformat.to_u32!, width.to_i32!)
   end
 
   # Calls `glTextureStorage2D`.
   @[AlwaysInline]
   def self.texture_storage2d(texture : Int, levels : Int, internalformat : Int, width : Int, height : Int) : Nil
-    Proc(UInt32, Int32, UInt32, Int32, Int32, Nil).new(@@procs[514], Pointer(Void).null).call(texture.to_u32!, levels.to_i32!, internalformat.to_u32!, width.to_i32!, height.to_i32!)
+    Proc(UInt32, Int32, UInt32, Int32, Int32, Nil).new(address(514), Pointer(Void).null).call(texture.to_u32!, levels.to_i32!, internalformat.to_u32!, width.to_i32!, height.to_i32!)
   end
 
   # Calls `glTextureStorage2DMultisample`.
   @[AlwaysInline]
   def self.texture_storage2d_multisample(texture : Int, samples : Int, internalformat : Int, width : Int, height : Int, fixedsamplelocations : Bool) : Nil
-    Proc(UInt32, Int32, UInt32, Int32, Int32, UInt8, Nil).new(@@procs[515], Pointer(Void).null).call(texture.to_u32!, samples.to_i32!, internalformat.to_u32!, width.to_i32!, height.to_i32!, fixedsamplelocations ? 1_u8 : 0_u8)
+    Proc(UInt32, Int32, UInt32, Int32, Int32, UInt8, Nil).new(address(515), Pointer(Void).null).call(texture.to_u32!, samples.to_i32!, internalformat.to_u32!, width.to_i32!, height.to_i32!, fixedsamplelocations ? 1_u8 : 0_u8)
   end
 
   # Calls `glTextureStorage3D`.
   @[AlwaysInline]
   def self.texture_storage3d(texture : Int, levels : Int, internalformat : Int, width : Int, height : Int, depth : Int) : Nil
-    Proc(UInt32, Int32, UInt32, Int32, Int32, Int32, Nil).new(@@procs[516], Pointer(Void).null).call(texture.to_u32!, levels.to_i32!, internalformat.to_u32!, width.to_i32!, height.to_i32!, depth.to_i32!)
+    Proc(UInt32, Int32, UInt32, Int32, Int32, Int32, Nil).new(address(516), Pointer(Void).null).call(texture.to_u32!, levels.to_i32!, internalformat.to_u32!, width.to_i32!, height.to_i32!, depth.to_i32!)
   end
 
   # Calls `glTextureStorage3DMultisample`.
   @[AlwaysInline]
   def self.texture_storage3d_multisample(texture : Int, samples : Int, internalformat : Int, width : Int, height : Int, depth : Int, fixedsamplelocations : Bool) : Nil
-    Proc(UInt32, Int32, UInt32, Int32, Int32, Int32, UInt8, Nil).new(@@procs[517], Pointer(Void).null).call(texture.to_u32!, samples.to_i32!, internalformat.to_u32!, width.to_i32!, height.to_i32!, depth.to_i32!, fixedsamplelocations ? 1_u8 : 0_u8)
+    Proc(UInt32, Int32, UInt32, Int32, Int32, Int32, UInt8, Nil).new(address(517), Pointer(Void).null).call(texture.to_u32!, samples.to_i32!, internalformat.to_u32!, width.to_i32!, height.to_i32!, depth.to_i32!, fixedsamplelocations ? 1_u8 : 0_u8)
   end
 
   # Calls `glTextureSubImage1D`.
   @[AlwaysInline]
   def self.texture_sub_image1d(texture : Int, level : Int, xoffset : Int, width : Int, format : Int, type_ : Int, pixels : Pointer?) : Nil
-    Proc(UInt32, Int32, Int32, Int32, UInt32, UInt32, Pointer(Void), Nil).new(@@procs[518], Pointer(Void).null).call(texture.to_u32!, level.to_i32!, xoffset.to_i32!, width.to_i32!, format.to_u32!, type_.to_u32!, (pixels ? pixels.as(Void*) : Pointer(Void).null))
+    Proc(UInt32, Int32, Int32, Int32, UInt32, UInt32, Pointer(Void), Nil).new(address(518), Pointer(Void).null).call(texture.to_u32!, level.to_i32!, xoffset.to_i32!, width.to_i32!, format.to_u32!, type_.to_u32!, (pixels ? pixels.as(Void*) : Pointer(Void).null))
   end
 
   # Calls `glTextureSubImage2D`.
   @[AlwaysInline]
   def self.texture_sub_image2d(texture : Int, level : Int, xoffset : Int, yoffset : Int, width : Int, height : Int, format : Int, type_ : Int, pixels : Pointer?) : Nil
-    Proc(UInt32, Int32, Int32, Int32, Int32, Int32, UInt32, UInt32, Pointer(Void), Nil).new(@@procs[519], Pointer(Void).null).call(texture.to_u32!, level.to_i32!, xoffset.to_i32!, yoffset.to_i32!, width.to_i32!, height.to_i32!, format.to_u32!, type_.to_u32!, (pixels ? pixels.as(Void*) : Pointer(Void).null))
+    Proc(UInt32, Int32, Int32, Int32, Int32, Int32, UInt32, UInt32, Pointer(Void), Nil).new(address(519), Pointer(Void).null).call(texture.to_u32!, level.to_i32!, xoffset.to_i32!, yoffset.to_i32!, width.to_i32!, height.to_i32!, format.to_u32!, type_.to_u32!, (pixels ? pixels.as(Void*) : Pointer(Void).null))
   end
 
   # Calls `glTextureSubImage3D`.
   @[AlwaysInline]
   def self.texture_sub_image3d(texture : Int, level : Int, xoffset : Int, yoffset : Int, zoffset : Int, width : Int, height : Int, depth : Int, format : Int, type_ : Int, pixels : Pointer?) : Nil
-    Proc(UInt32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, UInt32, UInt32, Pointer(Void), Nil).new(@@procs[520], Pointer(Void).null).call(texture.to_u32!, level.to_i32!, xoffset.to_i32!, yoffset.to_i32!, zoffset.to_i32!, width.to_i32!, height.to_i32!, depth.to_i32!, format.to_u32!, type_.to_u32!, (pixels ? pixels.as(Void*) : Pointer(Void).null))
+    Proc(UInt32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, UInt32, UInt32, Pointer(Void), Nil).new(address(520), Pointer(Void).null).call(texture.to_u32!, level.to_i32!, xoffset.to_i32!, yoffset.to_i32!, zoffset.to_i32!, width.to_i32!, height.to_i32!, depth.to_i32!, format.to_u32!, type_.to_u32!, (pixels ? pixels.as(Void*) : Pointer(Void).null))
   end
 
   # Calls `glTextureView`.
   @[AlwaysInline]
   def self.texture_view(texture : Int, target : Int, origtexture : Int, internalformat : Int, minlevel : Int, numlevels : Int, minlayer : Int, numlayers : Int) : Nil
-    Proc(UInt32, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32, Nil).new(@@procs[521], Pointer(Void).null).call(texture.to_u32!, target.to_u32!, origtexture.to_u32!, internalformat.to_u32!, minlevel.to_u32!, numlevels.to_u32!, minlayer.to_u32!, numlayers.to_u32!)
+    Proc(UInt32, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32, Nil).new(address(521), Pointer(Void).null).call(texture.to_u32!, target.to_u32!, origtexture.to_u32!, internalformat.to_u32!, minlevel.to_u32!, numlevels.to_u32!, minlayer.to_u32!, numlayers.to_u32!)
   end
 
   # Calls `glTransformFeedbackBufferBase`.
   @[AlwaysInline]
   def self.transform_feedback_buffer_base(xfb : Int, index : Int, buffer : Int) : Nil
-    Proc(UInt32, UInt32, UInt32, Nil).new(@@procs[522], Pointer(Void).null).call(xfb.to_u32!, index.to_u32!, buffer.to_u32!)
+    Proc(UInt32, UInt32, UInt32, Nil).new(address(522), Pointer(Void).null).call(xfb.to_u32!, index.to_u32!, buffer.to_u32!)
   end
 
   # Calls `glTransformFeedbackBufferRange`.
   @[AlwaysInline]
   def self.transform_feedback_buffer_range(xfb : Int, index : Int, buffer : Int, offset : Int, size : Int) : Nil
-    Proc(UInt32, UInt32, UInt32, LibC::SSizeT, LibC::SSizeT, Nil).new(@@procs[523], Pointer(Void).null).call(xfb.to_u32!, index.to_u32!, buffer.to_u32!, offset.to_i64!, size.to_i64!)
+    Proc(UInt32, UInt32, UInt32, LibC::SSizeT, LibC::SSizeT, Nil).new(address(523), Pointer(Void).null).call(xfb.to_u32!, index.to_u32!, buffer.to_u32!, offset.to_i64!, size.to_i64!)
   end
 
   # Calls `glTransformFeedbackVaryings`.
   @[AlwaysInline]
   def self.transform_feedback_varyings(program : Int, count : Int, varyings : Pointer(Pointer(UInt8))?, buffer_mode : Int) : Nil
-    Proc(UInt32, Int32, Pointer(Pointer(UInt8)), UInt32, Nil).new(@@procs[524], Pointer(Void).null).call(program.to_u32!, count.to_i32!, (varyings || Pointer(Pointer(UInt8)).null), buffer_mode.to_u32!)
+    Proc(UInt32, Int32, Pointer(Pointer(UInt8)), UInt32, Nil).new(address(524), Pointer(Void).null).call(program.to_u32!, count.to_i32!, (varyings || Pointer(Pointer(UInt8)).null), buffer_mode.to_u32!)
   end
 
   # Calls `glUniform1d`.
   @[AlwaysInline]
   def self.uniform1d(location : Int, x : Float) : Nil
-    Proc(Int32, Float64, Nil).new(@@procs[525], Pointer(Void).null).call(location.to_i32!, x.to_f64)
+    Proc(Int32, Float64, Nil).new(address(525), Pointer(Void).null).call(location.to_i32!, x.to_f64)
   end
 
   # Calls `glUniform1dv`.
   @[AlwaysInline]
   def self.uniform1dv(location : Int, count : Int, value : Pointer(Float64)?) : Nil
-    Proc(Int32, Int32, Pointer(Float64), Nil).new(@@procs[526], Pointer(Void).null).call(location.to_i32!, count.to_i32!, (value || Pointer(Float64).null))
+    Proc(Int32, Int32, Pointer(Float64), Nil).new(address(526), Pointer(Void).null).call(location.to_i32!, count.to_i32!, (value || Pointer(Float64).null))
   end
 
   # Calls `glUniform1f`.
   @[AlwaysInline]
   def self.uniform1f(location : Int, v0 : Float) : Nil
-    Proc(Int32, Float32, Nil).new(@@procs[527], Pointer(Void).null).call(location.to_i32!, v0.to_f32)
+    Proc(Int32, Float32, Nil).new(address(527), Pointer(Void).null).call(location.to_i32!, v0.to_f32)
   end
 
   # Calls `glUniform1fv`.
   @[AlwaysInline]
   def self.uniform1fv(location : Int, count : Int, value : Pointer(Float32)?) : Nil
-    Proc(Int32, Int32, Pointer(Float32), Nil).new(@@procs[528], Pointer(Void).null).call(location.to_i32!, count.to_i32!, (value || Pointer(Float32).null))
+    Proc(Int32, Int32, Pointer(Float32), Nil).new(address(528), Pointer(Void).null).call(location.to_i32!, count.to_i32!, (value || Pointer(Float32).null))
   end
 
   # Calls `glUniform1i`.
   @[AlwaysInline]
   def self.uniform1i(location : Int, v0 : Int) : Nil
-    Proc(Int32, Int32, Nil).new(@@procs[529], Pointer(Void).null).call(location.to_i32!, v0.to_i32!)
+    Proc(Int32, Int32, Nil).new(address(529), Pointer(Void).null).call(location.to_i32!, v0.to_i32!)
   end
 
   # Calls `glUniform1iv`.
   @[AlwaysInline]
   def self.uniform1iv(location : Int, count : Int, value : Pointer(Int32)?) : Nil
-    Proc(Int32, Int32, Pointer(Int32), Nil).new(@@procs[530], Pointer(Void).null).call(location.to_i32!, count.to_i32!, (value || Pointer(Int32).null))
+    Proc(Int32, Int32, Pointer(Int32), Nil).new(address(530), Pointer(Void).null).call(location.to_i32!, count.to_i32!, (value || Pointer(Int32).null))
   end
 
   # Calls `glUniform1ui`.
   @[AlwaysInline]
   def self.uniform1ui(location : Int, v0 : Int) : Nil
-    Proc(Int32, UInt32, Nil).new(@@procs[531], Pointer(Void).null).call(location.to_i32!, v0.to_u32!)
+    Proc(Int32, UInt32, Nil).new(address(531), Pointer(Void).null).call(location.to_i32!, v0.to_u32!)
   end
 
   # Calls `glUniform1uiv`.
   @[AlwaysInline]
   def self.uniform1uiv(location : Int, count : Int, value : Pointer(UInt32)?) : Nil
-    Proc(Int32, Int32, Pointer(UInt32), Nil).new(@@procs[532], Pointer(Void).null).call(location.to_i32!, count.to_i32!, (value || Pointer(UInt32).null))
+    Proc(Int32, Int32, Pointer(UInt32), Nil).new(address(532), Pointer(Void).null).call(location.to_i32!, count.to_i32!, (value || Pointer(UInt32).null))
   end
 
   # Calls `glUniform2d`.
   @[AlwaysInline]
   def self.uniform2d(location : Int, x : Float, y : Float) : Nil
-    Proc(Int32, Float64, Float64, Nil).new(@@procs[533], Pointer(Void).null).call(location.to_i32!, x.to_f64, y.to_f64)
+    Proc(Int32, Float64, Float64, Nil).new(address(533), Pointer(Void).null).call(location.to_i32!, x.to_f64, y.to_f64)
   end
 
   # Calls `glUniform2dv`.
   @[AlwaysInline]
   def self.uniform2dv(location : Int, count : Int, value : Pointer(Float64)?) : Nil
-    Proc(Int32, Int32, Pointer(Float64), Nil).new(@@procs[534], Pointer(Void).null).call(location.to_i32!, count.to_i32!, (value || Pointer(Float64).null))
+    Proc(Int32, Int32, Pointer(Float64), Nil).new(address(534), Pointer(Void).null).call(location.to_i32!, count.to_i32!, (value || Pointer(Float64).null))
   end
 
   # Calls `glUniform2f`.
   @[AlwaysInline]
   def self.uniform2f(location : Int, v0 : Float, v1 : Float) : Nil
-    Proc(Int32, Float32, Float32, Nil).new(@@procs[535], Pointer(Void).null).call(location.to_i32!, v0.to_f32, v1.to_f32)
+    Proc(Int32, Float32, Float32, Nil).new(address(535), Pointer(Void).null).call(location.to_i32!, v0.to_f32, v1.to_f32)
   end
 
   # Calls `glUniform2fv`.
   @[AlwaysInline]
   def self.uniform2fv(location : Int, count : Int, value : Pointer(Float32)?) : Nil
-    Proc(Int32, Int32, Pointer(Float32), Nil).new(@@procs[536], Pointer(Void).null).call(location.to_i32!, count.to_i32!, (value || Pointer(Float32).null))
+    Proc(Int32, Int32, Pointer(Float32), Nil).new(address(536), Pointer(Void).null).call(location.to_i32!, count.to_i32!, (value || Pointer(Float32).null))
   end
 
   # Calls `glUniform2i`.
   @[AlwaysInline]
   def self.uniform2i(location : Int, v0 : Int, v1 : Int) : Nil
-    Proc(Int32, Int32, Int32, Nil).new(@@procs[537], Pointer(Void).null).call(location.to_i32!, v0.to_i32!, v1.to_i32!)
+    Proc(Int32, Int32, Int32, Nil).new(address(537), Pointer(Void).null).call(location.to_i32!, v0.to_i32!, v1.to_i32!)
   end
 
   # Calls `glUniform2iv`.
   @[AlwaysInline]
   def self.uniform2iv(location : Int, count : Int, value : Pointer(Int32)?) : Nil
-    Proc(Int32, Int32, Pointer(Int32), Nil).new(@@procs[538], Pointer(Void).null).call(location.to_i32!, count.to_i32!, (value || Pointer(Int32).null))
+    Proc(Int32, Int32, Pointer(Int32), Nil).new(address(538), Pointer(Void).null).call(location.to_i32!, count.to_i32!, (value || Pointer(Int32).null))
   end
 
   # Calls `glUniform2ui`.
   @[AlwaysInline]
   def self.uniform2ui(location : Int, v0 : Int, v1 : Int) : Nil
-    Proc(Int32, UInt32, UInt32, Nil).new(@@procs[539], Pointer(Void).null).call(location.to_i32!, v0.to_u32!, v1.to_u32!)
+    Proc(Int32, UInt32, UInt32, Nil).new(address(539), Pointer(Void).null).call(location.to_i32!, v0.to_u32!, v1.to_u32!)
   end
 
   # Calls `glUniform2uiv`.
   @[AlwaysInline]
   def self.uniform2uiv(location : Int, count : Int, value : Pointer(UInt32)?) : Nil
-    Proc(Int32, Int32, Pointer(UInt32), Nil).new(@@procs[540], Pointer(Void).null).call(location.to_i32!, count.to_i32!, (value || Pointer(UInt32).null))
+    Proc(Int32, Int32, Pointer(UInt32), Nil).new(address(540), Pointer(Void).null).call(location.to_i32!, count.to_i32!, (value || Pointer(UInt32).null))
   end
 
   # Calls `glUniform3d`.
   @[AlwaysInline]
   def self.uniform3d(location : Int, x : Float, y : Float, z : Float) : Nil
-    Proc(Int32, Float64, Float64, Float64, Nil).new(@@procs[541], Pointer(Void).null).call(location.to_i32!, x.to_f64, y.to_f64, z.to_f64)
+    Proc(Int32, Float64, Float64, Float64, Nil).new(address(541), Pointer(Void).null).call(location.to_i32!, x.to_f64, y.to_f64, z.to_f64)
   end
 
   # Calls `glUniform3dv`.
   @[AlwaysInline]
   def self.uniform3dv(location : Int, count : Int, value : Pointer(Float64)?) : Nil
-    Proc(Int32, Int32, Pointer(Float64), Nil).new(@@procs[542], Pointer(Void).null).call(location.to_i32!, count.to_i32!, (value || Pointer(Float64).null))
+    Proc(Int32, Int32, Pointer(Float64), Nil).new(address(542), Pointer(Void).null).call(location.to_i32!, count.to_i32!, (value || Pointer(Float64).null))
   end
 
   # Calls `glUniform3f`.
   @[AlwaysInline]
   def self.uniform3f(location : Int, v0 : Float, v1 : Float, v2 : Float) : Nil
-    Proc(Int32, Float32, Float32, Float32, Nil).new(@@procs[543], Pointer(Void).null).call(location.to_i32!, v0.to_f32, v1.to_f32, v2.to_f32)
+    Proc(Int32, Float32, Float32, Float32, Nil).new(address(543), Pointer(Void).null).call(location.to_i32!, v0.to_f32, v1.to_f32, v2.to_f32)
   end
 
   # Calls `glUniform3fv`.
   @[AlwaysInline]
   def self.uniform3fv(location : Int, count : Int, value : Pointer(Float32)?) : Nil
-    Proc(Int32, Int32, Pointer(Float32), Nil).new(@@procs[544], Pointer(Void).null).call(location.to_i32!, count.to_i32!, (value || Pointer(Float32).null))
+    Proc(Int32, Int32, Pointer(Float32), Nil).new(address(544), Pointer(Void).null).call(location.to_i32!, count.to_i32!, (value || Pointer(Float32).null))
   end
 
   # Calls `glUniform3i`.
   @[AlwaysInline]
   def self.uniform3i(location : Int, v0 : Int, v1 : Int, v2 : Int) : Nil
-    Proc(Int32, Int32, Int32, Int32, Nil).new(@@procs[545], Pointer(Void).null).call(location.to_i32!, v0.to_i32!, v1.to_i32!, v2.to_i32!)
+    Proc(Int32, Int32, Int32, Int32, Nil).new(address(545), Pointer(Void).null).call(location.to_i32!, v0.to_i32!, v1.to_i32!, v2.to_i32!)
   end
 
   # Calls `glUniform3iv`.
   @[AlwaysInline]
   def self.uniform3iv(location : Int, count : Int, value : Pointer(Int32)?) : Nil
-    Proc(Int32, Int32, Pointer(Int32), Nil).new(@@procs[546], Pointer(Void).null).call(location.to_i32!, count.to_i32!, (value || Pointer(Int32).null))
+    Proc(Int32, Int32, Pointer(Int32), Nil).new(address(546), Pointer(Void).null).call(location.to_i32!, count.to_i32!, (value || Pointer(Int32).null))
   end
 
   # Calls `glUniform3ui`.
   @[AlwaysInline]
   def self.uniform3ui(location : Int, v0 : Int, v1 : Int, v2 : Int) : Nil
-    Proc(Int32, UInt32, UInt32, UInt32, Nil).new(@@procs[547], Pointer(Void).null).call(location.to_i32!, v0.to_u32!, v1.to_u32!, v2.to_u32!)
+    Proc(Int32, UInt32, UInt32, UInt32, Nil).new(address(547), Pointer(Void).null).call(location.to_i32!, v0.to_u32!, v1.to_u32!, v2.to_u32!)
   end
 
   # Calls `glUniform3uiv`.
   @[AlwaysInline]
   def self.uniform3uiv(location : Int, count : Int, value : Pointer(UInt32)?) : Nil
-    Proc(Int32, Int32, Pointer(UInt32), Nil).new(@@procs[548], Pointer(Void).null).call(location.to_i32!, count.to_i32!, (value || Pointer(UInt32).null))
+    Proc(Int32, Int32, Pointer(UInt32), Nil).new(address(548), Pointer(Void).null).call(location.to_i32!, count.to_i32!, (value || Pointer(UInt32).null))
   end
 
   # Calls `glUniform4d`.
   @[AlwaysInline]
   def self.uniform4d(location : Int, x : Float, y : Float, z : Float, w : Float) : Nil
-    Proc(Int32, Float64, Float64, Float64, Float64, Nil).new(@@procs[549], Pointer(Void).null).call(location.to_i32!, x.to_f64, y.to_f64, z.to_f64, w.to_f64)
+    Proc(Int32, Float64, Float64, Float64, Float64, Nil).new(address(549), Pointer(Void).null).call(location.to_i32!, x.to_f64, y.to_f64, z.to_f64, w.to_f64)
   end
 
   # Calls `glUniform4dv`.
   @[AlwaysInline]
   def self.uniform4dv(location : Int, count : Int, value : Pointer(Float64)?) : Nil
-    Proc(Int32, Int32, Pointer(Float64), Nil).new(@@procs[550], Pointer(Void).null).call(location.to_i32!, count.to_i32!, (value || Pointer(Float64).null))
+    Proc(Int32, Int32, Pointer(Float64), Nil).new(address(550), Pointer(Void).null).call(location.to_i32!, count.to_i32!, (value || Pointer(Float64).null))
   end
 
   # Calls `glUniform4f`.
   @[AlwaysInline]
   def self.uniform4f(location : Int, v0 : Float, v1 : Float, v2 : Float, v3 : Float) : Nil
-    Proc(Int32, Float32, Float32, Float32, Float32, Nil).new(@@procs[551], Pointer(Void).null).call(location.to_i32!, v0.to_f32, v1.to_f32, v2.to_f32, v3.to_f32)
+    Proc(Int32, Float32, Float32, Float32, Float32, Nil).new(address(551), Pointer(Void).null).call(location.to_i32!, v0.to_f32, v1.to_f32, v2.to_f32, v3.to_f32)
   end
 
   # Calls `glUniform4fv`.
   @[AlwaysInline]
   def self.uniform4fv(location : Int, count : Int, value : Pointer(Float32)?) : Nil
-    Proc(Int32, Int32, Pointer(Float32), Nil).new(@@procs[552], Pointer(Void).null).call(location.to_i32!, count.to_i32!, (value || Pointer(Float32).null))
+    Proc(Int32, Int32, Pointer(Float32), Nil).new(address(552), Pointer(Void).null).call(location.to_i32!, count.to_i32!, (value || Pointer(Float32).null))
   end
 
   # Calls `glUniform4i`.
   @[AlwaysInline]
   def self.uniform4i(location : Int, v0 : Int, v1 : Int, v2 : Int, v3 : Int) : Nil
-    Proc(Int32, Int32, Int32, Int32, Int32, Nil).new(@@procs[553], Pointer(Void).null).call(location.to_i32!, v0.to_i32!, v1.to_i32!, v2.to_i32!, v3.to_i32!)
+    Proc(Int32, Int32, Int32, Int32, Int32, Nil).new(address(553), Pointer(Void).null).call(location.to_i32!, v0.to_i32!, v1.to_i32!, v2.to_i32!, v3.to_i32!)
   end
 
   # Calls `glUniform4iv`.
   @[AlwaysInline]
   def self.uniform4iv(location : Int, count : Int, value : Pointer(Int32)?) : Nil
-    Proc(Int32, Int32, Pointer(Int32), Nil).new(@@procs[554], Pointer(Void).null).call(location.to_i32!, count.to_i32!, (value || Pointer(Int32).null))
+    Proc(Int32, Int32, Pointer(Int32), Nil).new(address(554), Pointer(Void).null).call(location.to_i32!, count.to_i32!, (value || Pointer(Int32).null))
   end
 
   # Calls `glUniform4ui`.
   @[AlwaysInline]
   def self.uniform4ui(location : Int, v0 : Int, v1 : Int, v2 : Int, v3 : Int) : Nil
-    Proc(Int32, UInt32, UInt32, UInt32, UInt32, Nil).new(@@procs[555], Pointer(Void).null).call(location.to_i32!, v0.to_u32!, v1.to_u32!, v2.to_u32!, v3.to_u32!)
+    Proc(Int32, UInt32, UInt32, UInt32, UInt32, Nil).new(address(555), Pointer(Void).null).call(location.to_i32!, v0.to_u32!, v1.to_u32!, v2.to_u32!, v3.to_u32!)
   end
 
   # Calls `glUniform4uiv`.
   @[AlwaysInline]
   def self.uniform4uiv(location : Int, count : Int, value : Pointer(UInt32)?) : Nil
-    Proc(Int32, Int32, Pointer(UInt32), Nil).new(@@procs[556], Pointer(Void).null).call(location.to_i32!, count.to_i32!, (value || Pointer(UInt32).null))
+    Proc(Int32, Int32, Pointer(UInt32), Nil).new(address(556), Pointer(Void).null).call(location.to_i32!, count.to_i32!, (value || Pointer(UInt32).null))
   end
 
   # Calls `glUniformBlockBinding`.
   @[AlwaysInline]
   def self.uniform_block_binding(program : Int, uniform_block_index : Int, uniform_block_binding : Int) : Nil
-    Proc(UInt32, UInt32, UInt32, Nil).new(@@procs[557], Pointer(Void).null).call(program.to_u32!, uniform_block_index.to_u32!, uniform_block_binding.to_u32!)
+    Proc(UInt32, UInt32, UInt32, Nil).new(address(557), Pointer(Void).null).call(program.to_u32!, uniform_block_index.to_u32!, uniform_block_binding.to_u32!)
   end
 
   # Calls `glUniformMatrix2dv`.
   @[AlwaysInline]
   def self.uniform_matrix2dv(location : Int, count : Int, transpose : Bool, value : Pointer(Float64)?) : Nil
-    Proc(Int32, Int32, UInt8, Pointer(Float64), Nil).new(@@procs[558], Pointer(Void).null).call(location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float64).null))
+    Proc(Int32, Int32, UInt8, Pointer(Float64), Nil).new(address(558), Pointer(Void).null).call(location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float64).null))
   end
 
   # Calls `glUniformMatrix2fv`.
   @[AlwaysInline]
   def self.uniform_matrix2fv(location : Int, count : Int, transpose : Bool, value : Pointer(Float32)?) : Nil
-    Proc(Int32, Int32, UInt8, Pointer(Float32), Nil).new(@@procs[559], Pointer(Void).null).call(location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float32).null))
+    Proc(Int32, Int32, UInt8, Pointer(Float32), Nil).new(address(559), Pointer(Void).null).call(location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float32).null))
   end
 
   # Calls `glUniformMatrix2x3dv`.
   @[AlwaysInline]
   def self.uniform_matrix2x3dv(location : Int, count : Int, transpose : Bool, value : Pointer(Float64)?) : Nil
-    Proc(Int32, Int32, UInt8, Pointer(Float64), Nil).new(@@procs[560], Pointer(Void).null).call(location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float64).null))
+    Proc(Int32, Int32, UInt8, Pointer(Float64), Nil).new(address(560), Pointer(Void).null).call(location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float64).null))
   end
 
   # Calls `glUniformMatrix2x3fv`.
   @[AlwaysInline]
   def self.uniform_matrix2x3fv(location : Int, count : Int, transpose : Bool, value : Pointer(Float32)?) : Nil
-    Proc(Int32, Int32, UInt8, Pointer(Float32), Nil).new(@@procs[561], Pointer(Void).null).call(location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float32).null))
+    Proc(Int32, Int32, UInt8, Pointer(Float32), Nil).new(address(561), Pointer(Void).null).call(location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float32).null))
   end
 
   # Calls `glUniformMatrix2x4dv`.
   @[AlwaysInline]
   def self.uniform_matrix2x4dv(location : Int, count : Int, transpose : Bool, value : Pointer(Float64)?) : Nil
-    Proc(Int32, Int32, UInt8, Pointer(Float64), Nil).new(@@procs[562], Pointer(Void).null).call(location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float64).null))
+    Proc(Int32, Int32, UInt8, Pointer(Float64), Nil).new(address(562), Pointer(Void).null).call(location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float64).null))
   end
 
   # Calls `glUniformMatrix2x4fv`.
   @[AlwaysInline]
   def self.uniform_matrix2x4fv(location : Int, count : Int, transpose : Bool, value : Pointer(Float32)?) : Nil
-    Proc(Int32, Int32, UInt8, Pointer(Float32), Nil).new(@@procs[563], Pointer(Void).null).call(location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float32).null))
+    Proc(Int32, Int32, UInt8, Pointer(Float32), Nil).new(address(563), Pointer(Void).null).call(location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float32).null))
   end
 
   # Calls `glUniformMatrix3dv`.
   @[AlwaysInline]
   def self.uniform_matrix3dv(location : Int, count : Int, transpose : Bool, value : Pointer(Float64)?) : Nil
-    Proc(Int32, Int32, UInt8, Pointer(Float64), Nil).new(@@procs[564], Pointer(Void).null).call(location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float64).null))
+    Proc(Int32, Int32, UInt8, Pointer(Float64), Nil).new(address(564), Pointer(Void).null).call(location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float64).null))
   end
 
   # Calls `glUniformMatrix3fv`.
   @[AlwaysInline]
   def self.uniform_matrix3fv(location : Int, count : Int, transpose : Bool, value : Pointer(Float32)?) : Nil
-    Proc(Int32, Int32, UInt8, Pointer(Float32), Nil).new(@@procs[565], Pointer(Void).null).call(location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float32).null))
+    Proc(Int32, Int32, UInt8, Pointer(Float32), Nil).new(address(565), Pointer(Void).null).call(location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float32).null))
   end
 
   # Calls `glUniformMatrix3x2dv`.
   @[AlwaysInline]
   def self.uniform_matrix3x2dv(location : Int, count : Int, transpose : Bool, value : Pointer(Float64)?) : Nil
-    Proc(Int32, Int32, UInt8, Pointer(Float64), Nil).new(@@procs[566], Pointer(Void).null).call(location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float64).null))
+    Proc(Int32, Int32, UInt8, Pointer(Float64), Nil).new(address(566), Pointer(Void).null).call(location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float64).null))
   end
 
   # Calls `glUniformMatrix3x2fv`.
   @[AlwaysInline]
   def self.uniform_matrix3x2fv(location : Int, count : Int, transpose : Bool, value : Pointer(Float32)?) : Nil
-    Proc(Int32, Int32, UInt8, Pointer(Float32), Nil).new(@@procs[567], Pointer(Void).null).call(location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float32).null))
+    Proc(Int32, Int32, UInt8, Pointer(Float32), Nil).new(address(567), Pointer(Void).null).call(location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float32).null))
   end
 
   # Calls `glUniformMatrix3x4dv`.
   @[AlwaysInline]
   def self.uniform_matrix3x4dv(location : Int, count : Int, transpose : Bool, value : Pointer(Float64)?) : Nil
-    Proc(Int32, Int32, UInt8, Pointer(Float64), Nil).new(@@procs[568], Pointer(Void).null).call(location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float64).null))
+    Proc(Int32, Int32, UInt8, Pointer(Float64), Nil).new(address(568), Pointer(Void).null).call(location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float64).null))
   end
 
   # Calls `glUniformMatrix3x4fv`.
   @[AlwaysInline]
   def self.uniform_matrix3x4fv(location : Int, count : Int, transpose : Bool, value : Pointer(Float32)?) : Nil
-    Proc(Int32, Int32, UInt8, Pointer(Float32), Nil).new(@@procs[569], Pointer(Void).null).call(location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float32).null))
+    Proc(Int32, Int32, UInt8, Pointer(Float32), Nil).new(address(569), Pointer(Void).null).call(location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float32).null))
   end
 
   # Calls `glUniformMatrix4dv`.
   @[AlwaysInline]
   def self.uniform_matrix4dv(location : Int, count : Int, transpose : Bool, value : Pointer(Float64)?) : Nil
-    Proc(Int32, Int32, UInt8, Pointer(Float64), Nil).new(@@procs[570], Pointer(Void).null).call(location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float64).null))
+    Proc(Int32, Int32, UInt8, Pointer(Float64), Nil).new(address(570), Pointer(Void).null).call(location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float64).null))
   end
 
   # Calls `glUniformMatrix4fv`.
   @[AlwaysInline]
   def self.uniform_matrix4fv(location : Int, count : Int, transpose : Bool, value : Pointer(Float32)?) : Nil
-    Proc(Int32, Int32, UInt8, Pointer(Float32), Nil).new(@@procs[571], Pointer(Void).null).call(location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float32).null))
+    Proc(Int32, Int32, UInt8, Pointer(Float32), Nil).new(address(571), Pointer(Void).null).call(location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float32).null))
   end
 
   # Calls `glUniformMatrix4x2dv`.
   @[AlwaysInline]
   def self.uniform_matrix4x2dv(location : Int, count : Int, transpose : Bool, value : Pointer(Float64)?) : Nil
-    Proc(Int32, Int32, UInt8, Pointer(Float64), Nil).new(@@procs[572], Pointer(Void).null).call(location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float64).null))
+    Proc(Int32, Int32, UInt8, Pointer(Float64), Nil).new(address(572), Pointer(Void).null).call(location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float64).null))
   end
 
   # Calls `glUniformMatrix4x2fv`.
   @[AlwaysInline]
   def self.uniform_matrix4x2fv(location : Int, count : Int, transpose : Bool, value : Pointer(Float32)?) : Nil
-    Proc(Int32, Int32, UInt8, Pointer(Float32), Nil).new(@@procs[573], Pointer(Void).null).call(location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float32).null))
+    Proc(Int32, Int32, UInt8, Pointer(Float32), Nil).new(address(573), Pointer(Void).null).call(location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float32).null))
   end
 
   # Calls `glUniformMatrix4x3dv`.
   @[AlwaysInline]
   def self.uniform_matrix4x3dv(location : Int, count : Int, transpose : Bool, value : Pointer(Float64)?) : Nil
-    Proc(Int32, Int32, UInt8, Pointer(Float64), Nil).new(@@procs[574], Pointer(Void).null).call(location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float64).null))
+    Proc(Int32, Int32, UInt8, Pointer(Float64), Nil).new(address(574), Pointer(Void).null).call(location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float64).null))
   end
 
   # Calls `glUniformMatrix4x3fv`.
   @[AlwaysInline]
   def self.uniform_matrix4x3fv(location : Int, count : Int, transpose : Bool, value : Pointer(Float32)?) : Nil
-    Proc(Int32, Int32, UInt8, Pointer(Float32), Nil).new(@@procs[575], Pointer(Void).null).call(location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float32).null))
+    Proc(Int32, Int32, UInt8, Pointer(Float32), Nil).new(address(575), Pointer(Void).null).call(location.to_i32!, count.to_i32!, transpose ? 1_u8 : 0_u8, (value || Pointer(Float32).null))
   end
 
   # Calls `glUniformSubroutinesuiv`.
   @[AlwaysInline]
   def self.uniform_subroutinesuiv(shadertype : Int, count : Int, indices : Pointer(UInt32)?) : Nil
-    Proc(UInt32, Int32, Pointer(UInt32), Nil).new(@@procs[576], Pointer(Void).null).call(shadertype.to_u32!, count.to_i32!, (indices || Pointer(UInt32).null))
+    Proc(UInt32, Int32, Pointer(UInt32), Nil).new(address(576), Pointer(Void).null).call(shadertype.to_u32!, count.to_i32!, (indices || Pointer(UInt32).null))
   end
 
   # Calls `glUnmapBuffer`.
   @[AlwaysInline]
   def self.unmap_buffer(target : Int) : Bool
-    Proc(UInt32, UInt8).new(@@procs[577], Pointer(Void).null).call(target.to_u32!) != 0
+    Proc(UInt32, UInt8).new(address(577), Pointer(Void).null).call(target.to_u32!) != 0
   end
 
   # Calls `glUnmapNamedBuffer`.
   @[AlwaysInline]
   def self.unmap_named_buffer(buffer : Int) : Bool
-    Proc(UInt32, UInt8).new(@@procs[578], Pointer(Void).null).call(buffer.to_u32!) != 0
+    Proc(UInt32, UInt8).new(address(578), Pointer(Void).null).call(buffer.to_u32!) != 0
   end
 
   # Calls `glUseProgram`.
   @[AlwaysInline]
   def self.use_program(program : Int) : Nil
-    Proc(UInt32, Nil).new(@@procs[579], Pointer(Void).null).call(program.to_u32!)
+    Proc(UInt32, Nil).new(address(579), Pointer(Void).null).call(program.to_u32!)
   end
 
   # Calls `glUseProgramStages`.
   @[AlwaysInline]
   def self.use_program_stages(pipeline : Int, stages : Int, program : Int) : Nil
-    Proc(UInt32, UInt32, UInt32, Nil).new(@@procs[580], Pointer(Void).null).call(pipeline.to_u32!, stages.to_u32!, program.to_u32!)
+    Proc(UInt32, UInt32, UInt32, Nil).new(address(580), Pointer(Void).null).call(pipeline.to_u32!, stages.to_u32!, program.to_u32!)
   end
 
   # Calls `glValidateProgram`.
   @[AlwaysInline]
   def self.validate_program(program : Int) : Nil
-    Proc(UInt32, Nil).new(@@procs[581], Pointer(Void).null).call(program.to_u32!)
+    Proc(UInt32, Nil).new(address(581), Pointer(Void).null).call(program.to_u32!)
   end
 
   # Calls `glValidateProgramPipeline`.
   @[AlwaysInline]
   def self.validate_program_pipeline(pipeline : Int) : Nil
-    Proc(UInt32, Nil).new(@@procs[582], Pointer(Void).null).call(pipeline.to_u32!)
+    Proc(UInt32, Nil).new(address(582), Pointer(Void).null).call(pipeline.to_u32!)
   end
 
   # Calls `glVertexArrayAttribBinding`.
   @[AlwaysInline]
   def self.vertex_array_attrib_binding(vaobj : Int, attribindex : Int, bindingindex : Int) : Nil
-    Proc(UInt32, UInt32, UInt32, Nil).new(@@procs[583], Pointer(Void).null).call(vaobj.to_u32!, attribindex.to_u32!, bindingindex.to_u32!)
+    Proc(UInt32, UInt32, UInt32, Nil).new(address(583), Pointer(Void).null).call(vaobj.to_u32!, attribindex.to_u32!, bindingindex.to_u32!)
   end
 
   # Calls `glVertexArrayAttribFormat`.
   @[AlwaysInline]
   def self.vertex_array_attrib_format(vaobj : Int, attribindex : Int, size : Int, type_ : Int, normalized : Bool, relativeoffset : Int) : Nil
-    Proc(UInt32, UInt32, Int32, UInt32, UInt8, UInt32, Nil).new(@@procs[584], Pointer(Void).null).call(vaobj.to_u32!, attribindex.to_u32!, size.to_i32!, type_.to_u32!, normalized ? 1_u8 : 0_u8, relativeoffset.to_u32!)
+    Proc(UInt32, UInt32, Int32, UInt32, UInt8, UInt32, Nil).new(address(584), Pointer(Void).null).call(vaobj.to_u32!, attribindex.to_u32!, size.to_i32!, type_.to_u32!, normalized ? 1_u8 : 0_u8, relativeoffset.to_u32!)
   end
 
   # Calls `glVertexArrayAttribIFormat`.
   @[AlwaysInline]
   def self.vertex_array_attrib_i_format(vaobj : Int, attribindex : Int, size : Int, type_ : Int, relativeoffset : Int) : Nil
-    Proc(UInt32, UInt32, Int32, UInt32, UInt32, Nil).new(@@procs[585], Pointer(Void).null).call(vaobj.to_u32!, attribindex.to_u32!, size.to_i32!, type_.to_u32!, relativeoffset.to_u32!)
+    Proc(UInt32, UInt32, Int32, UInt32, UInt32, Nil).new(address(585), Pointer(Void).null).call(vaobj.to_u32!, attribindex.to_u32!, size.to_i32!, type_.to_u32!, relativeoffset.to_u32!)
   end
 
   # Calls `glVertexArrayAttribLFormat`.
   @[AlwaysInline]
   def self.vertex_array_attrib_l_format(vaobj : Int, attribindex : Int, size : Int, type_ : Int, relativeoffset : Int) : Nil
-    Proc(UInt32, UInt32, Int32, UInt32, UInt32, Nil).new(@@procs[586], Pointer(Void).null).call(vaobj.to_u32!, attribindex.to_u32!, size.to_i32!, type_.to_u32!, relativeoffset.to_u32!)
+    Proc(UInt32, UInt32, Int32, UInt32, UInt32, Nil).new(address(586), Pointer(Void).null).call(vaobj.to_u32!, attribindex.to_u32!, size.to_i32!, type_.to_u32!, relativeoffset.to_u32!)
   end
 
   # Calls `glVertexArrayBindingDivisor`.
   @[AlwaysInline]
   def self.vertex_array_binding_divisor(vaobj : Int, bindingindex : Int, divisor : Int) : Nil
-    Proc(UInt32, UInt32, UInt32, Nil).new(@@procs[587], Pointer(Void).null).call(vaobj.to_u32!, bindingindex.to_u32!, divisor.to_u32!)
+    Proc(UInt32, UInt32, UInt32, Nil).new(address(587), Pointer(Void).null).call(vaobj.to_u32!, bindingindex.to_u32!, divisor.to_u32!)
   end
 
   # Calls `glVertexArrayElementBuffer`.
   @[AlwaysInline]
   def self.vertex_array_element_buffer(vaobj : Int, buffer : Int) : Nil
-    Proc(UInt32, UInt32, Nil).new(@@procs[588], Pointer(Void).null).call(vaobj.to_u32!, buffer.to_u32!)
+    Proc(UInt32, UInt32, Nil).new(address(588), Pointer(Void).null).call(vaobj.to_u32!, buffer.to_u32!)
   end
 
   # Calls `glVertexArrayVertexBuffer`.
   @[AlwaysInline]
   def self.vertex_array_vertex_buffer(vaobj : Int, bindingindex : Int, buffer : Int, offset : Int, stride : Int) : Nil
-    Proc(UInt32, UInt32, UInt32, LibC::SSizeT, Int32, Nil).new(@@procs[589], Pointer(Void).null).call(vaobj.to_u32!, bindingindex.to_u32!, buffer.to_u32!, offset.to_i64!, stride.to_i32!)
+    Proc(UInt32, UInt32, UInt32, LibC::SSizeT, Int32, Nil).new(address(589), Pointer(Void).null).call(vaobj.to_u32!, bindingindex.to_u32!, buffer.to_u32!, offset.to_i64!, stride.to_i32!)
   end
 
   # Calls `glVertexArrayVertexBuffers`.
   @[AlwaysInline]
   def self.vertex_array_vertex_buffers(vaobj : Int, first : Int, count : Int, buffers : Pointer(UInt32)?, offsets : Pointer(LibC::SSizeT)?, strides : Pointer(Int32)?) : Nil
-    Proc(UInt32, UInt32, Int32, Pointer(UInt32), Pointer(LibC::SSizeT), Pointer(Int32), Nil).new(@@procs[590], Pointer(Void).null).call(vaobj.to_u32!, first.to_u32!, count.to_i32!, (buffers || Pointer(UInt32).null), (offsets || Pointer(LibC::SSizeT).null), (strides || Pointer(Int32).null))
+    Proc(UInt32, UInt32, Int32, Pointer(UInt32), Pointer(LibC::SSizeT), Pointer(Int32), Nil).new(address(590), Pointer(Void).null).call(vaobj.to_u32!, first.to_u32!, count.to_i32!, (buffers || Pointer(UInt32).null), (offsets || Pointer(LibC::SSizeT).null), (strides || Pointer(Int32).null))
   end
 
   # Calls `glVertexAttrib1d`.
   @[AlwaysInline]
   def self.vertex_attrib1d(index : Int, x : Float) : Nil
-    Proc(UInt32, Float64, Nil).new(@@procs[591], Pointer(Void).null).call(index.to_u32!, x.to_f64)
+    Proc(UInt32, Float64, Nil).new(address(591), Pointer(Void).null).call(index.to_u32!, x.to_f64)
   end
 
   # Calls `glVertexAttrib1dv`.
   @[AlwaysInline]
   def self.vertex_attrib1dv(index : Int, v : Pointer(Float64)?) : Nil
-    Proc(UInt32, Pointer(Float64), Nil).new(@@procs[592], Pointer(Void).null).call(index.to_u32!, (v || Pointer(Float64).null))
+    Proc(UInt32, Pointer(Float64), Nil).new(address(592), Pointer(Void).null).call(index.to_u32!, (v || Pointer(Float64).null))
   end
 
   # Calls `glVertexAttrib1f`.
   @[AlwaysInline]
   def self.vertex_attrib1f(index : Int, x : Float) : Nil
-    Proc(UInt32, Float32, Nil).new(@@procs[593], Pointer(Void).null).call(index.to_u32!, x.to_f32)
+    Proc(UInt32, Float32, Nil).new(address(593), Pointer(Void).null).call(index.to_u32!, x.to_f32)
   end
 
   # Calls `glVertexAttrib1fv`.
   @[AlwaysInline]
   def self.vertex_attrib1fv(index : Int, v : Pointer(Float32)?) : Nil
-    Proc(UInt32, Pointer(Float32), Nil).new(@@procs[594], Pointer(Void).null).call(index.to_u32!, (v || Pointer(Float32).null))
+    Proc(UInt32, Pointer(Float32), Nil).new(address(594), Pointer(Void).null).call(index.to_u32!, (v || Pointer(Float32).null))
   end
 
   # Calls `glVertexAttrib1s`.
   @[AlwaysInline]
   def self.vertex_attrib1s(index : Int, x : Int) : Nil
-    Proc(UInt32, Int16, Nil).new(@@procs[595], Pointer(Void).null).call(index.to_u32!, x.to_i16!)
+    Proc(UInt32, Int16, Nil).new(address(595), Pointer(Void).null).call(index.to_u32!, x.to_i16!)
   end
 
   # Calls `glVertexAttrib1sv`.
   @[AlwaysInline]
   def self.vertex_attrib1sv(index : Int, v : Pointer(Int16)?) : Nil
-    Proc(UInt32, Pointer(Int16), Nil).new(@@procs[596], Pointer(Void).null).call(index.to_u32!, (v || Pointer(Int16).null))
+    Proc(UInt32, Pointer(Int16), Nil).new(address(596), Pointer(Void).null).call(index.to_u32!, (v || Pointer(Int16).null))
   end
 
   # Calls `glVertexAttrib2d`.
   @[AlwaysInline]
   def self.vertex_attrib2d(index : Int, x : Float, y : Float) : Nil
-    Proc(UInt32, Float64, Float64, Nil).new(@@procs[597], Pointer(Void).null).call(index.to_u32!, x.to_f64, y.to_f64)
+    Proc(UInt32, Float64, Float64, Nil).new(address(597), Pointer(Void).null).call(index.to_u32!, x.to_f64, y.to_f64)
   end
 
   # Calls `glVertexAttrib2dv`.
   @[AlwaysInline]
   def self.vertex_attrib2dv(index : Int, v : Pointer(Float64)?) : Nil
-    Proc(UInt32, Pointer(Float64), Nil).new(@@procs[598], Pointer(Void).null).call(index.to_u32!, (v || Pointer(Float64).null))
+    Proc(UInt32, Pointer(Float64), Nil).new(address(598), Pointer(Void).null).call(index.to_u32!, (v || Pointer(Float64).null))
   end
 
   # Calls `glVertexAttrib2f`.
   @[AlwaysInline]
   def self.vertex_attrib2f(index : Int, x : Float, y : Float) : Nil
-    Proc(UInt32, Float32, Float32, Nil).new(@@procs[599], Pointer(Void).null).call(index.to_u32!, x.to_f32, y.to_f32)
+    Proc(UInt32, Float32, Float32, Nil).new(address(599), Pointer(Void).null).call(index.to_u32!, x.to_f32, y.to_f32)
   end
 
   # Calls `glVertexAttrib2fv`.
   @[AlwaysInline]
   def self.vertex_attrib2fv(index : Int, v : Pointer(Float32)?) : Nil
-    Proc(UInt32, Pointer(Float32), Nil).new(@@procs[600], Pointer(Void).null).call(index.to_u32!, (v || Pointer(Float32).null))
+    Proc(UInt32, Pointer(Float32), Nil).new(address(600), Pointer(Void).null).call(index.to_u32!, (v || Pointer(Float32).null))
   end
 
   # Calls `glVertexAttrib2s`.
   @[AlwaysInline]
   def self.vertex_attrib2s(index : Int, x : Int, y : Int) : Nil
-    Proc(UInt32, Int16, Int16, Nil).new(@@procs[601], Pointer(Void).null).call(index.to_u32!, x.to_i16!, y.to_i16!)
+    Proc(UInt32, Int16, Int16, Nil).new(address(601), Pointer(Void).null).call(index.to_u32!, x.to_i16!, y.to_i16!)
   end
 
   # Calls `glVertexAttrib2sv`.
   @[AlwaysInline]
   def self.vertex_attrib2sv(index : Int, v : Pointer(Int16)?) : Nil
-    Proc(UInt32, Pointer(Int16), Nil).new(@@procs[602], Pointer(Void).null).call(index.to_u32!, (v || Pointer(Int16).null))
+    Proc(UInt32, Pointer(Int16), Nil).new(address(602), Pointer(Void).null).call(index.to_u32!, (v || Pointer(Int16).null))
   end
 
   # Calls `glVertexAttrib3d`.
   @[AlwaysInline]
   def self.vertex_attrib3d(index : Int, x : Float, y : Float, z : Float) : Nil
-    Proc(UInt32, Float64, Float64, Float64, Nil).new(@@procs[603], Pointer(Void).null).call(index.to_u32!, x.to_f64, y.to_f64, z.to_f64)
+    Proc(UInt32, Float64, Float64, Float64, Nil).new(address(603), Pointer(Void).null).call(index.to_u32!, x.to_f64, y.to_f64, z.to_f64)
   end
 
   # Calls `glVertexAttrib3dv`.
   @[AlwaysInline]
   def self.vertex_attrib3dv(index : Int, v : Pointer(Float64)?) : Nil
-    Proc(UInt32, Pointer(Float64), Nil).new(@@procs[604], Pointer(Void).null).call(index.to_u32!, (v || Pointer(Float64).null))
+    Proc(UInt32, Pointer(Float64), Nil).new(address(604), Pointer(Void).null).call(index.to_u32!, (v || Pointer(Float64).null))
   end
 
   # Calls `glVertexAttrib3f`.
   @[AlwaysInline]
   def self.vertex_attrib3f(index : Int, x : Float, y : Float, z : Float) : Nil
-    Proc(UInt32, Float32, Float32, Float32, Nil).new(@@procs[605], Pointer(Void).null).call(index.to_u32!, x.to_f32, y.to_f32, z.to_f32)
+    Proc(UInt32, Float32, Float32, Float32, Nil).new(address(605), Pointer(Void).null).call(index.to_u32!, x.to_f32, y.to_f32, z.to_f32)
   end
 
   # Calls `glVertexAttrib3fv`.
   @[AlwaysInline]
   def self.vertex_attrib3fv(index : Int, v : Pointer(Float32)?) : Nil
-    Proc(UInt32, Pointer(Float32), Nil).new(@@procs[606], Pointer(Void).null).call(index.to_u32!, (v || Pointer(Float32).null))
+    Proc(UInt32, Pointer(Float32), Nil).new(address(606), Pointer(Void).null).call(index.to_u32!, (v || Pointer(Float32).null))
   end
 
   # Calls `glVertexAttrib3s`.
   @[AlwaysInline]
   def self.vertex_attrib3s(index : Int, x : Int, y : Int, z : Int) : Nil
-    Proc(UInt32, Int16, Int16, Int16, Nil).new(@@procs[607], Pointer(Void).null).call(index.to_u32!, x.to_i16!, y.to_i16!, z.to_i16!)
+    Proc(UInt32, Int16, Int16, Int16, Nil).new(address(607), Pointer(Void).null).call(index.to_u32!, x.to_i16!, y.to_i16!, z.to_i16!)
   end
 
   # Calls `glVertexAttrib3sv`.
   @[AlwaysInline]
   def self.vertex_attrib3sv(index : Int, v : Pointer(Int16)?) : Nil
-    Proc(UInt32, Pointer(Int16), Nil).new(@@procs[608], Pointer(Void).null).call(index.to_u32!, (v || Pointer(Int16).null))
+    Proc(UInt32, Pointer(Int16), Nil).new(address(608), Pointer(Void).null).call(index.to_u32!, (v || Pointer(Int16).null))
   end
 
   # Calls `glVertexAttrib4Nbv`.
   @[AlwaysInline]
   def self.vertex_attrib4_nbv(index : Int, v : Pointer(Int8)?) : Nil
-    Proc(UInt32, Pointer(Int8), Nil).new(@@procs[609], Pointer(Void).null).call(index.to_u32!, (v || Pointer(Int8).null))
+    Proc(UInt32, Pointer(Int8), Nil).new(address(609), Pointer(Void).null).call(index.to_u32!, (v || Pointer(Int8).null))
   end
 
   # Calls `glVertexAttrib4Niv`.
   @[AlwaysInline]
   def self.vertex_attrib4_niv(index : Int, v : Pointer(Int32)?) : Nil
-    Proc(UInt32, Pointer(Int32), Nil).new(@@procs[610], Pointer(Void).null).call(index.to_u32!, (v || Pointer(Int32).null))
+    Proc(UInt32, Pointer(Int32), Nil).new(address(610), Pointer(Void).null).call(index.to_u32!, (v || Pointer(Int32).null))
   end
 
   # Calls `glVertexAttrib4Nsv`.
   @[AlwaysInline]
   def self.vertex_attrib4_nsv(index : Int, v : Pointer(Int16)?) : Nil
-    Proc(UInt32, Pointer(Int16), Nil).new(@@procs[611], Pointer(Void).null).call(index.to_u32!, (v || Pointer(Int16).null))
+    Proc(UInt32, Pointer(Int16), Nil).new(address(611), Pointer(Void).null).call(index.to_u32!, (v || Pointer(Int16).null))
   end
 
   # Calls `glVertexAttrib4Nub`.
   @[AlwaysInline]
   def self.vertex_attrib4_nub(index : Int, x : Int, y : Int, z : Int, w : Int) : Nil
-    Proc(UInt32, UInt8, UInt8, UInt8, UInt8, Nil).new(@@procs[612], Pointer(Void).null).call(index.to_u32!, x.to_u8!, y.to_u8!, z.to_u8!, w.to_u8!)
+    Proc(UInt32, UInt8, UInt8, UInt8, UInt8, Nil).new(address(612), Pointer(Void).null).call(index.to_u32!, x.to_u8!, y.to_u8!, z.to_u8!, w.to_u8!)
   end
 
   # Calls `glVertexAttrib4Nubv`.
   @[AlwaysInline]
   def self.vertex_attrib4_nubv(index : Int, v : Pointer(UInt8)?) : Nil
-    Proc(UInt32, Pointer(UInt8), Nil).new(@@procs[613], Pointer(Void).null).call(index.to_u32!, (v || Pointer(UInt8).null))
+    Proc(UInt32, Pointer(UInt8), Nil).new(address(613), Pointer(Void).null).call(index.to_u32!, (v || Pointer(UInt8).null))
   end
 
   # Calls `glVertexAttrib4Nuiv`.
   @[AlwaysInline]
   def self.vertex_attrib4_nuiv(index : Int, v : Pointer(UInt32)?) : Nil
-    Proc(UInt32, Pointer(UInt32), Nil).new(@@procs[614], Pointer(Void).null).call(index.to_u32!, (v || Pointer(UInt32).null))
+    Proc(UInt32, Pointer(UInt32), Nil).new(address(614), Pointer(Void).null).call(index.to_u32!, (v || Pointer(UInt32).null))
   end
 
   # Calls `glVertexAttrib4Nusv`.
   @[AlwaysInline]
   def self.vertex_attrib4_nusv(index : Int, v : Pointer(UInt16)?) : Nil
-    Proc(UInt32, Pointer(UInt16), Nil).new(@@procs[615], Pointer(Void).null).call(index.to_u32!, (v || Pointer(UInt16).null))
+    Proc(UInt32, Pointer(UInt16), Nil).new(address(615), Pointer(Void).null).call(index.to_u32!, (v || Pointer(UInt16).null))
   end
 
   # Calls `glVertexAttrib4bv`.
   @[AlwaysInline]
   def self.vertex_attrib4bv(index : Int, v : Pointer(Int8)?) : Nil
-    Proc(UInt32, Pointer(Int8), Nil).new(@@procs[616], Pointer(Void).null).call(index.to_u32!, (v || Pointer(Int8).null))
+    Proc(UInt32, Pointer(Int8), Nil).new(address(616), Pointer(Void).null).call(index.to_u32!, (v || Pointer(Int8).null))
   end
 
   # Calls `glVertexAttrib4d`.
   @[AlwaysInline]
   def self.vertex_attrib4d(index : Int, x : Float, y : Float, z : Float, w : Float) : Nil
-    Proc(UInt32, Float64, Float64, Float64, Float64, Nil).new(@@procs[617], Pointer(Void).null).call(index.to_u32!, x.to_f64, y.to_f64, z.to_f64, w.to_f64)
+    Proc(UInt32, Float64, Float64, Float64, Float64, Nil).new(address(617), Pointer(Void).null).call(index.to_u32!, x.to_f64, y.to_f64, z.to_f64, w.to_f64)
   end
 
   # Calls `glVertexAttrib4dv`.
   @[AlwaysInline]
   def self.vertex_attrib4dv(index : Int, v : Pointer(Float64)?) : Nil
-    Proc(UInt32, Pointer(Float64), Nil).new(@@procs[618], Pointer(Void).null).call(index.to_u32!, (v || Pointer(Float64).null))
+    Proc(UInt32, Pointer(Float64), Nil).new(address(618), Pointer(Void).null).call(index.to_u32!, (v || Pointer(Float64).null))
   end
 
   # Calls `glVertexAttrib4f`.
   @[AlwaysInline]
   def self.vertex_attrib4f(index : Int, x : Float, y : Float, z : Float, w : Float) : Nil
-    Proc(UInt32, Float32, Float32, Float32, Float32, Nil).new(@@procs[619], Pointer(Void).null).call(index.to_u32!, x.to_f32, y.to_f32, z.to_f32, w.to_f32)
+    Proc(UInt32, Float32, Float32, Float32, Float32, Nil).new(address(619), Pointer(Void).null).call(index.to_u32!, x.to_f32, y.to_f32, z.to_f32, w.to_f32)
   end
 
   # Calls `glVertexAttrib4fv`.
   @[AlwaysInline]
   def self.vertex_attrib4fv(index : Int, v : Pointer(Float32)?) : Nil
-    Proc(UInt32, Pointer(Float32), Nil).new(@@procs[620], Pointer(Void).null).call(index.to_u32!, (v || Pointer(Float32).null))
+    Proc(UInt32, Pointer(Float32), Nil).new(address(620), Pointer(Void).null).call(index.to_u32!, (v || Pointer(Float32).null))
   end
 
   # Calls `glVertexAttrib4iv`.
   @[AlwaysInline]
   def self.vertex_attrib4iv(index : Int, v : Pointer(Int32)?) : Nil
-    Proc(UInt32, Pointer(Int32), Nil).new(@@procs[621], Pointer(Void).null).call(index.to_u32!, (v || Pointer(Int32).null))
+    Proc(UInt32, Pointer(Int32), Nil).new(address(621), Pointer(Void).null).call(index.to_u32!, (v || Pointer(Int32).null))
   end
 
   # Calls `glVertexAttrib4s`.
   @[AlwaysInline]
   def self.vertex_attrib4s(index : Int, x : Int, y : Int, z : Int, w : Int) : Nil
-    Proc(UInt32, Int16, Int16, Int16, Int16, Nil).new(@@procs[622], Pointer(Void).null).call(index.to_u32!, x.to_i16!, y.to_i16!, z.to_i16!, w.to_i16!)
+    Proc(UInt32, Int16, Int16, Int16, Int16, Nil).new(address(622), Pointer(Void).null).call(index.to_u32!, x.to_i16!, y.to_i16!, z.to_i16!, w.to_i16!)
   end
 
   # Calls `glVertexAttrib4sv`.
   @[AlwaysInline]
   def self.vertex_attrib4sv(index : Int, v : Pointer(Int16)?) : Nil
-    Proc(UInt32, Pointer(Int16), Nil).new(@@procs[623], Pointer(Void).null).call(index.to_u32!, (v || Pointer(Int16).null))
+    Proc(UInt32, Pointer(Int16), Nil).new(address(623), Pointer(Void).null).call(index.to_u32!, (v || Pointer(Int16).null))
   end
 
   # Calls `glVertexAttrib4ubv`.
   @[AlwaysInline]
   def self.vertex_attrib4ubv(index : Int, v : Pointer(UInt8)?) : Nil
-    Proc(UInt32, Pointer(UInt8), Nil).new(@@procs[624], Pointer(Void).null).call(index.to_u32!, (v || Pointer(UInt8).null))
+    Proc(UInt32, Pointer(UInt8), Nil).new(address(624), Pointer(Void).null).call(index.to_u32!, (v || Pointer(UInt8).null))
   end
 
   # Calls `glVertexAttrib4uiv`.
   @[AlwaysInline]
   def self.vertex_attrib4uiv(index : Int, v : Pointer(UInt32)?) : Nil
-    Proc(UInt32, Pointer(UInt32), Nil).new(@@procs[625], Pointer(Void).null).call(index.to_u32!, (v || Pointer(UInt32).null))
+    Proc(UInt32, Pointer(UInt32), Nil).new(address(625), Pointer(Void).null).call(index.to_u32!, (v || Pointer(UInt32).null))
   end
 
   # Calls `glVertexAttrib4usv`.
   @[AlwaysInline]
   def self.vertex_attrib4usv(index : Int, v : Pointer(UInt16)?) : Nil
-    Proc(UInt32, Pointer(UInt16), Nil).new(@@procs[626], Pointer(Void).null).call(index.to_u32!, (v || Pointer(UInt16).null))
+    Proc(UInt32, Pointer(UInt16), Nil).new(address(626), Pointer(Void).null).call(index.to_u32!, (v || Pointer(UInt16).null))
   end
 
   # Calls `glVertexAttribBinding`.
   @[AlwaysInline]
   def self.vertex_attrib_binding(attribindex : Int, bindingindex : Int) : Nil
-    Proc(UInt32, UInt32, Nil).new(@@procs[627], Pointer(Void).null).call(attribindex.to_u32!, bindingindex.to_u32!)
+    Proc(UInt32, UInt32, Nil).new(address(627), Pointer(Void).null).call(attribindex.to_u32!, bindingindex.to_u32!)
   end
 
   # Calls `glVertexAttribDivisor`.
   @[AlwaysInline]
   def self.vertex_attrib_divisor(index : Int, divisor : Int) : Nil
-    Proc(UInt32, UInt32, Nil).new(@@procs[628], Pointer(Void).null).call(index.to_u32!, divisor.to_u32!)
+    Proc(UInt32, UInt32, Nil).new(address(628), Pointer(Void).null).call(index.to_u32!, divisor.to_u32!)
   end
 
   # Calls `glVertexAttribFormat`.
   @[AlwaysInline]
   def self.vertex_attrib_format(attribindex : Int, size : Int, type_ : Int, normalized : Bool, relativeoffset : Int) : Nil
-    Proc(UInt32, Int32, UInt32, UInt8, UInt32, Nil).new(@@procs[629], Pointer(Void).null).call(attribindex.to_u32!, size.to_i32!, type_.to_u32!, normalized ? 1_u8 : 0_u8, relativeoffset.to_u32!)
+    Proc(UInt32, Int32, UInt32, UInt8, UInt32, Nil).new(address(629), Pointer(Void).null).call(attribindex.to_u32!, size.to_i32!, type_.to_u32!, normalized ? 1_u8 : 0_u8, relativeoffset.to_u32!)
   end
 
   # Calls `glVertexAttribI1i`.
   @[AlwaysInline]
   def self.vertex_attrib_i1i(index : Int, x : Int) : Nil
-    Proc(UInt32, Int32, Nil).new(@@procs[630], Pointer(Void).null).call(index.to_u32!, x.to_i32!)
+    Proc(UInt32, Int32, Nil).new(address(630), Pointer(Void).null).call(index.to_u32!, x.to_i32!)
   end
 
   # Calls `glVertexAttribI1iv`.
   @[AlwaysInline]
   def self.vertex_attrib_i1iv(index : Int, v : Pointer(Int32)?) : Nil
-    Proc(UInt32, Pointer(Int32), Nil).new(@@procs[631], Pointer(Void).null).call(index.to_u32!, (v || Pointer(Int32).null))
+    Proc(UInt32, Pointer(Int32), Nil).new(address(631), Pointer(Void).null).call(index.to_u32!, (v || Pointer(Int32).null))
   end
 
   # Calls `glVertexAttribI1ui`.
   @[AlwaysInline]
   def self.vertex_attrib_i1ui(index : Int, x : Int) : Nil
-    Proc(UInt32, UInt32, Nil).new(@@procs[632], Pointer(Void).null).call(index.to_u32!, x.to_u32!)
+    Proc(UInt32, UInt32, Nil).new(address(632), Pointer(Void).null).call(index.to_u32!, x.to_u32!)
   end
 
   # Calls `glVertexAttribI1uiv`.
   @[AlwaysInline]
   def self.vertex_attrib_i1uiv(index : Int, v : Pointer(UInt32)?) : Nil
-    Proc(UInt32, Pointer(UInt32), Nil).new(@@procs[633], Pointer(Void).null).call(index.to_u32!, (v || Pointer(UInt32).null))
+    Proc(UInt32, Pointer(UInt32), Nil).new(address(633), Pointer(Void).null).call(index.to_u32!, (v || Pointer(UInt32).null))
   end
 
   # Calls `glVertexAttribI2i`.
   @[AlwaysInline]
   def self.vertex_attrib_i2i(index : Int, x : Int, y : Int) : Nil
-    Proc(UInt32, Int32, Int32, Nil).new(@@procs[634], Pointer(Void).null).call(index.to_u32!, x.to_i32!, y.to_i32!)
+    Proc(UInt32, Int32, Int32, Nil).new(address(634), Pointer(Void).null).call(index.to_u32!, x.to_i32!, y.to_i32!)
   end
 
   # Calls `glVertexAttribI2iv`.
   @[AlwaysInline]
   def self.vertex_attrib_i2iv(index : Int, v : Pointer(Int32)?) : Nil
-    Proc(UInt32, Pointer(Int32), Nil).new(@@procs[635], Pointer(Void).null).call(index.to_u32!, (v || Pointer(Int32).null))
+    Proc(UInt32, Pointer(Int32), Nil).new(address(635), Pointer(Void).null).call(index.to_u32!, (v || Pointer(Int32).null))
   end
 
   # Calls `glVertexAttribI2ui`.
   @[AlwaysInline]
   def self.vertex_attrib_i2ui(index : Int, x : Int, y : Int) : Nil
-    Proc(UInt32, UInt32, UInt32, Nil).new(@@procs[636], Pointer(Void).null).call(index.to_u32!, x.to_u32!, y.to_u32!)
+    Proc(UInt32, UInt32, UInt32, Nil).new(address(636), Pointer(Void).null).call(index.to_u32!, x.to_u32!, y.to_u32!)
   end
 
   # Calls `glVertexAttribI2uiv`.
   @[AlwaysInline]
   def self.vertex_attrib_i2uiv(index : Int, v : Pointer(UInt32)?) : Nil
-    Proc(UInt32, Pointer(UInt32), Nil).new(@@procs[637], Pointer(Void).null).call(index.to_u32!, (v || Pointer(UInt32).null))
+    Proc(UInt32, Pointer(UInt32), Nil).new(address(637), Pointer(Void).null).call(index.to_u32!, (v || Pointer(UInt32).null))
   end
 
   # Calls `glVertexAttribI3i`.
   @[AlwaysInline]
   def self.vertex_attrib_i3i(index : Int, x : Int, y : Int, z : Int) : Nil
-    Proc(UInt32, Int32, Int32, Int32, Nil).new(@@procs[638], Pointer(Void).null).call(index.to_u32!, x.to_i32!, y.to_i32!, z.to_i32!)
+    Proc(UInt32, Int32, Int32, Int32, Nil).new(address(638), Pointer(Void).null).call(index.to_u32!, x.to_i32!, y.to_i32!, z.to_i32!)
   end
 
   # Calls `glVertexAttribI3iv`.
   @[AlwaysInline]
   def self.vertex_attrib_i3iv(index : Int, v : Pointer(Int32)?) : Nil
-    Proc(UInt32, Pointer(Int32), Nil).new(@@procs[639], Pointer(Void).null).call(index.to_u32!, (v || Pointer(Int32).null))
+    Proc(UInt32, Pointer(Int32), Nil).new(address(639), Pointer(Void).null).call(index.to_u32!, (v || Pointer(Int32).null))
   end
 
   # Calls `glVertexAttribI3ui`.
   @[AlwaysInline]
   def self.vertex_attrib_i3ui(index : Int, x : Int, y : Int, z : Int) : Nil
-    Proc(UInt32, UInt32, UInt32, UInt32, Nil).new(@@procs[640], Pointer(Void).null).call(index.to_u32!, x.to_u32!, y.to_u32!, z.to_u32!)
+    Proc(UInt32, UInt32, UInt32, UInt32, Nil).new(address(640), Pointer(Void).null).call(index.to_u32!, x.to_u32!, y.to_u32!, z.to_u32!)
   end
 
   # Calls `glVertexAttribI3uiv`.
   @[AlwaysInline]
   def self.vertex_attrib_i3uiv(index : Int, v : Pointer(UInt32)?) : Nil
-    Proc(UInt32, Pointer(UInt32), Nil).new(@@procs[641], Pointer(Void).null).call(index.to_u32!, (v || Pointer(UInt32).null))
+    Proc(UInt32, Pointer(UInt32), Nil).new(address(641), Pointer(Void).null).call(index.to_u32!, (v || Pointer(UInt32).null))
   end
 
   # Calls `glVertexAttribI4bv`.
   @[AlwaysInline]
   def self.vertex_attrib_i4bv(index : Int, v : Pointer(Int8)?) : Nil
-    Proc(UInt32, Pointer(Int8), Nil).new(@@procs[642], Pointer(Void).null).call(index.to_u32!, (v || Pointer(Int8).null))
+    Proc(UInt32, Pointer(Int8), Nil).new(address(642), Pointer(Void).null).call(index.to_u32!, (v || Pointer(Int8).null))
   end
 
   # Calls `glVertexAttribI4i`.
   @[AlwaysInline]
   def self.vertex_attrib_i4i(index : Int, x : Int, y : Int, z : Int, w : Int) : Nil
-    Proc(UInt32, Int32, Int32, Int32, Int32, Nil).new(@@procs[643], Pointer(Void).null).call(index.to_u32!, x.to_i32!, y.to_i32!, z.to_i32!, w.to_i32!)
+    Proc(UInt32, Int32, Int32, Int32, Int32, Nil).new(address(643), Pointer(Void).null).call(index.to_u32!, x.to_i32!, y.to_i32!, z.to_i32!, w.to_i32!)
   end
 
   # Calls `glVertexAttribI4iv`.
   @[AlwaysInline]
   def self.vertex_attrib_i4iv(index : Int, v : Pointer(Int32)?) : Nil
-    Proc(UInt32, Pointer(Int32), Nil).new(@@procs[644], Pointer(Void).null).call(index.to_u32!, (v || Pointer(Int32).null))
+    Proc(UInt32, Pointer(Int32), Nil).new(address(644), Pointer(Void).null).call(index.to_u32!, (v || Pointer(Int32).null))
   end
 
   # Calls `glVertexAttribI4sv`.
   @[AlwaysInline]
   def self.vertex_attrib_i4sv(index : Int, v : Pointer(Int16)?) : Nil
-    Proc(UInt32, Pointer(Int16), Nil).new(@@procs[645], Pointer(Void).null).call(index.to_u32!, (v || Pointer(Int16).null))
+    Proc(UInt32, Pointer(Int16), Nil).new(address(645), Pointer(Void).null).call(index.to_u32!, (v || Pointer(Int16).null))
   end
 
   # Calls `glVertexAttribI4ubv`.
   @[AlwaysInline]
   def self.vertex_attrib_i4ubv(index : Int, v : Pointer(UInt8)?) : Nil
-    Proc(UInt32, Pointer(UInt8), Nil).new(@@procs[646], Pointer(Void).null).call(index.to_u32!, (v || Pointer(UInt8).null))
+    Proc(UInt32, Pointer(UInt8), Nil).new(address(646), Pointer(Void).null).call(index.to_u32!, (v || Pointer(UInt8).null))
   end
 
   # Calls `glVertexAttribI4ui`.
   @[AlwaysInline]
   def self.vertex_attrib_i4ui(index : Int, x : Int, y : Int, z : Int, w : Int) : Nil
-    Proc(UInt32, UInt32, UInt32, UInt32, UInt32, Nil).new(@@procs[647], Pointer(Void).null).call(index.to_u32!, x.to_u32!, y.to_u32!, z.to_u32!, w.to_u32!)
+    Proc(UInt32, UInt32, UInt32, UInt32, UInt32, Nil).new(address(647), Pointer(Void).null).call(index.to_u32!, x.to_u32!, y.to_u32!, z.to_u32!, w.to_u32!)
   end
 
   # Calls `glVertexAttribI4uiv`.
   @[AlwaysInline]
   def self.vertex_attrib_i4uiv(index : Int, v : Pointer(UInt32)?) : Nil
-    Proc(UInt32, Pointer(UInt32), Nil).new(@@procs[648], Pointer(Void).null).call(index.to_u32!, (v || Pointer(UInt32).null))
+    Proc(UInt32, Pointer(UInt32), Nil).new(address(648), Pointer(Void).null).call(index.to_u32!, (v || Pointer(UInt32).null))
   end
 
   # Calls `glVertexAttribI4usv`.
   @[AlwaysInline]
   def self.vertex_attrib_i4usv(index : Int, v : Pointer(UInt16)?) : Nil
-    Proc(UInt32, Pointer(UInt16), Nil).new(@@procs[649], Pointer(Void).null).call(index.to_u32!, (v || Pointer(UInt16).null))
+    Proc(UInt32, Pointer(UInt16), Nil).new(address(649), Pointer(Void).null).call(index.to_u32!, (v || Pointer(UInt16).null))
   end
 
   # Calls `glVertexAttribIFormat`.
   @[AlwaysInline]
   def self.vertex_attrib_i_format(attribindex : Int, size : Int, type_ : Int, relativeoffset : Int) : Nil
-    Proc(UInt32, Int32, UInt32, UInt32, Nil).new(@@procs[650], Pointer(Void).null).call(attribindex.to_u32!, size.to_i32!, type_.to_u32!, relativeoffset.to_u32!)
+    Proc(UInt32, Int32, UInt32, UInt32, Nil).new(address(650), Pointer(Void).null).call(attribindex.to_u32!, size.to_i32!, type_.to_u32!, relativeoffset.to_u32!)
   end
 
   # Calls `glVertexAttribIPointer`.
   @[AlwaysInline]
   def self.vertex_attrib_i_pointer(index : Int, size : Int, type_ : Int, stride : Int, pointer : Pointer?) : Nil
-    Proc(UInt32, Int32, UInt32, Int32, Pointer(Void), Nil).new(@@procs[651], Pointer(Void).null).call(index.to_u32!, size.to_i32!, type_.to_u32!, stride.to_i32!, (pointer ? pointer.as(Void*) : Pointer(Void).null))
+    Proc(UInt32, Int32, UInt32, Int32, Pointer(Void), Nil).new(address(651), Pointer(Void).null).call(index.to_u32!, size.to_i32!, type_.to_u32!, stride.to_i32!, (pointer ? pointer.as(Void*) : Pointer(Void).null))
   end
 
   # Calls `glVertexAttribL1d`.
   @[AlwaysInline]
   def self.vertex_attrib_l1d(index : Int, x : Float) : Nil
-    Proc(UInt32, Float64, Nil).new(@@procs[652], Pointer(Void).null).call(index.to_u32!, x.to_f64)
+    Proc(UInt32, Float64, Nil).new(address(652), Pointer(Void).null).call(index.to_u32!, x.to_f64)
   end
 
   # Calls `glVertexAttribL1dv`.
   @[AlwaysInline]
   def self.vertex_attrib_l1dv(index : Int, v : Pointer(Float64)?) : Nil
-    Proc(UInt32, Pointer(Float64), Nil).new(@@procs[653], Pointer(Void).null).call(index.to_u32!, (v || Pointer(Float64).null))
+    Proc(UInt32, Pointer(Float64), Nil).new(address(653), Pointer(Void).null).call(index.to_u32!, (v || Pointer(Float64).null))
   end
 
   # Calls `glVertexAttribL2d`.
   @[AlwaysInline]
   def self.vertex_attrib_l2d(index : Int, x : Float, y : Float) : Nil
-    Proc(UInt32, Float64, Float64, Nil).new(@@procs[654], Pointer(Void).null).call(index.to_u32!, x.to_f64, y.to_f64)
+    Proc(UInt32, Float64, Float64, Nil).new(address(654), Pointer(Void).null).call(index.to_u32!, x.to_f64, y.to_f64)
   end
 
   # Calls `glVertexAttribL2dv`.
   @[AlwaysInline]
   def self.vertex_attrib_l2dv(index : Int, v : Pointer(Float64)?) : Nil
-    Proc(UInt32, Pointer(Float64), Nil).new(@@procs[655], Pointer(Void).null).call(index.to_u32!, (v || Pointer(Float64).null))
+    Proc(UInt32, Pointer(Float64), Nil).new(address(655), Pointer(Void).null).call(index.to_u32!, (v || Pointer(Float64).null))
   end
 
   # Calls `glVertexAttribL3d`.
   @[AlwaysInline]
   def self.vertex_attrib_l3d(index : Int, x : Float, y : Float, z : Float) : Nil
-    Proc(UInt32, Float64, Float64, Float64, Nil).new(@@procs[656], Pointer(Void).null).call(index.to_u32!, x.to_f64, y.to_f64, z.to_f64)
+    Proc(UInt32, Float64, Float64, Float64, Nil).new(address(656), Pointer(Void).null).call(index.to_u32!, x.to_f64, y.to_f64, z.to_f64)
   end
 
   # Calls `glVertexAttribL3dv`.
   @[AlwaysInline]
   def self.vertex_attrib_l3dv(index : Int, v : Pointer(Float64)?) : Nil
-    Proc(UInt32, Pointer(Float64), Nil).new(@@procs[657], Pointer(Void).null).call(index.to_u32!, (v || Pointer(Float64).null))
+    Proc(UInt32, Pointer(Float64), Nil).new(address(657), Pointer(Void).null).call(index.to_u32!, (v || Pointer(Float64).null))
   end
 
   # Calls `glVertexAttribL4d`.
   @[AlwaysInline]
   def self.vertex_attrib_l4d(index : Int, x : Float, y : Float, z : Float, w : Float) : Nil
-    Proc(UInt32, Float64, Float64, Float64, Float64, Nil).new(@@procs[658], Pointer(Void).null).call(index.to_u32!, x.to_f64, y.to_f64, z.to_f64, w.to_f64)
+    Proc(UInt32, Float64, Float64, Float64, Float64, Nil).new(address(658), Pointer(Void).null).call(index.to_u32!, x.to_f64, y.to_f64, z.to_f64, w.to_f64)
   end
 
   # Calls `glVertexAttribL4dv`.
   @[AlwaysInline]
   def self.vertex_attrib_l4dv(index : Int, v : Pointer(Float64)?) : Nil
-    Proc(UInt32, Pointer(Float64), Nil).new(@@procs[659], Pointer(Void).null).call(index.to_u32!, (v || Pointer(Float64).null))
+    Proc(UInt32, Pointer(Float64), Nil).new(address(659), Pointer(Void).null).call(index.to_u32!, (v || Pointer(Float64).null))
   end
 
   # Calls `glVertexAttribLFormat`.
   @[AlwaysInline]
   def self.vertex_attrib_l_format(attribindex : Int, size : Int, type_ : Int, relativeoffset : Int) : Nil
-    Proc(UInt32, Int32, UInt32, UInt32, Nil).new(@@procs[660], Pointer(Void).null).call(attribindex.to_u32!, size.to_i32!, type_.to_u32!, relativeoffset.to_u32!)
+    Proc(UInt32, Int32, UInt32, UInt32, Nil).new(address(660), Pointer(Void).null).call(attribindex.to_u32!, size.to_i32!, type_.to_u32!, relativeoffset.to_u32!)
   end
 
   # Calls `glVertexAttribLPointer`.
   @[AlwaysInline]
   def self.vertex_attrib_l_pointer(index : Int, size : Int, type_ : Int, stride : Int, pointer : Pointer?) : Nil
-    Proc(UInt32, Int32, UInt32, Int32, Pointer(Void), Nil).new(@@procs[661], Pointer(Void).null).call(index.to_u32!, size.to_i32!, type_.to_u32!, stride.to_i32!, (pointer ? pointer.as(Void*) : Pointer(Void).null))
+    Proc(UInt32, Int32, UInt32, Int32, Pointer(Void), Nil).new(address(661), Pointer(Void).null).call(index.to_u32!, size.to_i32!, type_.to_u32!, stride.to_i32!, (pointer ? pointer.as(Void*) : Pointer(Void).null))
   end
 
   # Calls `glVertexAttribP1ui`.
   @[AlwaysInline]
   def self.vertex_attrib_p1ui(index : Int, type_ : Int, normalized : Bool, value : Int) : Nil
-    Proc(UInt32, UInt32, UInt8, UInt32, Nil).new(@@procs[662], Pointer(Void).null).call(index.to_u32!, type_.to_u32!, normalized ? 1_u8 : 0_u8, value.to_u32!)
+    Proc(UInt32, UInt32, UInt8, UInt32, Nil).new(address(662), Pointer(Void).null).call(index.to_u32!, type_.to_u32!, normalized ? 1_u8 : 0_u8, value.to_u32!)
   end
 
   # Calls `glVertexAttribP1uiv`.
   @[AlwaysInline]
   def self.vertex_attrib_p1uiv(index : Int, type_ : Int, normalized : Bool, value : Pointer(UInt32)?) : Nil
-    Proc(UInt32, UInt32, UInt8, Pointer(UInt32), Nil).new(@@procs[663], Pointer(Void).null).call(index.to_u32!, type_.to_u32!, normalized ? 1_u8 : 0_u8, (value || Pointer(UInt32).null))
+    Proc(UInt32, UInt32, UInt8, Pointer(UInt32), Nil).new(address(663), Pointer(Void).null).call(index.to_u32!, type_.to_u32!, normalized ? 1_u8 : 0_u8, (value || Pointer(UInt32).null))
   end
 
   # Calls `glVertexAttribP2ui`.
   @[AlwaysInline]
   def self.vertex_attrib_p2ui(index : Int, type_ : Int, normalized : Bool, value : Int) : Nil
-    Proc(UInt32, UInt32, UInt8, UInt32, Nil).new(@@procs[664], Pointer(Void).null).call(index.to_u32!, type_.to_u32!, normalized ? 1_u8 : 0_u8, value.to_u32!)
+    Proc(UInt32, UInt32, UInt8, UInt32, Nil).new(address(664), Pointer(Void).null).call(index.to_u32!, type_.to_u32!, normalized ? 1_u8 : 0_u8, value.to_u32!)
   end
 
   # Calls `glVertexAttribP2uiv`.
   @[AlwaysInline]
   def self.vertex_attrib_p2uiv(index : Int, type_ : Int, normalized : Bool, value : Pointer(UInt32)?) : Nil
-    Proc(UInt32, UInt32, UInt8, Pointer(UInt32), Nil).new(@@procs[665], Pointer(Void).null).call(index.to_u32!, type_.to_u32!, normalized ? 1_u8 : 0_u8, (value || Pointer(UInt32).null))
+    Proc(UInt32, UInt32, UInt8, Pointer(UInt32), Nil).new(address(665), Pointer(Void).null).call(index.to_u32!, type_.to_u32!, normalized ? 1_u8 : 0_u8, (value || Pointer(UInt32).null))
   end
 
   # Calls `glVertexAttribP3ui`.
   @[AlwaysInline]
   def self.vertex_attrib_p3ui(index : Int, type_ : Int, normalized : Bool, value : Int) : Nil
-    Proc(UInt32, UInt32, UInt8, UInt32, Nil).new(@@procs[666], Pointer(Void).null).call(index.to_u32!, type_.to_u32!, normalized ? 1_u8 : 0_u8, value.to_u32!)
+    Proc(UInt32, UInt32, UInt8, UInt32, Nil).new(address(666), Pointer(Void).null).call(index.to_u32!, type_.to_u32!, normalized ? 1_u8 : 0_u8, value.to_u32!)
   end
 
   # Calls `glVertexAttribP3uiv`.
   @[AlwaysInline]
   def self.vertex_attrib_p3uiv(index : Int, type_ : Int, normalized : Bool, value : Pointer(UInt32)?) : Nil
-    Proc(UInt32, UInt32, UInt8, Pointer(UInt32), Nil).new(@@procs[667], Pointer(Void).null).call(index.to_u32!, type_.to_u32!, normalized ? 1_u8 : 0_u8, (value || Pointer(UInt32).null))
+    Proc(UInt32, UInt32, UInt8, Pointer(UInt32), Nil).new(address(667), Pointer(Void).null).call(index.to_u32!, type_.to_u32!, normalized ? 1_u8 : 0_u8, (value || Pointer(UInt32).null))
   end
 
   # Calls `glVertexAttribP4ui`.
   @[AlwaysInline]
   def self.vertex_attrib_p4ui(index : Int, type_ : Int, normalized : Bool, value : Int) : Nil
-    Proc(UInt32, UInt32, UInt8, UInt32, Nil).new(@@procs[668], Pointer(Void).null).call(index.to_u32!, type_.to_u32!, normalized ? 1_u8 : 0_u8, value.to_u32!)
+    Proc(UInt32, UInt32, UInt8, UInt32, Nil).new(address(668), Pointer(Void).null).call(index.to_u32!, type_.to_u32!, normalized ? 1_u8 : 0_u8, value.to_u32!)
   end
 
   # Calls `glVertexAttribP4uiv`.
   @[AlwaysInline]
   def self.vertex_attrib_p4uiv(index : Int, type_ : Int, normalized : Bool, value : Pointer(UInt32)?) : Nil
-    Proc(UInt32, UInt32, UInt8, Pointer(UInt32), Nil).new(@@procs[669], Pointer(Void).null).call(index.to_u32!, type_.to_u32!, normalized ? 1_u8 : 0_u8, (value || Pointer(UInt32).null))
+    Proc(UInt32, UInt32, UInt8, Pointer(UInt32), Nil).new(address(669), Pointer(Void).null).call(index.to_u32!, type_.to_u32!, normalized ? 1_u8 : 0_u8, (value || Pointer(UInt32).null))
   end
 
   # Calls `glVertexAttribPointer`.
   @[AlwaysInline]
   def self.vertex_attrib_pointer(index : Int, size : Int, type_ : Int, normalized : Bool, stride : Int, pointer : Pointer?) : Nil
-    Proc(UInt32, Int32, UInt32, UInt8, Int32, Pointer(Void), Nil).new(@@procs[670], Pointer(Void).null).call(index.to_u32!, size.to_i32!, type_.to_u32!, normalized ? 1_u8 : 0_u8, stride.to_i32!, (pointer ? pointer.as(Void*) : Pointer(Void).null))
+    Proc(UInt32, Int32, UInt32, UInt8, Int32, Pointer(Void), Nil).new(address(670), Pointer(Void).null).call(index.to_u32!, size.to_i32!, type_.to_u32!, normalized ? 1_u8 : 0_u8, stride.to_i32!, (pointer ? pointer.as(Void*) : Pointer(Void).null))
   end
 
   # Calls `glVertexBindingDivisor`.
   @[AlwaysInline]
   def self.vertex_binding_divisor(bindingindex : Int, divisor : Int) : Nil
-    Proc(UInt32, UInt32, Nil).new(@@procs[671], Pointer(Void).null).call(bindingindex.to_u32!, divisor.to_u32!)
+    Proc(UInt32, UInt32, Nil).new(address(671), Pointer(Void).null).call(bindingindex.to_u32!, divisor.to_u32!)
   end
 
   # Calls `glViewport`.
   @[AlwaysInline]
   def self.viewport(x : Int, y : Int, width : Int, height : Int) : Nil
-    Proc(Int32, Int32, Int32, Int32, Nil).new(@@procs[672], Pointer(Void).null).call(x.to_i32!, y.to_i32!, width.to_i32!, height.to_i32!)
+    Proc(Int32, Int32, Int32, Int32, Nil).new(address(672), Pointer(Void).null).call(x.to_i32!, y.to_i32!, width.to_i32!, height.to_i32!)
   end
 
   # Calls `glViewportArrayv`.
   @[AlwaysInline]
   def self.viewport_arrayv(first : Int, count : Int, v : Pointer(Float32)?) : Nil
-    Proc(UInt32, Int32, Pointer(Float32), Nil).new(@@procs[673], Pointer(Void).null).call(first.to_u32!, count.to_i32!, (v || Pointer(Float32).null))
+    Proc(UInt32, Int32, Pointer(Float32), Nil).new(address(673), Pointer(Void).null).call(first.to_u32!, count.to_i32!, (v || Pointer(Float32).null))
   end
 
   # Calls `glViewportIndexedf`.
   @[AlwaysInline]
   def self.viewport_indexedf(index : Int, x : Float, y : Float, w : Float, h : Float) : Nil
-    Proc(UInt32, Float32, Float32, Float32, Float32, Nil).new(@@procs[674], Pointer(Void).null).call(index.to_u32!, x.to_f32, y.to_f32, w.to_f32, h.to_f32)
+    Proc(UInt32, Float32, Float32, Float32, Float32, Nil).new(address(674), Pointer(Void).null).call(index.to_u32!, x.to_f32, y.to_f32, w.to_f32, h.to_f32)
   end
 
   # Calls `glViewportIndexedfv`.
   @[AlwaysInline]
   def self.viewport_indexedfv(index : Int, v : Pointer(Float32)?) : Nil
-    Proc(UInt32, Pointer(Float32), Nil).new(@@procs[675], Pointer(Void).null).call(index.to_u32!, (v || Pointer(Float32).null))
+    Proc(UInt32, Pointer(Float32), Nil).new(address(675), Pointer(Void).null).call(index.to_u32!, (v || Pointer(Float32).null))
   end
 
   # Calls `glWaitSync`.
   @[AlwaysInline]
   def self.wait_sync(sync : Void*, flags : Int, timeout : Int) : Nil
-    Proc(Void*, UInt32, UInt64, Nil).new(@@procs[676], Pointer(Void).null).call(sync, flags.to_u32!, timeout.to_u64!)
+    Proc(Void*, UInt32, UInt64, Nil).new(address(676), Pointer(Void).null).call(sync, flags.to_u32!, timeout.to_u64!)
   end
 end

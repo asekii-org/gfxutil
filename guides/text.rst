@@ -94,7 +94,7 @@ size.
 
 ``CurveAtlasDesc`` sets ``initial_rows``, ``max_bands`` (1 to 256, the
 grid each glyph is cut into; 16 by default), ``cubic_tolerance`` and
-``band_slack``. The defaults suit text.
+``band_slack``. A zero field takes its default. The defaults suit text.
 
 Emitting text
 -------------

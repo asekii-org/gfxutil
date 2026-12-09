@@ -218,11 +218,13 @@ Slug types (slug/types.cr)
     embolden                 outline growth in em, stored in the atlas:
                              faster than `Style#dilation`
   struct CurveAtlasDesc: `CurveAtlas` creation parameters; every field
-    takes the documented default; properties
+    takes the documented default, and so does a zero `initial_rows` or
+    `max_bands` and a `cubic_tolerance` of zero or less; properties
     .new(initial_rows : UInt32 = 64, max_bands : UInt32 = 16,
       cubic_tolerance : Float32 = 1/2048, band_slack : Float32 = 0.0)
     initial_rows             rows reserved per texture
     max_bands                upper bound of bands per axis, 1..256
+                             (0: the default)
     cubic_tolerance          largest em-space error when splitting
                              cubics
     band_slack               band count choice per glyph: the count
@@ -575,7 +577,8 @@ Font settings (font/options.cr), module Font
                              `braille` and `emoji`; *spec* `none` or
                              empty keeps the usual fonts; ArgumentError
                              for a bad range or an unknown set
-    #to_s(io : IO) : Nil
+    #to_s(io : IO) : Nil     `ranges=spec`, `none` for nil: the two
+                             strings `.parse` reads back
 
 OpenGL (gl.cr, gl/program.cr, gl/framebuffer.cr, gl/slang.cr,
   gl/uniform_buffer.cr), module GL: OpenGL 4.6 core and OpenGL ES 3.2
@@ -586,7 +589,10 @@ OpenGL (gl.cr, gl/program.cr, gl/framebuffer.cr, gl/slang.cr,
   .load(& : UInt8* -> Void*) : Nil
                              loads every function, asking the block for
                              each address by C name; later calls reload
-  .loaded? : Bool            whether `.load` ran
+  .loaded? : Bool            whether `.load` ran; a function called
+                             before it, or one the driver lacks, raises
+                             `GL::Error` ("GL: glFoo: the driver lacks
+                             it")
   .loaded?(command : Command) : Bool   whether the driver gave *command*
   .string(name : Int) : String?   a GL string of the current context
   .es? : Bool, .version : {Int32, Int32}

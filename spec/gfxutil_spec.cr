@@ -31,6 +31,33 @@ describe GfxUtil::Font do
     GfxUtil::Font::Adjust.parse("-0.5").amount.should eq -0.5
     expect_raises(ArgumentError) { GfxUtil::Font::Adjust.parse("wide") }
   end
+
+  it "writes a code point map as parse reads it" do
+    map = GfxUtil::Font::CodepointMap.parse("U+2665,E000-E0FF", "none")
+    map.spec.should be_nil
+    map.to_s.should eq "U+2665,U+E000-U+E0FF=none"
+    ranges, spec = map.to_s.split('=')
+    GfxUtil::Font::CodepointMap.parse(ranges, spec).should eq map
+  end
+end
+
+describe GfxUtil::CurveAtlas do
+  it "takes the default for a zero field and rejects too many bands" do
+    GfxUtil::CurveAtlas.new(GfxUtil::CurveAtlasDesc.new(initial_rows: 0, max_bands: 0))
+    expect_raises(GfxUtil::Error) { GfxUtil::CurveAtlas.new(GfxUtil::CurveAtlasDesc.new(max_bands: 257)) }
+  end
+end
+
+describe GfxUtil::GL do
+  it "raises for a function the driver lacks" do
+    next unless egl = gl_context
+    GfxUtil::GL.load { |name| String.new(name) == "glFinish" ? Pointer(Void).null : GfxUtil::EGL.proc_address(name) }
+    GfxUtil::GL.loaded?(:finish).should be_false
+    expect_raises(GfxUtil::GL::Error, "GL: glFinish: the driver lacks it") { GfxUtil::GL.finish }
+    GfxUtil::GL.load { |name| GfxUtil::EGL.proc_address(name) }
+    GfxUtil::GL.finish
+    egl.close
+  end
 end
 
 describe GfxUtil::OutlineFont do
@@ -56,7 +83,7 @@ describe GfxUtil::TextRenderer do
     next unless egl = gl_context
     font = GfxUtil::OutlineFont.open(monospace_path)
     atlas = GfxUtil::CurveAtlas.new
-    style = GfxUtil::Style.new(transform: StaticArray[32.0_f32, 0.0_f32, 0.0_f32, 32.0_f32, 4.0_f32, 24.0_f32])
+    style = GfxUtil::Style.new(transform: StaticArray[32.0_f32, 0.0_f32, 0.0_f32, -32.0_f32, 4.0_f32, 24.0_f32])
     instances = GfxUtil.emit_text(atlas, font, style, "H")
     target = GfxUtil::GL::Framebuffer.new(32, 32)
     target.bind

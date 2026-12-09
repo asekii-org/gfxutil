@@ -42,8 +42,10 @@ Loading GL
 
 ``GL.load { |name| ... }`` asks the block for the address of every
 function the module knows. The block returns a null pointer for a
-function the driver lacks. Calling such a function crashes the program,
-so check ``GL.loaded?(command)`` before calling one that is optional.
+function the driver lacks. Calling such a function raises ``GL::Error``
+(``GL: glFoo: the driver lacks it``), and so does any call before
+``load`` (``GL: glFoo: GL.load has not run``). Check
+``GL.loaded?(command)`` before calling one that is optional.
 Load once, with a context current; in a window, pass the window's own
 lookup. Calling ``load`` again loads every function again.
 
