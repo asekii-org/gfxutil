@@ -60,13 +60,15 @@ module GfxUtil::GL::Slangc
   end
 
   private def self.compile(compiler : String, source : String, entry : String, defines : Array(String)) : String
+    # Without `-o`, slangc prints text targets; `-o -` names a file `-`.
     args = [source, "-target", "glsl", "-profile", "glsl_430", "-line-directive-mode", "none",
-            "-I", Path[source].parent.to_s, "-entry", entry, "-o", "-"]
+            "-I", Path[source].parent.to_s, "-entry", entry]
     defines.each { |define| args << "-D#{define}" }
     output = IO::Memory.new
     error = IO::Memory.new
     status = Process.run(compiler, args, output: output, error: error)
     abort "slang: #{source} (#{entry}):\n#{error}" unless status.success?
+    abort "slang: #{source} (#{entry}): #{compiler} printed no GLSL\n#{error}" if output.empty?
     fixup(output.to_s, source, entry)
   end
 
