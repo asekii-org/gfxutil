@@ -31,6 +31,10 @@ class GfxUtil::Font::Face
   @antialias : Bool
   @autohint : Bool
 
+  # FreeType lets one thread at a time open or close faces of a library, and
+  # users on several threads share one.
+  @@lock = Mutex.new
+
   # Opens the face *spec* names at *size* pixels; nil when it cannot be
   # read.
   def self.open(library : LibFT::Library*, spec : String, size : Float64, options : Options,
@@ -43,7 +47,8 @@ class GfxUtil::Font::Face
   def self.open_ft(library : LibFT::Library*, spec : String) : LibFT::Face*?
     file, index = Font.file_of(spec) || return nil
     face = Pointer(LibFT::FaceRec).null
-    LibFT.FT_New_Face(library, file, index, pointerof(face).as(Void*)) == 0 ? face : nil
+    error = @@lock.synchronize { LibFT.FT_New_Face(library, file, index, pointerof(face).as(Void*)) }
+    error == 0 ? face : nil
   end
 
   def initialize(@ft : LibFT::Face*, @spec : String, size : Float64, options : Options, @thicken : Float64 = 0.0)
@@ -246,7 +251,9 @@ class GfxUtil::Font::Face
   end
 
   def close : Nil
-    LibHB.hb_font_destroy(@hb)
-    LibFT.FT_Done_Face(@ft.as(Void*))
+    @@lock.synchronize do
+      LibHB.hb_font_destroy(@hb)
+      LibFT.FT_Done_Face(@ft.as(Void*))
+    end
   end
 end

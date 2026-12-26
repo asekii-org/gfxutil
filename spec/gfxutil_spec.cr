@@ -41,6 +41,32 @@ describe GfxUtil::Font do
   end
 end
 
+describe GfxUtil::Font::Cache do
+  it "gives threads that ask at once the same collection" do
+    library = Pointer(GfxUtil::LibFT::Library).null
+    GfxUtil::LibFT.FT_Init_FreeType(pointerof(library)).should eq 0
+    options = GfxUtil::Font::Options.new("monospace")
+    threads = 4
+    16.times do |round|
+      ready = Atomic(Int32).new(0)
+      found = Array(GfxUtil::Font::Collection?).new(threads, nil)
+      Array.new(threads) do |i|
+        Fiber::ExecutionContext::Isolated.new("fonts #{i}") do
+          ready.add(1)
+          until ready.get == threads
+            Intrinsics.pause
+          end
+          found[i] = GfxUtil::Font::Cache.acquire(library, options, 10.0 + round, 1.0)
+        end
+      end.each(&.wait)
+      colls = found.compact
+      colls.size.should eq threads
+      colls.uniq(&.object_id).size.should eq 1
+      colls.each { |coll| GfxUtil::Font::Cache.release(coll) }
+    end
+  end
+end
+
 describe GfxUtil::CurveAtlas do
   it "takes the default for a zero field and rejects too many bands" do
     GfxUtil::CurveAtlas.new(GfxUtil::CurveAtlasDesc.new(initial_rows: 0, max_bands: 0))
