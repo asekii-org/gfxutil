@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file.
 
+## [0.2.0] - 2026-12-27
+
+### Breaking
+
+- font: remove the cell sprites
+
 ## [0.1.5] - 2026-12-26
 
 ### Fixed

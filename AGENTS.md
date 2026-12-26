@@ -12,7 +12,7 @@ dependencies:
   at run time), `EGL` (surfaceless OpenGL 4.3 core context),
   `Dmabuf`/`DmabufPlane`, `Image` (RGBA8 pixels or a dma-buf).
 - `require "gfxutil/text"`: adds `Font` (Fontconfig lookup, FreeType
-  faces, HarfBuzz shaping, cell sprites), `OutlineFont`, `CurveAtlas`,
+  faces, HarfBuzz shaping), `OutlineFont`, `CurveAtlas`,
   `Path`, `TextRenderer` and the `GfxUtil.emit_*`/`measure_text` methods.
 - `require "gfxutil"`: both.
 - Links EGL, FreeType, HarfBuzz and Fontconfig; never a GL library.
@@ -63,9 +63,6 @@ The full API is in `README.md` ("API reference").
   hinting, features, variations, `Style.of(bold, italic)`), `Font::Shaper`
   and `ShapedGlyph`, `Font::TextImage.render`: the cell-grid font stack a
   terminal renderer builds on.
-- `Font::Sprite` (underlines, strike, overline, cursors), `SpriteGlyphs`,
-  `SpriteCanvas`: box drawing, braille, powerline and legacy computing
-  glyphs drawn as bitmaps.
 - `LibEGL`, `LibFT`, `LibFC`, `LibHB`: the C bindings. `LibEGL` also has
   the Wayland window calls (`eglCreatePlatformWindowSurface`,
   `eglSwapBuffers`, `eglSwapInterval`, core `eglCreateImage`) that
