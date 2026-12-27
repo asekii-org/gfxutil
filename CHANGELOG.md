@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file.
 
+## [0.2.2] - 2026-12-27
+
+### Added
+
+- download slangc when none is installed
+
 ## [0.2.1] - 2026-12-27
 
 ### Fixed

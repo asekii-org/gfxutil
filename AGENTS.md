@@ -23,9 +23,11 @@ The full API is in `README.md` ("API reference").
 ## Build requirement
 
 - `gfxutil/text` compiles its Slug shaders with the `GL.slang` macro when
-  your program builds: it needs `slangc` on `PATH` or `SLANGC=/path`.
-  Without it the build aborts with
-  `slang: slangc not found; install the Slang compiler or set SLANGC`.
+  your program builds. `GL::SlangCompiler` finds `slangc`: `SLANGC=/path`, beside
+  the program, the downloaded copy, `PATH`. A build that finds none downloads
+  the pinned release (`VERSION`, `ARCHIVE`); a running program never does.
+- A new Slang version changes `VERSION` and both checksums in
+  `src/gfxutil/gl/slang_compiler.cr`.
 - Results are cached in `$XDG_CACHE_HOME/gfxutil/slang` (default
   `~/.cache/gfxutil/slang`), keyed by the compiler, the arguments and every
   `.slang` file in the module's directory.

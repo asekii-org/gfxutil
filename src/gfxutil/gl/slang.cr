@@ -8,8 +8,10 @@ module GfxUtil::GL
   # attribute. Bindings come from `[[vk::binding(n)]]` (uniform blocks,
   # samplers, storage buffers) and `[[vk::location(n)]]` (vertex inputs).
   #
-  # Compiling the caller needs the Slang compiler: `slangc` on `PATH`, or
-  # the one named by the `SLANGC` environment variable. Results are cached
+  # Compiling the caller needs the Slang compiler: the one named by the
+  # `SLANGC` environment variable, else the one downloaded before, else
+  # `slangc` on `PATH`. When there is none, the build downloads it from GitHub
+  # (Linux with glibc). Results are cached
   # in `$XDG_CACHE_HOME/gfxutil/slang`; a module change or a different
   # compiler builds them again.
   #

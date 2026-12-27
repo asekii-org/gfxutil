@@ -4,11 +4,13 @@
 # prints the source as a Crystal string literal.
 #
 # Arguments: caller directory, module path (relative to it), entry point,
-# preprocessor defines (`NAME` or `NAME=VALUE`, space separated in one argument). `SLANGC` names the compiler,
-# default `slangc` on PATH. Results are cached under
+# preprocessor defines (`NAME` or `NAME=VALUE`, space separated in one argument).
+# `SlangCompiler` finds the compiler, or downloads it. Results are cached under
 # `$XDG_CACHE_HOME/gfxutil/slang` (default `~/.cache/gfxutil/slang`), keyed by
 # the arguments, the compiler binary and every `.slang` file in the module's
 # directory.
+require "./slang_compiler"
+
 module GfxUtil::GL::Slangc
   # Vulkan-flavored GLSL that slangc emits, and its OpenGL 4.30 form.
   REWRITES = {
@@ -30,13 +32,14 @@ module GfxUtil::GL::Slangc
     defines = args[3]?.try(&.split) || [] of String
     source = File.expand_path(path, dir)
     abort "slang: no such file: #{source}" unless File.file?(source)
-    compiler = Process.find_executable(ENV["SLANGC"]? || "slangc")
-    abort "slang: slangc not found; install the Slang compiler or set SLANGC" unless compiler
+    compiler = SlangCompiler.path? || SlangCompiler.download
 
     cache = File.join(ENV["XDG_CACHE_HOME"]? || File.join(Path.home.to_s, ".cache"), "gfxutil", "slang")
     file = File.join(cache, "#{key(compiler, source, entry, defines).to_s(16)}.glsl")
     glsl = File.exists?(file) ? File.read(file) : compile(compiler, source, entry, defines).tap { |text| store(file, text) }
     print glsl.inspect
+  rescue ex : SlangCompiler::Error
+    abort "slang: #{ex.message}"
   end
 
   # Returns the FNV-1a hash of the inputs that decide the output.
