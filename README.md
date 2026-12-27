@@ -22,8 +22,9 @@ Building code that requires `gfxutil/text` (or plain `gfxutil`) needs the
 Slang compiler: the one named by `SLANGC`, else `slangc` on `PATH`. On Linux
 with glibc (x86_64, aarch64) a build that finds neither downloads a pinned
 release from GitHub, once: about 30 MB, checked by SHA-256, kept in
-`$XDG_CACHE_HOME/gfxutil/slangc`. `crystal run lib/gfxutil/tools/slangc.cr --
-PREFIX` puts the same compiler beside a program that compiles shaders itself.
+`$XDG_CACHE_HOME/gfxutil/slangc` and from then on used before `PATH`.
+`crystal run lib/gfxutil/tools/slangc.cr -- PREFIX` puts the same compiler
+beside a program that compiles shaders itself.
 Compiled shaders are cached in `$XDG_CACHE_HOME/gfxutil/slang`.
 
 ## Usage
