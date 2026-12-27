@@ -53,7 +53,7 @@ angle and scale, with no glyph bitmaps. Three parts work together:
 
 ``require "gfxutil/text"`` (or ``"gfxutil"``) gives these types. Its
 shaders are Slang, compiled while your program builds, so the build
-needs ``slangc`` on ``PATH`` or named by ``SLANGC`` (see
+needs ``slangc``, which it downloads when there is none (see
 ``shaders.rst``). Fonts are in ``fonts.rst``.
 
 Coordinates

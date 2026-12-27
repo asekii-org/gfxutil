@@ -96,10 +96,25 @@ in one color, or in its inverse with ``INVERT``:
    #endif
    }
 
-Building a program that calls ``GL.slang`` needs the Slang compiler:
-``slangc`` on ``PATH``, or the one the ``SLANGC`` environment variable
-names. Without it the build stops with ``slang: slangc not found;
-install the Slang compiler or set SLANGC``. Results are cached in
+Building a program that calls ``GL.slang`` needs the Slang compiler: the one
+the ``SLANGC`` environment variable names, else the copy downloaded before,
+else ``slangc`` on ``PATH``. When there is none, the build downloads a pinned
+release from GitHub, about 30 MB, checks its SHA-256 and keeps it in
+``$XDG_CACHE_HOME/gfxutil/slangc``. Crystal shows nothing meanwhile, so that
+first build only looks slow. The download needs Linux with glibc on x86_64 or
+aarch64, and ``curl``, ``tar`` and ``sha256sum``; elsewhere install Slang or set
+``SLANGC``.
+
+A program that compiles shaders while it runs finds the compiler with
+``GL::SlangCompiler.path`` (``require "gfxutil/gl/slang_compiler"``), which also
+looks beside the program and never downloads. To ship one with it::
+
+    crystal run lib/gfxutil/tools/slangc.cr -- PREFIX
+
+puts ``slangc`` in ``PREFIX/bin``, its libraries in ``PREFIX/lib`` and the
+licenses in ``PREFIX/share/licenses/slang``.
+
+Compiled shaders are cached in
 ``$XDG_CACHE_HOME/gfxutil/slang`` (else ``~/.cache``); a changed module
 or a different compiler builds them again. ``require "gfxutil/text"``
 compiles the shard's own text shaders this way, so it always needs
