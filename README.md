@@ -155,7 +155,7 @@ EGL and dma-bufs (egl.cr)
     .attach(dmabuf : Dmabuf, width : Int32, height : Int32) : Nil
                              makes the texture bound to `GL::TEXTURE_2D`
                              show *dmabuf*, sharing its memory
-    #close : Nil             destroys the context, ends the display
+    #close : Nil             destroys the context, leaves others working
     class Error < Exception  EGL failed or lacks an extension
 
 Slug (slug.cr, slug/error.cr, slug/result.cr): Eric Lengyel's GPU text

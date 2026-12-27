@@ -74,6 +74,36 @@ describe GfxUtil::CurveAtlas do
   end
 end
 
+describe GfxUtil::EGL do
+  it "leaves the other contexts working when one closes" do
+    next unless first = gl_context
+    second = GfxUtil::EGL.new
+    second.close
+    first.make_current
+    GfxUtil::GL.get_string(GfxUtil::GL::VERSION).null?.should be_false
+    GfxUtil::GL.get_error.should eq GfxUtil::GL::NO_ERROR
+    first.close
+  end
+
+  it "leaves the context of another current when it closes" do
+    next unless first = gl_context
+    second = GfxUtil::EGL.new
+    first.make_current
+    current = GfxUtil::LibEGL.eglGetCurrentContext
+    second.close
+    GfxUtil::LibEGL.eglGetCurrentContext.should eq current
+    first.close
+    GfxUtil::LibEGL.eglGetCurrentContext.null?.should be_true
+  end
+
+  it "closes once and cannot be made current after" do
+    next unless egl = gl_context
+    egl.close
+    egl.close
+    expect_raises(GfxUtil::EGL::Error, "EGL: closed") { egl.make_current }
+  end
+end
+
 describe GfxUtil::GL do
   it "raises for a function the driver lacks" do
     next unless egl = gl_context

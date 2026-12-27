@@ -51,12 +51,7 @@ module GfxUtil
       fail("initialize failed") if LibEGL.eglInitialize(@display, nil, nil) == 0
       names = LibEGL.eglQueryString(@display, LibEGL::EXTENSIONS)
       @extensions = names.null? ? Set(String).new : String.new(names).split.to_set
-      @context = begin
-        create_context
-      rescue ex
-        LibEGL.eglTerminate(@display)
-        raise ex
-      end
+      @context = create_context
     end
 
     private def create_context : LibEGL::Context
@@ -79,6 +74,7 @@ module GfxUtil
 
     # Makes the context current on this thread, with no surface.
     def make_current : Nil
+      raise Error.new("EGL: closed") if @context.null?
       null = Pointer(Void).null
       fail("make current failed") if LibEGL.eglMakeCurrent(@display, null, null, @context) == 0
     end
@@ -177,12 +173,16 @@ module GfxUtil
       (@destroy ||= LibEGL::DestroyImage.new(proc("eglDestroyImageKHR"), Pointer(Void).null)).call(@display, image)
     end
 
-    # Destroys the context and ends the display.
+    # Destroys the context. Other contexts go on working, and a second call does
+    # nothing.
     def close : Nil
+      return if @context.null?
       null = Pointer(Void).null
-      LibEGL.eglMakeCurrent(@display, null, null, null)
+      # The display stays open: EGL has one per process, so ending it would end
+      # it for every other user too, inside and outside this library.
+      LibEGL.eglMakeCurrent(@display, null, null, null) if LibEGL.eglGetCurrentContext == @context
       LibEGL.eglDestroyContext(@display, @context)
-      LibEGL.eglTerminate(@display)
+      @context = null
     end
 
     private def create : LibEGL::CreateImage

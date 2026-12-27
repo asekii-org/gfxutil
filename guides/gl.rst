@@ -35,7 +35,7 @@ GPU driver.
 - ``EGL.proc_address(name)`` returns the address of a GL or EGL
   function, or a null pointer when there is none. It takes a ``String``
   or the ``UInt8*`` that ``GL.load`` passes.
-- ``#close`` destroys the context and ends the display.
+- ``#close`` destroys the context; other contexts go on working.
 
 Loading GL
 ----------
