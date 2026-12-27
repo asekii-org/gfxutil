@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file.
 
+## [0.2.3] - 2026-12-27
+
+### Fixed
+
+- raise when a dma-buf cannot be attached
+
 ## [0.2.2] - 2026-12-27
 
 ### Added

@@ -135,7 +135,10 @@ copy:
 ``EGL_EXT_image_dma_buf_import_modifiers`` when the dma-buf gives a
 modifier. It raises ``EGL::Error`` when one is missing, for zero or
 more than four planes (``"EGL: dma-buf with 5 planes"``) or when
-the driver refuses the buffer (``"EGL: dma-buf import failed (0x…)"``).
+the driver refuses the buffer (``"EGL: dma-buf import failed (0x…)"``)
+or cannot show it as a 2D texture (``"EGL: dma-buf attach failed
+(0x502)"``, on NVIDIA for linear buffers). It clears GL errors recorded
+before the call.
 
 Painted images
 --------------
