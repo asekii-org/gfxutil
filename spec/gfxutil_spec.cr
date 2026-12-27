@@ -102,6 +102,34 @@ describe GfxUtil::EGL do
     egl.close
     expect_raises(GfxUtil::EGL::Error, "EGL: closed") { egl.make_current }
   end
+
+  it "attaches a dma-buf, whatever GL error came before" do
+    next unless egl = gl_context
+    with_dmabuf(egl) do |dmabuf|
+      bind_new_texture
+      GfxUtil::GL.enable(0xffff_u32)
+      GfxUtil::EGL.attach(dmabuf, 16, 16)
+      GfxUtil::GL.get_error.should eq GfxUtil::GL::NO_ERROR
+      pixels = Bytes.new(16 * 16 * 4)
+      GfxUtil::GL.get_tex_image(GfxUtil::GL::TEXTURE_2D, 0, GfxUtil::GL::RGBA, GfxUtil::GL::UNSIGNED_BYTE, pixels.to_unsafe.as(Void*))
+      pixels.all?(&.==(0x7f)).should be_true
+    end
+    egl.close
+  end
+
+  it "raises when GL refuses to show a dma-buf, and leaves no GL error" do
+    next unless egl = gl_context
+    with_dmabuf(egl) do |dmabuf|
+      # An immutable texture takes no image, on any driver.
+      bind_new_texture
+      GfxUtil::GL.tex_storage2d(GfxUtil::GL::TEXTURE_2D, 1, GfxUtil::GL::RGBA8, 16, 16)
+      expect_raises(GfxUtil::EGL::Error, "EGL: dma-buf attach failed (0x502)") do
+        GfxUtil::EGL.attach(dmabuf, 16, 16)
+      end
+      GfxUtil::GL.get_error.should eq GfxUtil::GL::NO_ERROR
+    end
+    egl.close
+  end
 end
 
 describe GfxUtil::GL do

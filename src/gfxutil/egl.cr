@@ -124,7 +124,8 @@ module GfxUtil
     end
 
     # Makes the texture bound to `GL::TEXTURE_2D` of the current context
-    # show *dmabuf*, *width* x *height* pixels, sharing its memory.
+    # show *dmabuf*, *width* x *height* pixels, sharing its memory. Raises
+    # `Error` when the driver cannot, and clears earlier GL errors.
     def self.attach(dmabuf : Dmabuf, width : Int32, height : Int32) : Nil
       display = LibEGL.eglGetCurrentDisplay
       raise Error.new("EGL: no current display") if display.null?
@@ -152,10 +153,24 @@ module GfxUtil
       raise Error.new("EGL: dma-buf import failed (0x#{LibEGL.eglGetError.to_s(16)})") if image.null?
       begin
         raise Error.new("GL: no glEGLImageTargetTexture2DOES") unless GL.loaded?(GL::Command::EGLImageTargetTexture2DOES)
+        # A driver may import a buffer that it cannot sample as a 2D texture:
+        # NVIDIA does with linear ones. Only the GL error tells.
+        clear_gl_errors
         GL.egl_image_target_texture2d_oes(GL::TEXTURE_2D, image)
+        code = clear_gl_errors
+        raise Error.new("EGL: dma-buf attach failed (0x#{code.to_s(16)})") unless code == GL::NO_ERROR
       ensure
         destroy.call(display, image)
       end
+    end
+
+    # Returns the first GL error recorded, or `NO_ERROR`.
+    private def self.clear_gl_errors : UInt32
+      first = code = GL.get_error
+      while code != GL::NO_ERROR
+        code = GL.get_error
+      end
+      first
     end
 
     @@create_image : LibEGL::CreateImage?
