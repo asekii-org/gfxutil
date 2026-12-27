@@ -74,16 +74,16 @@ module GfxUtil::GL::SlangCompiler
   # Copies the downloaded compiler to `bin`, `lib` and `share/licenses/slang`
   # in the folder *prefix*, downloading it first if needed. A program in
   # `PREFIX/bin` finds it there. Returns the path of the copy.
-  def self.install(prefix : String | Path) : String
-    source = Path[download].parent.parent
+  def self.install(prefix : String | ::Path) : String
+    source = ::Path[download].parent.parent
     Dir.glob(source.join("**", "*").to_s) do |file|
       next unless File.file?(file)
-      target = Path[prefix].join(Path[file].relative_to(source))
+      target = ::Path[prefix].join(::Path[file].relative_to(source))
       Dir.mkdir_p(target.parent)
       File.delete?(target)
       File.copy(file, target)
     end
-    Path[prefix].join("bin", "slangc").to_s
+    ::Path[prefix].join("bin", "slangc").to_s
   end
 
   # :nodoc:
@@ -133,7 +133,7 @@ module GfxUtil::GL::SlangCompiler
   end
 
   private def self.folder : String
-    cache = ENV["XDG_CACHE_HOME"]?.presence || Path.home.join(".cache").to_s
+    cache = ENV["XDG_CACHE_HOME"]?.presence || ::Path.home.join(".cache").to_s
     File.join(cache, "gfxutil", "slangc", VERSION)
   end
 end
