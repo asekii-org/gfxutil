@@ -1,3 +1,10 @@
+..
+   ---
+   title: Fonts
+   description: Open font files for GPU text, read their metrics, and set variations, palettes and hinting.
+   tags: [fonts, metrics, variable-fonts, color-fonts]
+   ---
+
 Fonts
 =====
 

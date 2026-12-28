@@ -1,3 +1,10 @@
+..
+   ---
+   title: GPU text
+   description: Draw sharp text and paths at any size and angle from glyph outlines.
+   tags: [text, glyphs, paths, atlas, opengl]
+   ---
+
 GPU text
 ========
 

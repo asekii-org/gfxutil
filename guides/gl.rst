@@ -1,3 +1,10 @@
+..
+   ---
+   title: OpenGL and EGL
+   description: Load OpenGL at run time, make a headless context with EGL, and read pixels back.
+   tags: [opengl, egl, headless, framebuffers]
+   ---
+
 OpenGL and EGL
 ==============
 

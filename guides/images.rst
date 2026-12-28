@@ -1,3 +1,10 @@
+..
+   ---
+   title: Images and dma-bufs
+   description: Hold a picture as pixels, a dma-buf or a block that paints it, and change it from any thread.
+   tags: [images, dma-buf, pixels]
+   ---
+
 Images and dma-bufs
 ===================
 
