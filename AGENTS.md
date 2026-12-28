@@ -56,7 +56,8 @@ The full API is in `README.md` ("API reference").
 - Errors raise `GfxUtil::Error` (`#result : Result`).
 - Guides in `guides/` (reStructuredText): `gl.rst`, `shaders.rst`,
   `images.rst`, `fonts.rst`, `text.rst`; keep their examples running
-  when the API changes.
+  when the API changes. Every guide starts with a comment
+  holding `title`, `description` and `tags` as YAML front matter.
 
 ## Internal API other shards reach (`:nodoc:`)
 

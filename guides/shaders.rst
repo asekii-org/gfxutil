@@ -1,3 +1,10 @@
+..
+   ---
+   title: Shaders and uniform buffers
+   description: Compile GLSL, turn Slang into GLSL at build time, and fill uniform blocks from structs.
+   tags: [shaders, slang, glsl, uniforms]
+   ---
+
 Shaders and uniform buffers
 ===========================
 
